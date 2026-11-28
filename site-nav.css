@@ -77,3 +77,13 @@
 .x-article__body strong { color: #f3d98b; }
 .x-article__body li::marker { color: #d4a24c; }
 .x-faq summary { color: #f0c36a; }
+/* Compact horizontal banner for blog + posts */
+.x-hero--compact { min-height: 0 !important; align-items: center; background: linear-gradient(100deg, #1b1446 0%, #2a1f5c 45%, #7a5a1e 100%) !important; }
+.x-hero--compact .x-hero__img { opacity: .18; }
+.x-hero--compact::after { background: linear-gradient(90deg, rgba(15,10,45,.85), rgba(15,10,45,.35)) !important; }
+.x-hero--compact .x-hero__copy { padding: 104px var(--gutter) 30px !important; display: flex !important; flex-wrap: wrap; align-items: center; gap: 6px 28px !important; }
+.x-hero--compact .x-eyebrow { flex-basis: 100%; margin: 0; }
+.x-hero--compact h1 { font-size: clamp(30px, 4.2vw, 48px) !important; max-width: none !important; line-height: 1.1 !important; margin: 0; background: linear-gradient(90deg, #f3d98b, #d4a24c); -webkit-background-clip: text; background-clip: text; color: transparent !important; }
+.x-hero--compact .x-hero__promise { font-size: clamp(16px, 1.6vw, 20px) !important; max-width: 46ch !important; margin: 0; padding-left: 22px; border-left: 2px solid rgba(240,195,106,.6); }
+.x-hero--compact .x-actions { margin: 0 0 0 auto !important; }
+@media (max-width: 700px) { .x-hero--compact .x-hero__copy { padding-top: 88px !important; } .x-hero--compact .x-hero__promise { padding-left: 0; border-left: 0; } .x-hero--compact .x-actions { margin: 0 !important; } }
