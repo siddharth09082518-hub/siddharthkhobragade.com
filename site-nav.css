@@ -87,3 +87,4 @@
 .x-hero--compact .x-hero__promise { font-size: clamp(16px, 1.6vw, 20px) !important; max-width: 46ch !important; margin: 0; padding-left: 22px; border-left: 2px solid rgba(240,195,106,.6); }
 .x-hero--compact .x-actions { margin: 0 0 0 auto !important; }
 @media (max-width: 700px) { .x-hero--compact .x-hero__copy { padding-top: 88px !important; } .x-hero--compact .x-hero__promise { padding-left: 0; border-left: 0; } .x-hero--compact .x-actions { margin: 0 !important; } }
+.x-inlink { color: #7fd8d0; text-decoration: underline; overflow-wrap: anywhere; } .x-inlink:hover { color: #f0c36a; }
