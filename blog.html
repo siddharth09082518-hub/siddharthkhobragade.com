@@ -3,21 +3,21 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Mind is Everything Blog | Stress, Sleep, Exam Fear &amp; the Subconscious</title>
-    <meta name="description" content="Practical articles by Mind Coach Siddharth Khobragade on calming stress, sleeping better, beating exam fear and understanding hypnosis." />
+    <title>Blog | AI, Sports, News, Movies, Money, Health &amp; More | Siddharth Khobragade</title>
+    <meta name="description" content="Simple, useful articles on AI and technology, sports, news, movies, games, making money online, personal finance, health and mind, travel, food and education." />
     <link rel="canonical" href="https://www.siddharthkhobragade.com/blog.html" />
     <link rel="icon" type="image/jpeg" href="avatar.jpg" />
     <link rel="apple-touch-icon" href="avatar.jpg" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Mind is Everything" />
     <meta property="og:title" content="Mind is Everything Blog | Stress, Sleep, Exam Fear &amp; the Subconscious" />
-    <meta property="og:description" content="Practical articles by Mind Coach Siddharth Khobragade on calming stress, sleeping better, beating exam fear and understanding hypnosis." />
+    <meta property="og:description" content="Simple, useful articles on AI and technology, sports, news, movies, games, making money online, personal finance, health and mind, travel, food and education." />
     <meta property="og:url" content="https://www.siddharthkhobragade.com/blog.html" />
     <meta property="og:image" content="https://www.siddharthkhobragade.com/blog.png" />
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:site" content="@MindIsEvrythng" />
     <meta name="twitter:title" content="Mind is Everything Blog | Stress, Sleep, Exam Fear &amp; the Subconscious" />
-    <meta name="twitter:description" content="Practical articles by Mind Coach Siddharth Khobragade on calming stress, sleeping better, beating exam fear and understanding hypnosis." />
+    <meta name="twitter:description" content="Simple, useful articles on AI and technology, sports, news, movies, games, making money online, personal finance, health and mind, travel, food and education." />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -293,6 +293,20 @@
       .x-js .x-reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out); }
       .x-js .x-reveal.is-in { opacity: 1; transform: none; }
       @media (prefers-reduced-motion: reduce) { .x-js .x-reveal { opacity: 1; transform: none; transition: none; } }
+          .x-cats { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); gap: 12px; }
+      .x-cat { display: grid; gap: 6px; justify-items: start; text-align: left; padding: 20px; border-radius: var(--r-m); background: var(--fill-tertiary); border: 1px solid var(--stroke-secondary); color: var(--text-primary); cursor: pointer; font: inherit; transition: border-color var(--dur-quick) ease, transform var(--dur-quick) ease; }
+      .x-cat:hover { border-color: var(--x-gold); transform: translateY(-2px); }
+      .x-cat svg { width: 36px; height: 36px; fill: none; stroke: var(--x-gold); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; margin-bottom: 6px; }
+      .x-cat b { font: var(--type-body-strong); font-size: 17px; }
+      .x-cat span { font: var(--type-small); color: var(--text-secondary); line-height: 1.4; }
+      .x-cat em { font-style: normal; font: var(--type-tag); letter-spacing: 0.12em; text-transform: uppercase; color: var(--x-gold); margin-top: 4px; }
+      .x-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; position: sticky; top: 64px; z-index: 5; padding: 10px 0; background: var(--x-navy); }
+      .x-chip { min-height: 40px; padding: 0 16px; border-radius: var(--r-pill); border: 1px solid var(--stroke-primary); background: transparent; color: var(--text-primary); font: var(--type-label); cursor: pointer; white-space: nowrap; }
+      .x-chip:hover { border-color: var(--x-gold); }
+      .x-chip.is-on { background: var(--x-gold); border-color: var(--x-gold); color: var(--x-navy); }
+      .x-empty { padding: 28px; border-radius: var(--r-m); background: var(--fill-tertiary); color: var(--text-secondary); text-align: center; margin-bottom: 16px; }
+      .x-linkbtn { background: none; border: 0; padding: 0; color: var(--x-gold-soft); text-decoration: underline; font: inherit; cursor: pointer; }
+      @media (max-width: 599px) { .x-chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); } .x-chips::-webkit-scrollbar { display: none; } }
     </style>
   </head>
   <body>
@@ -374,45 +388,110 @@
         <div class="x-hero__copy">
           <p class="x-eyebrow">Journal · Siddharth Khobragade</p>
           <h1>Mind is Everything Blog</h1>
-          <p class="x-hero__promise">Short, practical ideas to calm your mind and change your habits.</p>
+          <p class="x-hero__promise">Simple, useful reads on AI, sports, news, money, health, travel and more.</p>
           <div class="x-actions">
-            <a class="x-textlink" href="#articles">Browse the articles</a>
+            <a class="x-textlink" href="#categories">Browse the categories</a>
           </div>
         </div>
       </section>
 
       <main class="main">
-        <section class="section" id="articles">
+        <section class="section" id="categories" aria-label="Blog categories">
           <div class="head x-center x-reveal">
-            <p class="head__eyebrow">Latest articles</p>
-            <h2>Small practices, real change.</h2>
-            <p class="head__sub">A new 8-part series on the story of the mind, plus short reads on stress, exams, sleep and hypnosis.</p>
+            <p class="head__eyebrow">Explore by category</p>
+            <h2>Something for every curious mind.</h2>
+            <p class="head__sub">AI and technology, sports, news, movies, games, money, health, travel, food and education. Pick a topic below.</p>
           </div>
+          <div class="x-cats"><button class="x-cat x-reveal" type="button" data-f="ai"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="10" width="28" height="28" rx="4"/><rect x="18" y="18" width="12" height="12" rx="2"/><path d="M18 4v6M30 4v6M18 38v6M30 38v6M4 18h6M4 30h6M38 18h6M38 30h6"/></svg><b>AI &amp; Technology</b><span>AI tools, apps, gadgets and how-to guides</span><em>Coming soon</em></button><button class="x-cat x-reveal" type="button" data-f="sports"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="16"/><path d="M12 13c5 4 5 18 0 22M36 13c-5 4-5 18 0 22"/></svg><b>Sports</b><span>Cricket, IPL, football and big matches</span><em>Coming soon</em></button><button class="x-cat x-reveal" type="button" data-f="news"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="10" width="36" height="28" rx="3"/><path d="M12 18h14M12 24h24M12 30h24M30 16h6v4h-6z"/></svg><b>News &amp; Current Affairs</b><span>What is happening in India and the world</span><em>Coming soon</em></button><button class="x-cat x-reveal" type="button" data-f="entertainment"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="12" width="36" height="26" rx="3"/><path d="M6 18h36M14 12l4 6M24 12l4 6M34 12l4 6"/><path d="M21 24v9l8-4.5z"/></svg><b>Movies &amp; OTT</b><span>Films, web series, music and reviews</span><em>Coming soon</em></button><button class="x-cat x-reveal" type="button" data-f="games"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 18h20a8 8 0 0 1 8 8v2a6 6 0 0 1-11 3l-2-3H19l-2 3a6 6 0 0 1-11-3v-2a8 8 0 0 1 8-8z"/><path d="M16 23v6M13 26h6M31 25h.01M35 28h.01"/></svg><b>Games</b><span>Mobile and PC games, tips and new releases</span><em>Coming soon</em></button><button class="x-cat x-reveal" type="button" data-f="trends"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 34 18 22l8 8 16-16"/><path d="M32 14h10v10"/></svg><b>Viral Trends</b><span>What is trending online and why</span><em>Coming soon</em></button><button class="x-cat x-reveal" type="button" data-f="money-online"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="14" width="36" height="22" rx="3"/><circle cx="24" cy="25" r="5"/><path d="M12 20v.01M36 30v.01"/></svg><b>Make Money Online</b><span>Real ways to earn from home and online</span><em>Coming soon</em></button><button class="x-cat x-reveal" type="button" data-f="finance"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 38h32M12 38V22M20 38V16M28 38V24M36 38V12"/></svg><b>Personal Finance</b><span>Saving, budgeting, loans and smart money habits</span><em>Coming soon</em></button><button class="x-cat x-reveal" type="button" data-f="health"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 40s-14-8.5-14-19a8 8 0 0 1 14-5.3A8 8 0 0 1 38 21c0 10.5-14 19-14 19z"/><path d="M16 24h4l2-4 4 8 2-4h4"/></svg><b>Health &amp; Mind</b><span>Stress, sleep, the subconscious and mind science</span><em>12 posts</em></button><button class="x-cat x-reveal" type="button" data-f="travel"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 42s-12-12-12-22a12 12 0 0 1 24 0c0 10-12 22-12 22z"/><circle cx="24" cy="20" r="4"/></svg><b>Travel &amp; Spirituality</b><span>Places to visit, pilgrimages and culture</span><em>Coming soon</em></button><button class="x-cat x-reveal" type="button" data-f="food"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 22h32a16 16 0 0 1-32 0z"/><path d="M18 8c0 4 4 4 4 8M26 8c0 4 4 4 4 8"/></svg><b>Food &amp; Recipes</b><span>Easy recipes and healthy eating</span><em>Coming soon</em></button><button class="x-cat x-reveal" type="button" data-f="education"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 10 4 19l20 9 20-9-20-9z"/><path d="M12 23v9c0 3 5.5 6 12 6s12-3 12-6v-9"/></svg><b>Education &amp; Careers</b><span>Exams, study tips, jobs and how-to guides</span><em>1 post</em></button></div>
+        </section>
 
-          <article class="x-card x-card--feature x-reveal">
-            <div class="x-card__media" aria-hidden="true" style="padding:0"><img src="images/mind/post1-stardust.jpg" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block" /></div>
-            <div class="x-card__body">
-              <p class="x-card__kicker">New series · 8 parts</p>
-              <h3>What Is Mind? From the Big Bang to You</h3>
-              <p>From stardust to the first cells, nerves and brains, to the human mind and the subconscious. The whole story of mind, told simply.</p>
-              <p class="x-read"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M8 4.5V8l2.5 1.5"/></svg>8 short parts · 28 Nov 2026</p>
-              <a class="btn" href="what-is-mind.html">Start reading</a>
-            </div>
-          </article>
-
-          <article class="x-card x-card--feature x-reveal">
+        <section class="section" id="articles">
+          <div class="x-chips" role="toolbar" aria-label="Filter posts by category"><button class="x-chip is-on" type="button" data-f="all">All</button><button class="x-chip" type="button" data-f="ai">AI &amp; Technology</button><button class="x-chip" type="button" data-f="sports">Sports</button><button class="x-chip" type="button" data-f="news">News &amp; Current Affairs</button><button class="x-chip" type="button" data-f="entertainment">Movies &amp; OTT</button><button class="x-chip" type="button" data-f="games">Games</button><button class="x-chip" type="button" data-f="trends">Viral Trends</button><button class="x-chip" type="button" data-f="money-online">Make Money Online</button><button class="x-chip" type="button" data-f="finance">Personal Finance</button><button class="x-chip" type="button" data-f="health">Health &amp; Mind</button><button class="x-chip" type="button" data-f="travel">Travel &amp; Spirituality</button><button class="x-chip" type="button" data-f="food">Food &amp; Recipes</button><button class="x-chip" type="button" data-f="education">Education &amp; Careers</button></div>
+          <p class="x-empty" hidden>New posts in this category are coming soon. Meanwhile, explore <button type="button" class="x-linkbtn" data-f="all">all posts</button>.</p>
+          <div class="x-explore" id="x-posts">
+                        <article class="x-card x-reveal" data-cat="health">
+              <div class="x-card__media" aria-hidden="true" style="padding:0"><img src="images/mind/post1-stardust.jpg" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block" /></div>
+              <div class="x-card__body">
+                <p class="x-card__kicker">Health &amp; Mind · What Is Mind? Part 1</p>
+                <h3>Stardust</h3>
+                <p>Before there was a mind, there was a universe, and every atom in your body has a story that began in the stars.</p>
+                <a class="btn" href="what-is-mind-1-big-bang-stardust.html">Read</a>
+              </div>
+            </article>
+            <article class="x-card x-reveal" data-cat="health">
+              <div class="x-card__media" aria-hidden="true" style="padding:0"><img src="images/mind/post2-first-cells.jpg" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block" /></div>
+              <div class="x-card__body">
+                <p class="x-card__kicker">Health &amp; Mind · What Is Mind? Part 2</p>
+                <h3>The Spark of Life</h3>
+                <p>On a young, harsh Earth, star stuff came alive as tiny cells, and those cells learned the first lesson of every mind: notice and respond.</p>
+                <a class="btn" href="what-is-mind-2-origin-of-life-first-cells.html">Read</a>
+              </div>
+            </article>
+            <article class="x-card x-reveal" data-cat="health">
+              <div class="x-card__media" aria-hidden="true" style="padding:0"><img src="images/mind/post3-first-nerves.jpg" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block" /></div>
+              <div class="x-card__body">
+                <p class="x-card__kicker">Health &amp; Mind · What Is Mind? Part 3</p>
+                <h3>The First Messengers</h3>
+                <p>When cells began living together as animals, they needed a fast way to talk, and the first nerves were born, still glowing today in the jellyfish.</p>
+                <a class="btn" href="what-is-mind-3-first-nerves-nervous-system.html">Read</a>
+              </div>
+            </article>
+            <article class="x-card x-reveal" data-cat="health">
+              <div class="x-card__media" aria-hidden="true" style="padding:0"><img src="images/mind/post4-first-brains.jpg" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block" /></div>
+              <div class="x-card__body">
+                <p class="x-card__kicker">Health &amp; Mind · What Is Mind? Part 4</p>
+                <h3>The First Brains</h3>
+                <p>When animals got a front and a back, their nerves crowded together at the head, and the first brains began to steer life toward food and away from danger.</p>
+                <a class="btn" href="what-is-mind-4-first-brains-brain-evolution.html">Read</a>
+              </div>
+            </article>
+            <article class="x-card x-reveal" data-cat="health">
+              <div class="x-card__media" aria-hidden="true" style="padding:0"><img src="images/mind/post5-animal-mind.jpg" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block" /></div>
+              <div class="x-card__body">
+                <p class="x-card__kicker">Health &amp; Mind · What Is Mind? Part 5</p>
+                <h3>The Animal Mind</h3>
+                <p>For hundreds of millions of years, the animal mind had one main job: keep you alive, and that ancient alarm system still lives inside you today.</p>
+                <a class="btn" href="what-is-mind-5-animal-mind-fight-flight-freeze.html">Read</a>
+              </div>
+            </article>
+            <article class="x-card x-reveal" data-cat="health">
+              <div class="x-card__media" aria-hidden="true" style="padding:0"><img src="images/mind/post6-language.jpg" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block" /></div>
+              <div class="x-card__body">
+                <p class="x-card__kicker">Health &amp; Mind · What Is Mind? Part 6</p>
+                <h3>The Human Mind and Language</h3>
+                <p>One animal learned to turn sounds into words and marks into symbols, and with language, the human mind could share the past and imagine the future.</p>
+                <a class="btn" href="what-is-mind-6-human-mind-language.html">Read</a>
+              </div>
+            </article>
+            <article class="x-card x-reveal" data-cat="health">
+              <div class="x-card__media" aria-hidden="true" style="padding:0"><img src="images/mind/post7-iceberg.jpg" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block" /></div>
+              <div class="x-card__body">
+                <p class="x-card__kicker">Health &amp; Mind · What Is Mind? Part 7</p>
+                <h3>The Conscious and Subconscious Mind</h3>
+                <p>You are aware of only a small part of what your mind does, and the quiet autopilot underneath, your subconscious, runs much of your day through habits and feelings.</p>
+                <a class="btn" href="what-is-mind-7-conscious-subconscious-mind.html">Read</a>
+              </div>
+            </article>
+            <article class="x-card x-reveal" data-cat="health">
+              <div class="x-card__media" aria-hidden="true" style="padding:0"><img src="images/mind/post8-sunrise-calm.jpg" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block" /></div>
+              <div class="x-card__body">
+                <p class="x-card__kicker">Health &amp; Mind · What Is Mind? Part 8</p>
+                <h3>How You Can Change Your Mind Today</h3>
+                <p>From stardust to you, the story has always been about change, and hypnosis, NLP and self-hypnosis are three simple ways to start changing your own mind.</p>
+                <a class="btn" href="what-is-mind-8-change-your-mind-hypnosis-nlp.html">Read</a>
+              </div>
+            </article>
+            <article class="x-card x-reveal" data-cat="health">
             <div class="x-card__media" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M6 20c4-6 8-6 12 0s8 6 12 0 8-6 12 0"/><path d="M6 29c4-4 8-4 12 0s8 4 12 0 8-4 12 0"/><path d="M6 38c4-3 8-3 12 0s8 3 12 0 8-3 12 0"/></svg></div>
             <div class="x-card__body">
-              <p class="x-card__kicker">Featured · Stress</p>
+              <p class="x-card__kicker">Stress</p>
               <h3>The 5-Minute Breathing Reset for Stress</h3>
               <p>A longer exhale tells your body it is safe. Here is how to use it anywhere.</p>
               <p class="x-read"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M8 4.5V8l2.5 1.5"/></svg>4 min read · 28 Nov 2026</p>
               <a class="btn" href="#breathing">Read</a>
             </div>
           </article>
-
-          <div class="x-explore">
-            <article class="x-card x-reveal">
+            <article class="x-card x-reveal" data-cat="education health">
               <div class="x-card__media" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 10 4 19l20 9 20-9-20-9z"/><path d="M12 23v9c0 3 5.5 6 12 6s12-3 12-6v-9"/><path d="M44 19v11"/></svg></div>
               <div class="x-card__body">
                 <p class="x-card__kicker">Students</p>
@@ -422,7 +501,7 @@
                 <a class="btn" href="#exam-fear">Read</a>
               </div>
             </article>
-            <article class="x-card x-reveal">
+            <article class="x-card x-reveal" data-cat="health">
               <div class="x-card__media" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M30 8a15 15 0 1 0 10 25A13 13 0 0 1 30 8z"/><path d="M36 10h6l-6 7h6"/></svg></div>
               <div class="x-card__body">
                 <p class="x-card__kicker">Sleep</p>
@@ -432,7 +511,7 @@
                 <a class="btn" href="#sleep">Read</a>
               </div>
             </article>
-            <article class="x-card x-reveal">
+            <article class="x-card x-reveal" data-cat="health">
               <div class="x-card__media" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M4 24s7-12 20-12 20 12 20 12-7 12-20 12S4 24 4 24z"/><circle cx="24" cy="24" r="6"/><path d="M24 4v3M24 41v3M9 9l2 2M37 37l2 2M39 9l-2 2M11 37l-2 2"/></svg></div>
               <div class="x-card__body">
                 <p class="x-card__kicker">Hypnosis</p>
@@ -645,6 +724,26 @@
           });
         }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
         document.querySelectorAll(".x-reveal").forEach(function (el) { io.observe(el); });
+      })();
+    </script>
+    <script>
+      (function () {
+        var cards = [].slice.call(document.querySelectorAll("#x-posts > .x-card"));
+        var chips = [].slice.call(document.querySelectorAll(".x-chip"));
+        var empty = document.querySelector(".x-empty");
+        function apply(f, scroll) {
+          var n = 0;
+          cards.forEach(function (c) { var on = f === "all" || (" " + (c.getAttribute("data-cat") || "") + " ").indexOf(" " + f + " ") > -1; c.hidden = !on; if (on) { n++; c.classList.add("is-in"); } });
+          chips.forEach(function (b) { b.classList.toggle("is-on", b.getAttribute("data-f") === f); });
+          empty.hidden = n > 0;
+          if (history.replaceState) history.replaceState(null, "", f === "all" ? location.pathname : "#cat-" + f);
+          if (scroll) document.getElementById("articles").scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+        document.addEventListener("click", function (e) {
+          var b = e.target.closest("[data-f]"); if (!b) return;
+          apply(b.getAttribute("data-f"), !b.classList.contains("x-chip"));
+        });
+        var h = location.hash.match(/^#cat-([a-z-]+)/); if (h) apply(h[1], true);
       })();
     </script>
   </body>
