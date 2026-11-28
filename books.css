@@ -1,0 +1,15 @@
+/* Books section */
+.bk-group { font: var(--type-heading); font-size: clamp(20px, 2.4vw, 26px); margin: 48px 0 6px; }
+.bk-group__sub { color: var(--text-secondary); margin: 0 0 20px; max-width: 70ch; }
+.bk-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); gap: 20px; }
+.bk { display: flex; flex-direction: column; border-radius: var(--r-m); background: var(--fill-tertiary); overflow: hidden; }
+.bk img { width: 100%; aspect-ratio: 2 / 3; object-fit: contain; background: #111; display: block; }
+.bk-body { display: flex; flex-direction: column; gap: 8px; padding: 16px 18px 18px; flex: 1; }
+.bk-body h4 { font: var(--type-body-strong); font-size: 17px; margin: 0; line-height: 1.3; }
+.bk-body p { margin: 0; color: var(--text-secondary); font-size: 15px; line-height: 1.5; flex: 1; }
+.bk-body .btn { align-self: flex-start; margin-top: 6px; }
+.bk-body .bk-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.bk-body .bk-links .btn { margin-top: 0; }
+.bk-tag { font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--text-secondary); }
+.bk-cta { margin-top: 32px; }
+@media (max-width: 599px) { .bk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .bk-body { padding: 12px; } .bk-body h4 { font-size: 15px; } .bk-body p { font-size: 13px; } }
