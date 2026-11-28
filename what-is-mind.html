@@ -293,7 +293,9 @@
       .x-js .x-reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out); }
       .x-js .x-reveal.is-in { opacity: 1; transform: none; }
       @media (prefers-reduced-motion: reduce) { .x-js .x-reveal { opacity: 1; transform: none; transition: none; } }
-          .x-sources { font-size: var(--size-small); } .x-sources a { color: var(--x-gold-soft); overflow-wrap: anywhere; }
+          .x-card__media--img { padding: 0; } .x-card__media--img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .x-article__fig { margin: 0; border-radius: var(--r-l); overflow: hidden; border: 1px solid var(--stroke-secondary); } .x-article__fig img { width: 100%; display: block; aspect-ratio: 16 / 9; object-fit: cover; }
+      .x-sources { font-size: var(--size-small); } .x-sources a { color: var(--x-gold-soft); overflow-wrap: anywhere; }
     </style>
   </head>
   <body>
@@ -371,7 +373,7 @@
       </header>
 
       <section class="x-hero x-hero--page" aria-label="Introduction">
-        <img class="x-hero__img" src="blog.png" alt="A notebook, pen and cup of tea by a window at sunrise" />
+        <img class="x-hero__img" src="images/mind/post1-stardust.jpg" alt="Glowing stardust and galaxies in deep space" />
         <div class="x-hero__copy">
           <p class="x-eyebrow">Journal · Siddharth Khobragade</p>
           <h1>What Is Mind?</h1>
@@ -391,7 +393,7 @@
           </div>
           <div class="x-explore">
             <article class="x-card x-reveal">
-              <div class="x-card__media" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="4"/><path d="M24 6v6M24 36v6M6 24h6M36 24h6M11 11l4 4M33 33l4 4M37 11l-4 4M15 33l-4 4"/></svg></div>
+              <div class="x-card__media x-card__media--img" aria-hidden="true"><img src="images/mind/post1-stardust.jpg" alt="" loading="lazy" /></div>
               <div class="x-card__body">
                 <p class="x-card__kicker">Part 1 of 8</p>
                 <h3>Stardust</h3>
@@ -401,7 +403,7 @@
               </div>
             </article>
             <article class="x-card x-reveal">
-              <div class="x-card__media" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="14"/><circle cx="20" cy="21" r="4"/><circle cx="29" cy="28" r="2.5"/></svg></div>
+              <div class="x-card__media x-card__media--img" aria-hidden="true"><img src="images/mind/post2-first-cells.jpg" alt="" loading="lazy" /></div>
               <div class="x-card__body">
                 <p class="x-card__kicker">Part 2 of 8</p>
                 <h3>The Spark of Life</h3>
@@ -411,7 +413,7 @@
               </div>
             </article>
             <article class="x-card x-reveal">
-              <div class="x-card__media" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 24h8l4-10 8 20 4-10h8"/></svg></div>
+              <div class="x-card__media x-card__media--img" aria-hidden="true"><img src="images/mind/post3-first-nerves.jpg" alt="" loading="lazy" /></div>
               <div class="x-card__body">
                 <p class="x-card__kicker">Part 3 of 8</p>
                 <h3>The First Messengers</h3>
@@ -421,7 +423,7 @@
               </div>
             </article>
             <article class="x-card x-reveal">
-              <div class="x-card__media" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 10c-8 0-14 5-14 12 0 4 2 7 5 9v7h18v-7c3-2 5-5 5-9 0-7-6-12-14-12z"/><path d="M24 10v28"/></svg></div>
+              <div class="x-card__media x-card__media--img" aria-hidden="true"><img src="images/mind/post4-first-brains.jpg" alt="" loading="lazy" /></div>
               <div class="x-card__body">
                 <p class="x-card__kicker">Part 4 of 8</p>
                 <h3>The First Brains</h3>
@@ -431,7 +433,7 @@
               </div>
             </article>
             <article class="x-card x-reveal">
-              <div class="x-card__media" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 34c6-10 12-14 16-14s10 4 16 14"/><circle cx="24" cy="14" r="5"/></svg></div>
+              <div class="x-card__media x-card__media--img" aria-hidden="true"><img src="images/mind/post5-animal-mind.jpg" alt="" loading="lazy" /></div>
               <div class="x-card__body">
                 <p class="x-card__kicker">Part 5 of 8</p>
                 <h3>The Animal Mind</h3>
@@ -441,7 +443,7 @@
               </div>
             </article>
             <article class="x-card x-reveal">
-              <div class="x-card__media" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M10 12h28v18H22l-8 7v-7h-4z"/><path d="M16 20h16M16 25h10"/></svg></div>
+              <div class="x-card__media x-card__media--img" aria-hidden="true"><img src="images/mind/post6-language.jpg" alt="" loading="lazy" /></div>
               <div class="x-card__body">
                 <p class="x-card__kicker">Part 6 of 8</p>
                 <h3>The Human Mind and Language</h3>
@@ -451,7 +453,7 @@
               </div>
             </article>
             <article class="x-card x-reveal">
-              <div class="x-card__media" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M4 30c6-4 14-4 20 0s14 4 20 0"/><path d="M4 22c6-4 14-4 20 0s14 4 20 0" opacity=".5"/><circle cx="24" cy="12" r="4"/></svg></div>
+              <div class="x-card__media x-card__media--img" aria-hidden="true"><img src="images/mind/post7-iceberg.jpg" alt="" loading="lazy" /></div>
               <div class="x-card__body">
                 <p class="x-card__kicker">Part 7 of 8</p>
                 <h3>The Conscious and Subconscious Mind</h3>
@@ -461,7 +463,7 @@
               </div>
             </article>
             <article class="x-card x-reveal">
-              <div class="x-card__media" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M14 38l20-28"/><circle cx="14" cy="14" r="5"/><circle cx="34" cy="34" r="5"/></svg></div>
+              <div class="x-card__media x-card__media--img" aria-hidden="true"><img src="images/mind/post8-sunrise-calm.jpg" alt="" loading="lazy" /></div>
               <div class="x-card__body">
                 <p class="x-card__kicker">Part 8 of 8</p>
                 <h3>How You Can Change Your Mind Today</h3>
@@ -481,6 +483,7 @@
                 <h2>Stardust</h2>
                 <p class="x-article__meta"><time datetime="2026-11-28">28 Nov 2026</time> · By <b>Siddharth Khobragade</b> · 4 min read</p>
               </header>
+              <figure class="x-article__fig"><img src="images/mind/post1-stardust.jpg" alt="Illustration for Stardust" loading="lazy" /></figure>
               <div class="x-article__body">
                 <p class="x-article__lede">Before there was a mind, there was a universe, and every atom in your body has a story that began in the stars.</p>
                 <p>When people come to me wanting to change their mind, I sometimes ask a strange question. "Where did your mind come from?"</p>
@@ -532,6 +535,7 @@
                 <h2>The Spark of Life</h2>
                 <p class="x-article__meta"><time datetime="2026-11-28">28 Nov 2026</time> · By <b>Siddharth Khobragade</b> · 4 min read</p>
               </header>
+              <figure class="x-article__fig"><img src="images/mind/post2-first-cells.jpg" alt="Illustration for The Spark of Life" loading="lazy" /></figure>
               <div class="x-article__body">
                 <p class="x-article__lede">On a young, harsh Earth, star stuff came alive as tiny cells, and those cells learned the first lesson of every mind: notice and respond.</p>
                 <p>In Part 1, we followed the atoms in your body from the Big Bang into the hearts of stars, and finally onto a young planet called Earth.</p>
@@ -585,6 +589,7 @@
                 <h2>The First Messengers</h2>
                 <p class="x-article__meta"><time datetime="2026-11-28">28 Nov 2026</time> · By <b>Siddharth Khobragade</b> · 4 min read</p>
               </header>
+              <figure class="x-article__fig"><img src="images/mind/post3-first-nerves.jpg" alt="Illustration for The First Messengers" loading="lazy" /></figure>
               <div class="x-article__body">
                 <p class="x-article__lede">When cells began living together as animals, they needed a fast way to talk, and the first nerves were born, still glowing today in the jellyfish.</p>
                 <p>In Part 2, we met the first living cells. For billions of years, they mostly lived alone, noticing and responding to the world one tiny cell at a time.</p>
@@ -637,6 +642,7 @@
                 <h2>The First Brains</h2>
                 <p class="x-article__meta"><time datetime="2026-11-28">28 Nov 2026</time> · By <b>Siddharth Khobragade</b> · 4 min read</p>
               </header>
+              <figure class="x-article__fig"><img src="images/mind/post4-first-brains.jpg" alt="Illustration for The First Brains" loading="lazy" /></figure>
               <div class="x-article__body">
                 <p class="x-article__lede">When animals got a front and a back, their nerves crowded together at the head, and the first brains began to steer life toward food and away from danger.</p>
                 <p>In Part 3, we met the first nerves. The jellyfish showed us a nerve net: messages spreading in every direction, with no one in charge.</p>
@@ -688,6 +694,7 @@
                 <h2>The Animal Mind</h2>
                 <p class="x-article__meta"><time datetime="2026-11-28">28 Nov 2026</time> · By <b>Siddharth Khobragade</b> · 4 min read</p>
               </header>
+              <figure class="x-article__fig"><img src="images/mind/post5-animal-mind.jpg" alt="Illustration for The Animal Mind" loading="lazy" /></figure>
               <div class="x-article__body">
                 <p class="x-article__lede">For hundreds of millions of years, the animal mind had one main job: keep you alive, and that ancient alarm system still lives inside you today.</p>
                 <p>In Part 4, we watched the first brains appear. Animals gathered their nerves into a control centre and began to choose a direction.</p>
@@ -743,6 +750,7 @@
                 <h2>The Human Mind and Language</h2>
                 <p class="x-article__meta"><time datetime="2026-11-28">28 Nov 2026</time> · By <b>Siddharth Khobragade</b> · 4 min read</p>
               </header>
+              <figure class="x-article__fig"><img src="images/mind/post6-language.jpg" alt="Illustration for The Human Mind and Language" loading="lazy" /></figure>
               <div class="x-article__body">
                 <p class="x-article__lede">One animal learned to turn sounds into words and marks into symbols, and with language, the human mind could share the past and imagine the future.</p>
                 <p>In Part 5, we met the survival system: the ancient alarm we share with other animals. It is fast, powerful and focused on one thing, staying alive.</p>
@@ -796,6 +804,7 @@
                 <h2>The Conscious and Subconscious Mind</h2>
                 <p class="x-article__meta"><time datetime="2026-11-28">28 Nov 2026</time> · By <b>Siddharth Khobragade</b> · 4 min read</p>
               </header>
+              <figure class="x-article__fig"><img src="images/mind/post7-iceberg.jpg" alt="Illustration for The Conscious and Subconscious Mind" loading="lazy" /></figure>
               <div class="x-article__body">
                 <p class="x-article__lede">You are aware of only a small part of what your mind does, and the quiet autopilot underneath, your subconscious, runs much of your day through habits and feelings.</p>
                 <p>In Part 6, we saw how language gave humans the power to share the past and imagine the future.</p>
@@ -851,6 +860,7 @@
                 <h2>How You Can Change Your Mind Today</h2>
                 <p class="x-article__meta"><time datetime="2026-11-28">28 Nov 2026</time> · By <b>Siddharth Khobragade</b> · 4 min read</p>
               </header>
+              <figure class="x-article__fig"><img src="images/mind/post8-sunrise-calm.jpg" alt="Illustration for How You Can Change Your Mind Today" loading="lazy" /></figure>
               <div class="x-article__body">
                 <p class="x-article__lede">From stardust to you, the story has always been about change, and hypnosis, NLP and self-hypnosis are three simple ways to start changing your own mind.</p>
                 <p>We've come a long way together.</p>
