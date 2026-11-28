@@ -293,6 +293,25 @@
       .x-js .x-reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out); }
       .x-js .x-reveal.is-in { opacity: 1; transform: none; }
       @media (prefers-reduced-motion: reduce) { .x-js .x-reveal { opacity: 1; transform: none; transition: none; } }
+          .x-cats { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); gap: 12px; }
+      .x-cat { display: grid; gap: 6px; justify-items: start; text-align: left; padding: 20px; border-radius: var(--r-m); background: var(--fill-tertiary); border: 1px solid var(--stroke-secondary); color: var(--text-primary); cursor: pointer; font: inherit; transition: border-color var(--dur-quick) ease, transform var(--dur-quick) ease; }
+      .x-cat:hover { border-color: var(--x-gold); transform: translateY(-2px); }
+      .x-cat svg { width: 36px; height: 36px; fill: none; stroke: var(--x-gold); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; margin-bottom: 6px; }
+      .x-cat b { font: var(--type-body-strong); font-size: 17px; }
+      .x-cat span { font: var(--type-small); color: var(--text-secondary); line-height: 1.4; }
+      .x-cat em { font-style: normal; font: var(--type-tag); letter-spacing: 0.12em; text-transform: uppercase; color: var(--x-gold); margin-top: 4px; }
+      .x-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; position: sticky; top: 64px; z-index: 5; padding: 10px 0; background: var(--x-navy); }
+      .x-chip { min-height: 40px; padding: 0 16px; border-radius: var(--r-pill); border: 1px solid var(--stroke-primary); background: transparent; color: var(--text-primary); font: var(--type-label); cursor: pointer; white-space: nowrap; }
+      .x-chip:hover { border-color: var(--x-gold); }
+      .x-chip.is-on { background: var(--x-gold); border-color: var(--x-gold); color: var(--x-navy); }
+      .x-empty { padding: 28px; border-radius: var(--r-m); background: var(--fill-tertiary); color: var(--text-secondary); text-align: center; margin-bottom: 16px; }
+      .x-linkbtn { background: none; border: 0; padding: 0; color: var(--x-gold-soft); text-decoration: underline; font: inherit; cursor: pointer; }
+      @media (max-width: 599px) { .x-chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); } .x-chips::-webkit-scrollbar { display: none; } }
+      #x-posts > .x-card[hidden], .x-subchips[hidden], .x-empty[hidden] { display: none !important; }
+      .x-subchips { position: static; padding-top: 0; margin-top: -12px; }
+      .x-subchips__label { align-self: center; font: var(--type-tag); letter-spacing: 0.14em; text-transform: uppercase; color: var(--x-gold); margin-right: 4px; white-space: nowrap; }
+      .x-chip--sub { min-height: 34px; font-size: 13px; border-style: dashed; }
+      .x-chip small { opacity: .7; margin-left: 4px; }
           .x-card__media--img { padding: 0; } .x-card__media--img img { width: 100%; height: 100%; object-fit: cover; display: block; }
       .x-article__fig { margin: 0; border-radius: var(--r-l); overflow: hidden; border: 1px solid var(--stroke-secondary); } .x-article__fig img { width: 100%; display: block; aspect-ratio: 16 / 9; object-fit: cover; }
       .x-sources { font-size: var(--size-small); } .x-sources a, .x-news a { color: var(--x-gold-soft); overflow-wrap: anywhere; }
@@ -301,6 +320,7 @@
       .x-news p { margin: 0; } .x-news ul { margin: 0; padding-left: 18px; font-size: var(--size-small); }
       .x-faq { display: grid; gap: 10px; } .x-faq details { border-radius: var(--r-m); background: var(--fill-tertiary); border: 1px solid var(--stroke-secondary); padding: 14px 18px; }
       .x-faq summary { cursor: pointer; font: var(--type-body-strong); } .x-faq details p { margin: 10px 0 0; color: var(--text-secondary); }
+      .x-subfig { margin: 4px 0 8px; border-radius: var(--r-m); overflow: hidden; border: 1px solid var(--stroke-secondary); } .x-subfig img { width: 100%; display: block; aspect-ratio: 16 / 9; object-fit: cover; }
       .x-pn { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
     </style>
       <meta name="keywords" content="conscious vs subconscious mind, how to reprogram your subconscious mind, subconscious reprogramming 2026, habits autopilot, dopamine detox" />
@@ -389,7 +409,7 @@
           <h1>The Conscious and Subconscious Mind</h1>
           <p class="x-hero__promise">What Is Mind? Part 7 of 8</p>
           <div class="x-actions">
-            <a class="x-textlink" href="#read">Read the article ↓</a>
+            <a class="x-textlink" href="#categories">Browse the categories</a>
           </div>
         </div>
       </section>
@@ -510,6 +530,28 @@
           });
         }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
         document.querySelectorAll(".x-reveal").forEach(function (el) { io.observe(el); });
+      })();
+    </script>
+    <script>
+      (function () {
+        var cards = [].slice.call(document.querySelectorAll("#x-posts > .x-card"));
+        var chips = [].slice.call(document.querySelectorAll(".x-chip"));
+        var empty = document.querySelector(".x-empty");
+        function apply(f, scroll) {
+          var n = 0;
+          cards.forEach(function (c) { var on = f === "all" || (" " + (c.getAttribute("data-cat") || "") + " ").indexOf(" " + f + " ") > -1; c.hidden = !on; if (on) { n++; c.classList.add("is-in"); } });
+          var subs = document.querySelector(".x-subchips"); var isSub = !!document.querySelector('.x-chip--sub[data-f="' + f + '"]');
+          chips.forEach(function (b) { b.classList.toggle("is-on", b.getAttribute("data-f") === f || (isSub && b.getAttribute("data-f") === "health")); });
+          if (subs) subs.hidden = !(f === "health" || isSub);
+          empty.hidden = n > 0;
+          if (history.replaceState) history.replaceState(null, "", f === "all" ? location.pathname : "#cat-" + f);
+          if (scroll) document.getElementById("articles").scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+        document.addEventListener("click", function (e) {
+          var b = e.target.closest("[data-f]"); if (!b) return;
+          apply(b.getAttribute("data-f"), !b.classList.contains("x-chip"));
+        });
+        var h = location.hash.match(/^#cat-([a-z-]+)/); if (h) apply(h[1], true);
       })();
     </script>
   </body>
