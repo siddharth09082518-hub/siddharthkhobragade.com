@@ -307,6 +307,11 @@
       .x-empty { padding: 28px; border-radius: var(--r-m); background: var(--fill-tertiary); color: var(--text-secondary); text-align: center; margin-bottom: 16px; }
       .x-linkbtn { background: none; border: 0; padding: 0; color: var(--x-gold-soft); text-decoration: underline; font: inherit; cursor: pointer; }
       @media (max-width: 599px) { .x-chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); } .x-chips::-webkit-scrollbar { display: none; } }
+      #x-posts > .x-card[hidden], .x-subchips[hidden], .x-empty[hidden] { display: none !important; }
+      .x-subchips { position: static; padding-top: 0; margin-top: -12px; }
+      .x-subchips__label { align-self: center; font: var(--type-tag); letter-spacing: 0.14em; text-transform: uppercase; color: var(--x-gold); margin-right: 4px; white-space: nowrap; }
+      .x-chip--sub { min-height: 34px; font-size: 13px; border-style: dashed; }
+      .x-chip small { opacity: .7; margin-left: 4px; }
     </style>
   </head>
   <body>
@@ -407,9 +412,10 @@
 
         <section class="section" id="articles">
           <div class="x-chips" role="toolbar" aria-label="Filter posts by category"><button class="x-chip is-on" type="button" data-f="all">All</button><button class="x-chip" type="button" data-f="ai">AI &amp; Technology</button><button class="x-chip" type="button" data-f="sports">Sports</button><button class="x-chip" type="button" data-f="news">News &amp; Current Affairs</button><button class="x-chip" type="button" data-f="entertainment">Movies &amp; OTT</button><button class="x-chip" type="button" data-f="games">Games</button><button class="x-chip" type="button" data-f="trends">Viral Trends</button><button class="x-chip" type="button" data-f="money-online">Make Money Online</button><button class="x-chip" type="button" data-f="finance">Personal Finance</button><button class="x-chip" type="button" data-f="health">Health &amp; Mind</button><button class="x-chip" type="button" data-f="travel">Travel &amp; Spirituality</button><button class="x-chip" type="button" data-f="food">Food &amp; Recipes</button><button class="x-chip" type="button" data-f="education">Education &amp; Careers</button></div>
+          <div class="x-chips x-subchips" role="toolbar" aria-label="Health and Mind sections" hidden><span class="x-subchips__label">Health &amp; Mind:</span><button class="x-chip x-chip--sub" type="button" data-f="stress" data-parent="health">Stress & Overwhelm <small>3</small></button><button class="x-chip x-chip--sub" type="button" data-f="nervous" data-parent="health">Nervous System & Calm <small>3</small></button><button class="x-chip x-chip--sub" type="button" data-f="sleep" data-parent="health">Sleep <small>1</small></button><button class="x-chip x-chip--sub" type="button" data-f="students" data-parent="health">Students & Exams <small>1</small></button><button class="x-chip x-chip--sub" type="button" data-f="parents" data-parent="health">For Parents <small>1</small></button><button class="x-chip x-chip--sub" type="button" data-f="subconscious" data-parent="health">Subconscious Mind & Habits <small>2</small></button><button class="x-chip x-chip--sub" type="button" data-f="hypnosis" data-parent="health">Hypnosis & Self-Hypnosis <small>2</small></button><button class="x-chip x-chip--sub" type="button" data-f="mind-science" data-parent="health">Mind Science <small>7</small></button></div>
           <p class="x-empty" hidden>New posts in this category are coming soon. Meanwhile, explore <button type="button" class="x-linkbtn" data-f="all">all posts</button>.</p>
           <div class="x-explore" id="x-posts">
-                        <article class="x-card x-reveal" data-cat="health">
+                        <article class="x-card x-reveal" data-cat="health mind-science">
               <div class="x-card__media" aria-hidden="true" style="padding:0"><img src="images/mind/post1-stardust.jpg" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block" /></div>
               <div class="x-card__body">
                 <p class="x-card__kicker">Health &amp; Mind · What Is Mind? Part 1</p>
@@ -418,7 +424,7 @@
                 <a class="btn" href="what-is-mind-1-big-bang-stardust.html">Read</a>
               </div>
             </article>
-            <article class="x-card x-reveal" data-cat="health">
+            <article class="x-card x-reveal" data-cat="health mind-science">
               <div class="x-card__media" aria-hidden="true" style="padding:0"><img src="images/mind/post2-first-cells.jpg" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block" /></div>
               <div class="x-card__body">
                 <p class="x-card__kicker">Health &amp; Mind · What Is Mind? Part 2</p>
@@ -427,7 +433,7 @@
                 <a class="btn" href="what-is-mind-2-origin-of-life-first-cells.html">Read</a>
               </div>
             </article>
-            <article class="x-card x-reveal" data-cat="health">
+            <article class="x-card x-reveal" data-cat="health mind-science nervous">
               <div class="x-card__media" aria-hidden="true" style="padding:0"><img src="images/mind/post3-first-nerves.jpg" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block" /></div>
               <div class="x-card__body">
                 <p class="x-card__kicker">Health &amp; Mind · What Is Mind? Part 3</p>
@@ -436,7 +442,7 @@
                 <a class="btn" href="what-is-mind-3-first-nerves-nervous-system.html">Read</a>
               </div>
             </article>
-            <article class="x-card x-reveal" data-cat="health">
+            <article class="x-card x-reveal" data-cat="health mind-science">
               <div class="x-card__media" aria-hidden="true" style="padding:0"><img src="images/mind/post4-first-brains.jpg" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block" /></div>
               <div class="x-card__body">
                 <p class="x-card__kicker">Health &amp; Mind · What Is Mind? Part 4</p>
@@ -445,7 +451,7 @@
                 <a class="btn" href="what-is-mind-4-first-brains-brain-evolution.html">Read</a>
               </div>
             </article>
-            <article class="x-card x-reveal" data-cat="health">
+            <article class="x-card x-reveal" data-cat="health mind-science stress nervous">
               <div class="x-card__media" aria-hidden="true" style="padding:0"><img src="images/mind/post5-animal-mind.jpg" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block" /></div>
               <div class="x-card__body">
                 <p class="x-card__kicker">Health &amp; Mind · What Is Mind? Part 5</p>
@@ -454,7 +460,7 @@
                 <a class="btn" href="what-is-mind-5-animal-mind-fight-flight-freeze.html">Read</a>
               </div>
             </article>
-            <article class="x-card x-reveal" data-cat="health">
+            <article class="x-card x-reveal" data-cat="health mind-science">
               <div class="x-card__media" aria-hidden="true" style="padding:0"><img src="images/mind/post6-language.jpg" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block" /></div>
               <div class="x-card__body">
                 <p class="x-card__kicker">Health &amp; Mind · What Is Mind? Part 6</p>
@@ -463,7 +469,7 @@
                 <a class="btn" href="what-is-mind-6-human-mind-language.html">Read</a>
               </div>
             </article>
-            <article class="x-card x-reveal" data-cat="health">
+            <article class="x-card x-reveal" data-cat="health mind-science subconscious">
               <div class="x-card__media" aria-hidden="true" style="padding:0"><img src="images/mind/post7-iceberg.jpg" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block" /></div>
               <div class="x-card__body">
                 <p class="x-card__kicker">Health &amp; Mind · What Is Mind? Part 7</p>
@@ -472,7 +478,7 @@
                 <a class="btn" href="what-is-mind-7-conscious-subconscious-mind.html">Read</a>
               </div>
             </article>
-            <article class="x-card x-reveal" data-cat="health">
+            <article class="x-card x-reveal" data-cat="health hypnosis subconscious">
               <div class="x-card__media" aria-hidden="true" style="padding:0"><img src="images/mind/post8-sunrise-calm.jpg" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block" /></div>
               <div class="x-card__body">
                 <p class="x-card__kicker">Health &amp; Mind · What Is Mind? Part 8</p>
@@ -481,7 +487,7 @@
                 <a class="btn" href="what-is-mind-8-change-your-mind-hypnosis-nlp.html">Read</a>
               </div>
             </article>
-            <article class="x-card x-reveal" data-cat="health">
+            <article class="x-card x-reveal" data-cat="health stress nervous">
             <div class="x-card__media" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M6 20c4-6 8-6 12 0s8 6 12 0 8-6 12 0"/><path d="M6 29c4-4 8-4 12 0s8 4 12 0 8-4 12 0"/><path d="M6 38c4-3 8-3 12 0s8 3 12 0 8-3 12 0"/></svg></div>
             <div class="x-card__body">
               <p class="x-card__kicker">Stress</p>
@@ -491,7 +497,7 @@
               <a class="btn" href="#breathing">Read</a>
             </div>
           </article>
-            <article class="x-card x-reveal" data-cat="education health">
+            <article class="x-card x-reveal" data-cat="education health students parents stress">
               <div class="x-card__media" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 10 4 19l20 9 20-9-20-9z"/><path d="M12 23v9c0 3 5.5 6 12 6s12-3 12-6v-9"/><path d="M44 19v11"/></svg></div>
               <div class="x-card__body">
                 <p class="x-card__kicker">Students</p>
@@ -501,7 +507,7 @@
                 <a class="btn" href="#exam-fear">Read</a>
               </div>
             </article>
-            <article class="x-card x-reveal" data-cat="health">
+            <article class="x-card x-reveal" data-cat="health sleep">
               <div class="x-card__media" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M30 8a15 15 0 1 0 10 25A13 13 0 0 1 30 8z"/><path d="M36 10h6l-6 7h6"/></svg></div>
               <div class="x-card__body">
                 <p class="x-card__kicker">Sleep</p>
@@ -511,7 +517,7 @@
                 <a class="btn" href="#sleep">Read</a>
               </div>
             </article>
-            <article class="x-card x-reveal" data-cat="health">
+            <article class="x-card x-reveal" data-cat="health hypnosis">
               <div class="x-card__media" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M4 24s7-12 20-12 20 12 20 12-7 12-20 12S4 24 4 24z"/><circle cx="24" cy="24" r="6"/><path d="M24 4v3M24 41v3M9 9l2 2M37 37l2 2M39 9l-2 2M11 37l-2 2"/></svg></div>
               <div class="x-card__body">
                 <p class="x-card__kicker">Hypnosis</p>
@@ -734,7 +740,9 @@
         function apply(f, scroll) {
           var n = 0;
           cards.forEach(function (c) { var on = f === "all" || (" " + (c.getAttribute("data-cat") || "") + " ").indexOf(" " + f + " ") > -1; c.hidden = !on; if (on) { n++; c.classList.add("is-in"); } });
-          chips.forEach(function (b) { b.classList.toggle("is-on", b.getAttribute("data-f") === f); });
+          var subs = document.querySelector(".x-subchips"); var isSub = !!document.querySelector('.x-chip--sub[data-f="' + f + '"]');
+          chips.forEach(function (b) { b.classList.toggle("is-on", b.getAttribute("data-f") === f || (isSub && b.getAttribute("data-f") === "health")); });
+          if (subs) subs.hidden = !(f === "health" || isSub);
           empty.hidden = n > 0;
           if (history.replaceState) history.replaceState(null, "", f === "all" ? location.pathname : "#cat-" + f);
           if (scroll) document.getElementById("articles").scrollIntoView({ behavior: "smooth", block: "start" });
