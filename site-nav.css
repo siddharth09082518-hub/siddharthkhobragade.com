@@ -68,4 +68,4 @@
 .x-wa { position: fixed; right: 18px; bottom: 18px; z-index: 999; display: flex; align-items: center; gap: 8px; height: 54px; padding: 0 18px 0 14px; border-radius: 999px; background: #25D366; color: #fff; font: 600 15px/1 system-ui, sans-serif; text-decoration: none; box-shadow: 0 6px 20px rgba(0,0,0,.25); }
 .x-wa svg { width: 28px; height: 28px; }
 .x-wa:hover { background: #1ebe5b; }
-@media (max-width: 600px) { .x-wa span { display: none; } .x-wa { padding: 0; width: 56px; justify-content: center; } }
+@media (max-width: 600px) { .x-wa { height: 48px; padding: 0 14px 0 10px; font-size: 14px; right: 12px; bottom: 12px; } .x-wa svg { width: 24px; height: 24px; } }
