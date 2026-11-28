@@ -14,7 +14,7 @@
     <meta property="og:description" content="Simple, practical books by Mind Coach Siddharth Khobragade on stress, self-hypnosis, positive thinking and exam success." />
     <meta property="og:url" content="https://www.siddharthkhobragade.com/books.html" />
     <meta name="twitter:card" content="summary" />
-    <meta name="twitter:site" content="@Hypnotherapy_SK" />
+    <meta name="twitter:site" content="@MindIsEvrythng" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -150,6 +150,27 @@
       .x-inside p { color: var(--text-secondary); font-size: var(--size-prose); line-height: 1.5; max-width: 30ch; }
       @media (max-width: 760px) { .x-inside { grid-template-columns: 1fr; } }
 
+      /* Jump links under the hero */
+      .x-jump { justify-content: center; }
+
+      /* Book catalogue: portrait covers with several buy buttons each */
+      .x-books { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 16px; }
+      .x-book {
+        display: flex; flex-direction: column; border-radius: var(--r-l);
+        background: var(--fill-tertiary); border: 1px solid var(--stroke-secondary);
+        transition: border-color var(--dur-quick) ease; overflow: hidden;
+      }
+      .x-book:hover { border-color: var(--stroke-primary); }
+      .x-book__cover { margin: 0; aspect-ratio: 3 / 4; background: var(--x-navy-deep); display: grid; place-items: center; padding: 16px; }
+      .x-book__cover img { width: 100%; height: 100%; object-fit: contain; border-radius: 4px; }
+      .x-book__body { display: flex; flex-direction: column; gap: 8px; padding: 16px 20px 20px; flex: 1; }
+      .x-book__series { font: var(--type-tag); letter-spacing: 0.12em; text-transform: uppercase; color: var(--x-gold); }
+      .x-book h3 { font: var(--type-heading); }
+      .x-book p { color: var(--text-secondary); font: var(--type-body); }
+      .x-book__buy { display: grid; gap: 8px; margin-top: auto; padding-top: 8px; }
+      .x-book__buy a { width: 100%; justify-content: center; }
+      .x-group-link { display: flex; justify-content: center; margin-top: 20px; }
+
       /* Closing band */
       .x-contact { text-align: center; display: grid; justify-items: center; gap: 18px; padding: clamp(36px, 6vw, 64px) 24px; border-radius: var(--r-xl); background: radial-gradient(ellipse at 50% 0%, #1d2759 0%, var(--x-navy-card) 70%); border: 1px solid var(--stroke-secondary); }
       .x-contact h2 { font: var(--type-title); max-width: 22ch; }
@@ -193,15 +214,21 @@
         <div class="x-hero__copy">
           <p class="x-eyebrow">Books</p>
           <h1>Books to help you change your mind and your life</h1>
-          <p class="x-hero__promise">After more than 24 years of helping people, I have put my most useful techniques into simple, easy-to-read books.</p>
+          <p class="x-hero__promise">Written in plain, easy language with real stories and small daily exercises. Buy the PDF for instant download, or get the Kindle eBook or paperback on Amazon.</p>
           <div class="x-actions">
-            <a class="x-btn-gold x-btn-gold--lg" href="https://digitalshelf.sanghaglobaldynamics.com/" target="_blank" rel="noopener">Visit the Book Store</a>
-            <a class="x-textlink" href="#topics">See the topics</a>
+            <a class="x-btn-gold x-btn-gold--lg" href="#mind-books">See the books</a>
           </div>
         </div>
       </section>
 
       <main class="main">
+        <nav class="links x-jump" aria-label="Book groups">
+          <a class="btn" href="#mind-books">Mind books</a>
+          <a class="btn" href="#smart-study">Smart Study series</a>
+          <a class="btn" href="#ssc-mind-maps">SSC Mind Maps</a>
+          <a class="btn" href="#engineering">Engineering notes</a>
+        </nav>
+
         <section class="section" id="inside">
           <div class="head x-center x-reveal">
             <p class="head__eyebrow">What's inside</p>
@@ -226,36 +253,210 @@
           </div>
         </section>
 
-        <section class="section" id="topics">
+        <section class="section" id="mind-books">
           <div class="head x-center x-reveal">
-            <p class="head__eyebrow">Topics</p>
-            <h2>Find the book for what you are facing.</h2>
+            <p class="head__eyebrow">Mind books</p>
+            <h2>For stress, anxiety, habits, confidence and a calmer mind.</h2>
           </div>
-          <div class="cards x-help">
-            <div class="x-reveal">
-              <div class="x-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M6 24c4-6 8-6 12 0s8 6 12 0 8-6 12 0"/><path d="M6 33c4-4 8-4 12 0s8 4 12 0 8-4 12 0"/><path d="M33 8a7 7 0 1 0 7 9 6 6 0 0 1-7-9z"/></svg></div>
-              <h3>Stress, anxiety and calming the nervous system</h3>
-              <p>Simple ways to settle a racing mind and body.</p>
-              <a class="x-textlink" href="https://digitalshelf.sanghaglobaldynamics.com/" target="_blank" rel="noopener">Browse in store</a>
-            </div>
-            <div class="x-reveal">
-              <div class="x-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="17"/><circle cx="24" cy="24" r="11"/><circle cx="24" cy="24" r="5"/></svg></div>
-              <h3>Self-hypnosis and reprogramming the mind</h3>
-              <p>Guided techniques to reach your subconscious on your own.</p>
-              <a class="x-textlink" href="https://digitalshelf.sanghaglobaldynamics.com/" target="_blank" rel="noopener">Browse in store</a>
-            </div>
-            <div class="x-reveal">
-              <div class="x-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="7"/><path d="M24 6v6M24 36v6M6 24h6M36 24h6M11 11l4 4M33 33l4 4M37 11l-4 4M15 33l-4 4"/></svg></div>
-              <h3>Manifestation and positive thinking</h3>
-              <p>Train your thoughts to support your goals.</p>
-              <a class="x-textlink" href="https://digitalshelf.sanghaglobaldynamics.com/" target="_blank" rel="noopener">Browse in store</a>
-            </div>
-            <div class="x-reveal">
-              <div class="x-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 10 4 19l20 9 20-9-20-9z"/><path d="M12 23v9c0 3 5.5 6 12 6s12-3 12-6v-9"/><path d="M44 19v11"/></svg></div>
-              <h3>Exam stress and smart study for students</h3>
-              <p>Focus, memory and calm before exams.</p>
-              <a class="x-textlink" href="https://digitalshelf.sanghaglobaldynamics.com/" target="_blank" rel="noopener">Browse in store</a>
-            </div>
+          <div class="x-books">
+            <article class="x-book x-reveal">
+              <figure class="x-book__cover"><img src="covers/21-days.jpg" alt="Cover of 21 Days to Reprogram Your Mind" /></figure>
+              <div class="x-book__body">
+                <h3>21 Days to Reprogram Your Mind</h3>
+                <p>One small step a day to change old habits and old thoughts, using simple self-hypnosis and NLP.</p>
+                <div class="x-book__buy">
+                  <a class="x-btn-gold" href="https://superprofile.bio/vp/21-days-to-reprogram-your-mind---hypnotherapy---nlp-ebook" target="_blank" rel="noopener">Buy PDF ₹199</a>
+                  <a class="btn" href="https://www.amazon.in/dp/B0HHKXF321" target="_blank" rel="noopener">Kindle eBook</a>
+                  <a class="btn" href="https://www.amazon.com/dp/B0HL6P3CDG" target="_blank" rel="noopener">Paperback</a>
+                </div>
+              </div>
+            </article>
+            <article class="x-book x-reveal">
+              <figure class="x-book__cover"><img src="covers/manifestation-code.jpg" alt="Cover of The Manifestation Code" loading="lazy" /></figure>
+              <div class="x-book__body">
+                <h3>The Manifestation Code</h3>
+                <p>21 days to bring your mind, your beliefs and your actions together, so your goals start to move.</p>
+                <div class="x-book__buy">
+                  <a class="x-btn-gold" href="https://superprofile.bio/vp/the-manifestation-code---21-day-hypnotherapy---nlp-ebook" target="_blank" rel="noopener">Buy PDF ₹199</a>
+                  <a class="btn" href="https://www.amazon.in/dp/B0HL6N68SM" target="_blank" rel="noopener">Kindle eBook</a>
+                  <a class="btn" href="https://www.amazon.com/dp/B0HL8LVKYQ" target="_blank" rel="noopener">Paperback</a>
+                </div>
+              </div>
+            </article>
+            <article class="x-book x-reveal">
+              <figure class="x-book__cover"><img src="covers/nervous-system-reset.jpg" alt="Cover of The Nervous System Reset" loading="lazy" /></figure>
+              <div class="x-book__body">
+                <h3>The Nervous System Reset</h3>
+                <p>A 30-day self-hypnosis workbook for anxiety. One page a day to calm your body and mind.</p>
+                <div class="x-book__buy">
+                  <a class="x-btn-gold" href="https://superprofile.bio/vp/the-nervous-system-reset---30-day-self-hypnosis-workbook" target="_blank" rel="noopener">Buy PDF ₹299</a>
+                  <a class="btn" href="https://www.amazon.in/dp/B0HPB4WN5R" target="_blank" rel="noopener">Kindle eBook</a>
+                  <a class="btn" href="https://www.amazon.com/dp/B0HMZ6BJFZ" target="_blank" rel="noopener">Paperback</a>
+                </div>
+              </div>
+            </article>
+            <article class="x-book x-reveal">
+              <figure class="x-book__cover"><img src="covers/older-than-language.jpg" alt="Cover of Older Than Language" loading="lazy" /></figure>
+              <div class="x-book__body">
+                <h3>Older Than Language</h3>
+                <p>The amazing story of the survival system inside you, and why it still runs your fear, stress and moods today.</p>
+                <div class="x-book__buy">
+                  <a class="x-btn-gold" href="https://superprofile.bio/vp/older-than-language---your-survival-brain-explained--ebook-" target="_blank" rel="noopener">Buy PDF ₹249</a>
+                  <a class="btn" href="https://www.amazon.in/dp/B0HL6NYHYK" target="_blank" rel="noopener">Kindle eBook</a>
+                  <a class="btn" href="https://www.amazon.com/dp/B0HL77H77X" target="_blank" rel="noopener">Paperback</a>
+                </div>
+              </div>
+            </article>
+            <article class="x-book x-reveal">
+              <figure class="x-book__cover"><img src="covers/boy-who-couldnt-go-home.jpg" alt="Cover of The Boy Who Couldn't Go Home" loading="lazy" /></figure>
+              <div class="x-book__body">
+                <h3>The Boy Who Couldn't Go Home</h3>
+                <p>A short, touching illustrated story about failing, and the stranger who waited. For anyone who has felt like giving up.</p>
+                <div class="x-book__buy">
+                  <a class="x-btn-gold" href="https://superprofile.bio/vp/the-boy-who-couldn-t-go-home---illustrated-story-ebook" target="_blank" rel="noopener">Buy PDF ₹149</a>
+                  <a class="btn" href="https://www.amazon.com/dp/B0HPDW5BLY" target="_blank" rel="noopener">Paperback</a>
+                </div>
+              </div>
+            </article>
+            <article class="x-book x-reveal">
+              <figure class="x-book__cover"><img src="covers/mind-reset-bundle.jpg" alt="The Mind Reset Bundle: planner, workbook and affirmation cards" loading="lazy" /></figure>
+              <div class="x-book__body">
+                <h3>The Mind Reset Bundle</h3>
+                <p>3-in-1: a 2027 Mindset &amp; Wellness Planner, a 21-Day Mind Reset Workbook and 36 affirmation cards.</p>
+                <div class="x-book__buy">
+                  <a class="x-btn-gold" href="https://superprofile.bio/vp/the-mind-reset-bundle---2027-planner---workbook---36-cards" target="_blank" rel="noopener">Buy bundle ₹499</a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="smart-study">
+          <div class="head x-center x-reveal">
+            <p class="head__eyebrow">Smart Study series</p>
+            <h2>For school and college students, and anyone preparing for exams.</h2>
+          </div>
+          <div class="x-books">
+            <article class="x-book x-reveal">
+              <figure class="x-book__cover"><img src="covers/smart-study.jpg" alt="Cover of Smart Study + Calm Mind" loading="lazy" /></figure>
+              <div class="x-book__body">
+                <p class="x-book__series">Book 1</p>
+                <h3>Smart Study + Calm Mind</h3>
+                <p>The topper method for every student: how to study, plan and stay calm before exams.</p>
+                <div class="x-book__buy">
+                  <a class="x-btn-gold" href="https://www.amazon.in/dp/B0HS1HNLCC" target="_blank" rel="noopener">Kindle eBook ₹149</a>
+                  <a class="btn" href="https://www.amazon.com/dp/B0HS1HPY4R" target="_blank" rel="noopener">Paperback</a>
+                  <a class="btn" href="https://superprofile.bio/vp/smart-study-series-·-set-of-3-books--study--memory--mind-maps-" target="_blank" rel="noopener">Set of 3 PDFs ₹299</a>
+                </div>
+              </div>
+            </article>
+            <article class="x-book x-reveal">
+              <figure class="x-book__cover"><img src="covers/memory-power.jpg" alt="Cover of Memory Power" loading="lazy" /></figure>
+              <div class="x-book__body">
+                <p class="x-book__series">Book 2</p>
+                <h3>Memory Power</h3>
+                <p>Remember anything with pictures, links and places. Fun memory tricks for school and competitive exams.</p>
+                <div class="x-book__buy">
+                  <a class="x-btn-gold" href="https://www.amazon.in/dp/B0HS1M2MV2" target="_blank" rel="noopener">Kindle eBook ₹149</a>
+                  <a class="btn" href="https://www.amazon.com/dp/B0HS1G6WR4" target="_blank" rel="noopener">Paperback</a>
+                  <a class="btn" href="https://superprofile.bio/vp/smart-study-series-·-set-of-3-books--study--memory--mind-maps-" target="_blank" rel="noopener">Set of 3 PDFs ₹299</a>
+                </div>
+              </div>
+            </article>
+            <article class="x-book x-reveal">
+              <figure class="x-book__cover"><img src="covers/mind-maps.jpg" alt="Cover of Mind Maps" loading="lazy" /></figure>
+              <div class="x-book__body">
+                <p class="x-book__series">Book 3</p>
+                <h3>Mind Maps</h3>
+                <p>Turn any chapter into one colourful page that is easy to revise and hard to forget.</p>
+                <div class="x-book__buy">
+                  <a class="x-btn-gold" href="https://www.amazon.in/dp/B0HSLKXT3S" target="_blank" rel="noopener">Kindle eBook ₹149</a>
+                  <a class="btn" href="https://www.amazon.com/dp/B0HSLXZ7YN" target="_blank" rel="noopener">Paperback</a>
+                  <a class="btn" href="https://superprofile.bio/vp/smart-study-series-·-set-of-3-books--study--memory--mind-maps-" target="_blank" rel="noopener">Set of 3 PDFs ₹299</a>
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="x-group-link"><a class="x-textlink" href="https://superprofile.bio/vp/free-sample-·-smart-study-series--13-pages-" target="_blank" rel="noopener">See 13 sample pages for ₹1</a></div>
+        </section>
+
+        <section class="section" id="ssc-mind-maps">
+          <div class="head x-center x-reveal">
+            <p class="head__eyebrow">SSC Mind Maps · Std 10 (Maharashtra Board)</p>
+            <h2>Subject-wise revision books made from the Balbharati textbooks.</h2>
+            <p class="head__sub">All 6 books come together as one set.</p>
+          </div>
+          <div class="x-books">
+            <article class="x-book x-reveal">
+              <figure class="x-book__cover"><img src="covers/ssc-science-1.jpg" alt="Cover of SSC Mind Maps Science Part 1" loading="lazy" /></figure>
+              <div class="x-book__body">
+                <h3>Science Part 1</h3>
+                <p>All 10 chapters of Std 10 Science Part 1 as colourful mind maps.</p>
+                <div class="x-book__buy"><a class="x-btn-gold" href="https://superprofile.bio/vp/ssc-mind-maps-·-std-10-·-complete-set-of-6-books--all-subjects-" target="_blank" rel="noopener">Full set of 6 ₹399</a></div>
+              </div>
+            </article>
+            <article class="x-book x-reveal">
+              <figure class="x-book__cover"><img src="covers/ssc-science-2.jpg" alt="Cover of SSC Mind Maps Science Part 2" loading="lazy" /></figure>
+              <div class="x-book__body">
+                <h3>Science Part 2</h3>
+                <p>Mind maps, tables, diagrams and practice pages for Science Part 2.</p>
+                <div class="x-book__buy"><a class="x-btn-gold" href="https://superprofile.bio/vp/ssc-mind-maps-·-std-10-·-complete-set-of-6-books--all-subjects-" target="_blank" rel="noopener">Full set of 6 ₹399</a></div>
+              </div>
+            </article>
+            <article class="x-book x-reveal">
+              <figure class="x-book__cover"><img src="covers/ssc-maths-1.jpg" alt="Cover of SSC Mind Maps Mathematics Part 1" loading="lazy" /></figure>
+              <div class="x-book__body">
+                <h3>Mathematics Part 1 (Algebra)</h3>
+                <p>Mind maps, formula sheets and solved examples for Algebra.</p>
+                <div class="x-book__buy"><a class="x-btn-gold" href="https://superprofile.bio/vp/ssc-mind-maps-·-std-10-·-complete-set-of-6-books--all-subjects-" target="_blank" rel="noopener">Full set of 6 ₹399</a></div>
+              </div>
+            </article>
+            <article class="x-book x-reveal">
+              <figure class="x-book__cover"><img src="covers/ssc-maths-2.jpg" alt="Cover of SSC Mind Maps Mathematics Part 2" loading="lazy" /></figure>
+              <div class="x-book__body">
+                <h3>Mathematics Part 2 (Geometry)</h3>
+                <p>Mind maps, theorems and solved examples for Geometry.</p>
+                <div class="x-book__buy"><a class="x-btn-gold" href="https://superprofile.bio/vp/ssc-mind-maps-·-std-10-·-complete-set-of-6-books--all-subjects-" target="_blank" rel="noopener">Full set of 6 ₹399</a></div>
+              </div>
+            </article>
+            <article class="x-book x-reveal">
+              <figure class="x-book__cover"><img src="covers/ssc-history.jpg" alt="Cover of SSC Mind Maps History and Political Science" loading="lazy" /></figure>
+              <div class="x-book__body">
+                <h3>History &amp; Political Science</h3>
+                <p>All 14 chapters as mind maps, tables and answer maps.</p>
+                <div class="x-book__buy"><a class="x-btn-gold" href="https://superprofile.bio/vp/ssc-mind-maps-·-std-10-·-complete-set-of-6-books--all-subjects-" target="_blank" rel="noopener">Full set of 6 ₹399</a></div>
+              </div>
+            </article>
+            <article class="x-book x-reveal">
+              <figure class="x-book__cover"><img src="covers/ssc-geography.jpg" alt="Cover of SSC Mind Maps Geography" loading="lazy" /></figure>
+              <div class="x-book__body">
+                <h3>Geography</h3>
+                <p>India and Brazil made easy with mind maps, comparison tables and diagrams.</p>
+                <div class="x-book__buy"><a class="x-btn-gold" href="https://superprofile.bio/vp/ssc-mind-maps-·-std-10-·-complete-set-of-6-books--all-subjects-" target="_blank" rel="noopener">Full set of 6 ₹399</a></div>
+              </div>
+            </article>
+          </div>
+          <div class="x-group-link"><a class="x-textlink" href="https://superprofile.bio/vp/free-sample-·-ssc-std-10-mind-maps--10-pages-" target="_blank" rel="noopener">See 10 sample pages for ₹1</a></div>
+        </section>
+
+        <section class="section" id="engineering">
+          <div class="head x-center x-reveal">
+            <p class="head__eyebrow">Exam notes for engineers</p>
+            <h2>For electrical engineering students and competitive-exam aspirants.</h2>
+          </div>
+          <div class="x-books">
+            <article class="x-book x-reveal">
+              <figure class="x-book__cover"><img src="covers/electrical-engineering.jpg" alt="Cover of Make Electrical Engineering So Simple" loading="lazy" /></figure>
+              <div class="x-book__body">
+                <p class="x-book__series">So Simple series</p>
+                <h3>Make Electrical Engineering So Simple</h3>
+                <p>Complete illustrated notes in 32 chapters with 1000+ solved MCQs, for JE / AE / DyEE / AEE (Electrical) exams.</p>
+                <div class="x-book__buy">
+                  <a class="x-btn-gold" href="https://superprofile.bio/vp/make-electrical-engineering-so-simple---je-ae-dyee-aee-notes--32-ch--" target="_blank" rel="noopener">Buy PDF ₹399</a>
+                  <a class="btn" href="https://www.amazon.in/dp/B0HP6R8K1W" target="_blank" rel="noopener">Kindle eBook ₹299</a>
+                </div>
+              </div>
+            </article>
           </div>
         </section>
 
@@ -283,7 +484,7 @@
           <a class="btn" href="https://www.youtube.com/@mindiseverything.official" target="_blank" rel="noopener">YouTube</a>
           <a class="btn" href="https://www.facebook.com/mindiseverything.official" target="_blank" rel="noopener">Facebook</a>
           <a class="btn" href="https://www.linkedin.com/in/mindiseverythingofficial" target="_blank" rel="noopener">LinkedIn</a>
-          <a class="btn" href="https://x.com/Hypnotherapy_SK" target="_blank" rel="noopener">X</a>
+          <a class="btn" href="https://x.com/MindIsEvrythng" target="_blank" rel="noopener">X</a>
         </div>
         <p><a class="x-foot__mail" href="mailto:siddharth.hypnotherapist@gmail.com">siddharth.hypnotherapist@gmail.com</a></p>
         <p class="x-foot__line"><img class="x-logo x-logo--sm" src="avatar.jpg" alt="Mind is Everything logo" width="36" height="36" loading="lazy" /><span>© 2026 Siddharth Khobragade · Mind is Everything</span></p>
