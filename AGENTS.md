@@ -12,7 +12,7 @@ Owner: Siddharth Khobragade, Mind Coach, clinical hypnotherapist and NLP trainer
 6. Add the URL to `sitemap.xml`.
 
 ## Category keys (blog.html filter, data-cat)
-ai, sports, news, entertainment, games, trends, money-online, finance, health, travel, food, education, study, manifestation, jobs.
+ai, sports, news, entertainment, games, trends, money-online, finance, health, travel, food, education, study, manifestation, jobs, prompts (Free AI Prompts).
 Health sub-keys: stress, nervous, sleep, students, parents, subconscious, hypnosis, mind-science.
 Use several keys separated by spaces, e.g. `data-cat="education study students"`.
 When a section gets its first post, change that tile's `<em>Coming soon</em>` in blog.html to the post count.
