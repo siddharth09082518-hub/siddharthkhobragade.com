@@ -1,230 +1,446 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Siddharth Khobragade | Mind Coach - Hypnotherapy & NLP Coaching</title>
-<meta name="description" content="Siddharth Khobragade, certified clinical hypnotherapist, NLP trainer and author with 24+ years of experience. Help for stress, anxiety, exam fear, sleep, habits and confidence. Your first session is free.">
-<meta property="og:title" content="Siddharth Khobragade | Mind Coach">
-<meta property="og:description" content="Mental Health | Hypnotherapy | NLP Coaching. Your first session is free.">
-<meta property="og:image" content="https://www.siddharthkhobragade.com/logo.png">
-<link rel="icon" href="logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --blue:#1d5f97; --blue-dark:#123f66; --green:#4f9a3a; --mint:#eef6f0;
-    --ink:#1f2a33; --muted:#5b6770; --white:#fff;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{font-family:'Lato',sans-serif;color:var(--ink);line-height:1.7;background:var(--white)}
-  a{color:var(--blue)}
-  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Siddharth Khobragade | Mind Coach, Hypnotherapist &amp; NLP Trainer</title>
+    <meta name="description" content="Mind Coach Siddharth Khobragade helps with stress, anxiety, exam fear, habits, sleep and confidence through hypnotherapy and NLP. Online sessions worldwide. Your first session is free." />
+    <link rel="canonical" href="https://www.siddharthkhobragade.com/" />
+    <link rel="icon" type="image/jpeg" href="avatar.jpg" />
+    <link rel="apple-touch-icon" href="avatar.jpg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Mind is Everything" />
+    <meta property="og:title" content="Siddharth Khobragade | Mind Coach, Hypnotherapist &amp; NLP Trainer" />
+    <meta property="og:description" content="Mind Coach Siddharth Khobragade helps with stress, anxiety, exam fear, habits, sleep and confidence through hypnotherapy and NLP. Online sessions worldwide. Your first session is free." />
+    <meta property="og:url" content="https://www.siddharthkhobragade.com/" />
+    <meta property="og:image" content="https://www.siddharthkhobragade.com/hero.png" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:site" content="@Hypnotherapy_SK" />
+    <meta name="twitter:title" content="Siddharth Khobragade | Mind Coach, Hypnotherapist &amp; NLP Trainer" />
+    <meta name="twitter:description" content="Mind Coach Siddharth Khobragade helps with stress, anxiety, exam fear, habits, sleep and confidence through hypnotherapy and NLP. Online sessions worldwide. Your first session is free." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Siddharth Khobragade",
+        "jobTitle": "Mind Coach, Clinical Hypnotherapist and NLP Trainer",
+        "url": "https://www.siddharthkhobragade.com/",
+        "email": "mailto:siddharth.hypnotherapist@gmail.com",
+        "sameAs": [
+          "https://www.instagram.com/mindiseverything.official/",
+          "https://www.youtube.com/@mindiseverything.official",
+          "https://x.com/Hypnotherapy_SK",
+          "https://www.facebook.com/mindiseverything.official",
+          "https://www.linkedin.com/in/mindiseverythingofficial"
+        ],
+        "worksFor": { "@type": "Organization", "name": "Mind is Everything" }
+      }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap"
+    />
+    <link rel="stylesheet" href="hark.css" />
+    <link rel="stylesheet" href="hark-hero.css" />
+    <style>
+      /* Brand palette and type, set through the kit's tokens */
+      :root, :root[data-theme="light"], :root[data-theme="dark"] {
+        color-scheme: dark;
+        --x-navy: #0c1230;
+        --x-navy-deep: #080c22;
+        --x-navy-card: #141b3f;
+        --x-gold: #d8b66c;
+        --x-gold-soft: #e9d3a0;
+        --x-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+        --text-primary: #f3eee4;
+        --text-secondary: #b9bdd2;
+        --fill-primary: var(--x-gold);
+        --text-primary-on: var(--x-navy);
+        --fill-primary-on: var(--x-navy);
+        --fill-tertiary: var(--x-navy-card);
+        --stroke-primary: rgb(216 182 108 / 0.35);
+        --stroke-secondary: rgb(243 238 228 / 0.1);
+        --hover-wash: rgb(216 182 108 / 0.1);
+        --page-max: 1120px;
+        --type-title: 500 clamp(34px, 5vw, 52px)/1.1 var(--x-serif);
+        --type-heading: 600 clamp(22px, 2.2vw, 26px)/1.2 var(--x-serif);
+        --type-figure: 500 clamp(40px, 5vw, 56px)/1 var(--x-serif);
+        --type-numeral: 500 64px/1 var(--x-serif);
+      }
+      body { background: var(--x-navy); }
+      :focus-visible { outline-color: var(--x-gold); }
 
-  /* Nav */
-  header.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid #e6ece8}
-  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
-  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:700;font-size:1.05rem}
-  .brand img{width:42px;height:42px;border-radius:50%;object-fit:cover}
-  .nav ul{display:flex;gap:26px;list-style:none}
-  .nav ul a{text-decoration:none;color:var(--ink);font-size:.95rem}
-  .nav ul a:hover{color:var(--blue)}
-  .menu-btn{display:none;background:none;border:0;font-size:1.6rem;cursor:pointer;color:var(--ink)}
+      /* Sticky nav */
+      .x-nav {
+        position: fixed; inset: 0 0 auto 0; z-index: 30;
+        transition: background var(--dur-quick) ease, border-color var(--dur-quick) ease;
+        border-bottom: 1px solid transparent;
+      }
+      .x-nav.is-solid {
+        background: rgb(8 12 34 / 0.82);
+        -webkit-backdrop-filter: var(--hark-blur); backdrop-filter: var(--hark-blur);
+        border-bottom-color: var(--stroke-secondary);
+      }
+      .x-nav__in {
+        max-width: var(--page-max); margin: 0 auto; padding: 12px var(--gutter);
+        display: flex; align-items: center; gap: 24px;
+      }
+      .x-brand { font: 600 22px/1 var(--x-serif); color: var(--text-primary); text-decoration: none; letter-spacing: 0.01em; white-space: nowrap; display: inline-flex; align-items: center; min-height: var(--tap); }
+      .x-brand span { color: var(--x-gold); }
+      .x-brand { gap: 10px; }
+      .x-logo { width: 38px; height: 38px; border-radius: var(--r-s); object-fit: cover; flex: none; }
+      .x-logo--sm { width: 36px; height: 36px; }
+      .x-foot__line { display: flex; align-items: center; gap: 10px; }
+      .x-links { display: flex; gap: 4px; margin-left: auto; list-style: none; padding: 0; margin-block: 0; }
+      .x-links a {
+        display: flex; align-items: center; min-height: var(--tap); padding: 0 12px;
+        font: var(--type-label); color: var(--text-secondary); text-decoration: none; white-space: nowrap;
+      }
+      .x-links a:hover { color: var(--text-primary); }
+      .x-btn-gold {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        min-height: var(--tap); padding: 0 22px; border-radius: var(--r-pill);
+        background: var(--x-gold); color: var(--x-navy); font: var(--type-body-strong);
+        text-decoration: none; white-space: nowrap;
+        transition: background var(--dur-quick) ease, transform var(--dur-quick) ease;
+      }
+      .x-btn-gold:hover { background: var(--x-gold-soft); }
+      .x-btn-gold:active { transform: scale(0.97); }
+      .x-btn-gold--lg { min-height: 52px; padding: 0 28px; font-size: var(--size-prose); }
+      .x-nav .x-btn-gold { padding: 0 18px; }
+      @media (max-width: 939px) {
+        .x-nav__in { flex-wrap: wrap; gap: 4px 12px; padding-bottom: 4px; }
+        .x-nav .x-btn-gold { margin-left: auto; }
+        .x-links { order: 3; width: 100%; margin-left: -12px; overflow-x: auto; scrollbar-width: none; }
+        .x-links::-webkit-scrollbar { display: none; }
+      }
 
-  /* Hero */
-  .hero{background:linear-gradient(135deg,var(--blue-dark) 0%,var(--blue) 55%,#2f7d6a 100%);color:#fff;padding:90px 0 80px;text-align:center}
-  .hero img{width:120px;height:120px;border-radius:50%;object-fit:cover;box-shadow:0 8px 30px rgba(0,0,0,.25);margin-bottom:22px}
-  .hero h1{font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(2.6rem,7vw,4.4rem);letter-spacing:1px;line-height:1.1}
-  .hero .sub{font-size:clamp(1.05rem,2.6vw,1.35rem);margin-top:14px;opacity:.95}
-  .hero .name{margin-top:6px;opacity:.85;font-weight:300}
-  .btn{display:inline-block;background:#fff;color:var(--blue-dark);padding:14px 30px;border-radius:40px;font-weight:700;text-decoration:none;margin-top:30px;box-shadow:0 6px 18px rgba(0,0,0,.18);transition:transform .15s}
-  .btn:hover{transform:translateY(-2px)}
-  .btn.solid{background:var(--blue);color:#fff}
+      /* Full-bleed hero */
+      .x-hero {
+        position: relative; isolation: isolate;
+        width: 100vw; margin-left: calc(50% - 50vw); margin-top: -12px;
+        min-height: 100svh; display: flex; align-items: flex-end;
+        background: var(--x-navy-deep); overflow: hidden;
+      }
+      .x-hero__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+      .x-hero::after {
+        content: ""; position: absolute; inset: 0; z-index: -1;
+        background:
+          linear-gradient(to top, rgb(12 18 48 / 1) 0%, rgb(12 18 48 / 0.55) 35%, rgb(12 18 48 / 0) 65%),
+          linear-gradient(to right, rgb(8 12 34 / 0.55) 0%, rgb(8 12 34 / 0) 60%);
+      }
+      .x-hero__copy {
+        width: 100%; max-width: var(--page-max); margin: 0 auto;
+        padding: 140px var(--gutter) clamp(56px, 9vh, 104px);
+        display: grid; gap: 18px; justify-items: start;
+      }
+      .x-eyebrow { font: var(--type-label); letter-spacing: 0.18em; text-transform: uppercase; color: var(--x-gold); }
+      .x-hero h1 { font: 500 clamp(68px, 13vw, 168px)/0.9 var(--x-serif); letter-spacing: -0.01em; color: var(--text-primary); }
+      .x-hero__tags { font: var(--type-label); letter-spacing: 0.06em; color: var(--text-primary); opacity: 0.9; }
+      .x-hero__promise { font: italic 500 clamp(22px, 2.6vw, 30px)/1.25 var(--x-serif); color: var(--x-gold-soft); max-width: 30ch; }
+      .x-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 10px; }
+      .x-textlink {
+        display: inline-flex; align-items: center; min-height: var(--tap);
+        color: var(--text-primary); font: var(--type-body-strong); text-decoration: underline;
+        text-decoration-color: var(--stroke-primary); text-underline-offset: 5px;
+      }
+      .x-textlink:hover { text-decoration-color: var(--x-gold); }
 
-  .trust{background:var(--mint);padding:22px 0;text-align:center;font-weight:700;color:var(--blue-dark)}
-  .trust span{display:inline-block;margin:4px 16px}
+      /* Trust bar */
+      .x-trust { padding-block: clamp(32px, 5vw, 56px) 8px; }
+      .x-trust .stat__fig { color: var(--x-gold); }
+      .x-trust .stat__label { font-size: var(--size-body); }
+      .x-trust__note { margin-top: 20px; font-size: var(--size-small); color: var(--text-secondary); }
+      .x-trust__note::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--x-gold); margin-right: 10px; vertical-align: 1px; }
 
-  section{padding:76px 0}
-  h2{font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(1.8rem,4vw,2.4rem);color:var(--blue-dark);margin-bottom:14px;text-align:center}
-  .lead{color:var(--muted);text-align:center;max-width:720px;margin:0 auto 40px}
+      /* Centred section heads for the brand */
+      .x-center { text-align: center; justify-items: center; grid-template-columns: 1fr; }
+      .x-center .head__eyebrow, .head__eyebrow { color: var(--x-gold); letter-spacing: 0.16em; text-transform: uppercase; font: var(--type-tag); }
 
-  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px}
-  .card{background:#fff;border:1px solid #e3ebe6;border-radius:16px;padding:26px;box-shadow:0 4px 14px rgba(18,63,102,.06)}
-  .card .icon{font-size:2rem}
-  .card h3{margin:8px 0 6px;color:var(--blue-dark);font-size:1.15rem}
-  .card p{color:var(--muted);font-size:.97rem}
+      .x-icon { width: 44px; height: 44px; margin-bottom: 16px; color: var(--x-gold); }
+      .x-icon svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+      .x-help > div { border: 1px solid var(--stroke-secondary); transition: border-color var(--dur-quick) ease; }
+      .x-help > div:hover { border-color: var(--stroke-primary); }
+      .x-help p { color: var(--text-secondary); font-size: var(--size-prose); line-height: 1.5; }
 
-  .about{background:var(--mint)}
-  .about .grid{display:grid;grid-template-columns:200px 1fr;gap:40px;align-items:center}
-  .about img{width:200px;height:200px;border-radius:50%;object-fit:cover;box-shadow:0 6px 20px rgba(0,0,0,.12)}
-  .about h2{text-align:left}
-  .about p{margin-bottom:12px}
+      .x-steps .step__num { color: var(--x-gold); }
+      .x-steps p { color: var(--text-secondary); font-size: var(--size-prose); line-height: 1.5; }
 
-  .steps{max-width:720px;margin:0 auto;list-style:none;counter-reset:s}
-  .steps li{counter-increment:s;position:relative;padding:12px 0 12px 56px;border-bottom:1px solid #edf1ee}
-  .steps li::before{content:counter(s);position:absolute;left:0;top:10px;width:38px;height:38px;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+      /* About */
+      .x-about { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(32px, 6vw, 80px); align-items: center; }
+      .x-mono {
+        justify-self: center; width: min(100%, 320px); aspect-ratio: 1; border-radius: 50%;
+        display: grid; place-items: center;
+        background: radial-gradient(circle at 50% 35%, #1c2656 0%, var(--x-navy-deep) 75%);
+        box-shadow: inset 0 0 0 1px var(--x-gold), inset 0 0 0 10px var(--x-navy), inset 0 0 0 11px rgb(216 182 108 / 0.4), 0 30px 80px rgb(0 0 0 / 0.35);
+      }
+      .x-mono span { font: 500 clamp(88px, 12vw, 128px)/1 var(--x-serif); color: var(--x-gold); letter-spacing: 0.04em; }
+      .x-about__body { display: grid; gap: 18px; }
+      .x-about__body h2 { font: var(--type-title); }
+      .x-about__body p { font-size: var(--size-prose); line-height: 1.6; color: var(--text-secondary); max-width: 58ch; }
+      .x-pull { font: italic 500 clamp(30px, 3.6vw, 42px)/1.15 var(--x-serif); color: var(--x-gold-soft); padding-left: 20px; border-left: 2px solid var(--x-gold); margin-top: 6px; }
+      @media (max-width: 760px) { .x-about { grid-template-columns: 1fr; } .x-mono { width: 200px; } }
 
-  .free{background:linear-gradient(135deg,var(--blue) 0%,#2f7d6a 100%);color:#fff;text-align:center}
-  .free h2{color:#fff}
-  .free p{max-width:640px;margin:0 auto;opacity:.95}
+      /* Image beside copy */
+      .x-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); align-items: center; }
+      .x-split > img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r-l); }
+      .x-split--rev > img { order: 2; }
+      .x-split__body { display: grid; gap: 18px; justify-items: start; }
+      .x-split__body h2 { font: var(--type-title); }
+      .x-split__body > p { font-size: var(--size-prose); line-height: 1.6; color: var(--text-secondary); max-width: 52ch; }
+      .x-split__body .fineprint { font-size: var(--size-small); color: var(--x-gold-soft); }
+      .x-media { display: grid; gap: 14px; width: 100%; }
+      .x-media > div { padding: 22px 24px; border-radius: var(--r-m); background: var(--fill-tertiary); border: 1px solid var(--stroke-secondary); display: grid; gap: 10px; justify-items: start; }
+      .x-media h3 { font: var(--type-heading); }
+      .x-media p { color: var(--text-secondary); font-size: var(--size-prose); line-height: 1.5; }
+      .x-media .btn { margin-top: 4px; }
+      .x-list { display: grid; gap: 8px; padding-left: 1.2em; margin: 0; color: var(--text-secondary); font-size: var(--size-prose); line-height: 1.5; max-width: 52ch; }
+      .x-list li::marker { color: var(--x-gold); }
+      .x-split__body h3 { font: var(--type-heading); }
+      @media (max-width: 760px) { .x-split { grid-template-columns: 1fr; } .x-split--rev > img { order: 0; } }
 
-  .books .topics{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-bottom:28px}
-  .books .topics span{background:var(--mint);color:var(--blue-dark);padding:8px 16px;border-radius:30px;font-size:.95rem}
-  .center{text-align:center}
+      /* Testimonial placeholder */
+      .x-quote {
+        max-width: 640px; margin-inline: auto; padding: clamp(36px, 5vw, 56px) 28px; text-align: center;
+        border-radius: var(--r-l); background: var(--fill-tertiary); border: 1px solid var(--stroke-primary);
+      }
+      .x-quote__mark { font: 500 72px/0.6 var(--x-serif); color: var(--x-gold); display: block; height: 36px; }
+      .x-quote p { font: italic 500 clamp(24px, 3vw, 32px)/1.25 var(--x-serif); }
 
-  .music p{max-width:720px;margin:0 auto 12px;text-align:center;color:var(--muted)}
+      /* Contact */
+      .x-contact { text-align: center; display: grid; justify-items: center; gap: 18px; padding: clamp(36px, 6vw, 64px) 24px; border-radius: var(--r-xl); background: radial-gradient(ellipse at 50% 0%, #1d2759 0%, var(--x-navy-card) 70%); border: 1px solid var(--stroke-secondary); }
+      .x-contact h2 { font: var(--type-title); }
+      .x-contact p { color: var(--text-secondary); font-size: var(--size-prose); }
+      .x-email { font: 500 clamp(20px, 3.4vw, 32px)/1.2 var(--x-serif); color: var(--x-gold-soft); text-decoration: underline; text-decoration-color: var(--stroke-primary); text-underline-offset: 6px; overflow-wrap: anywhere; display: inline-flex; min-height: var(--tap); align-items: center; }
+      .x-email:hover { text-decoration-color: var(--x-gold); }
 
-  .contact .box{max-width:640px;margin:0 auto;text-align:center}
-  .social{display:flex;gap:14px;justify-content:center;margin-top:24px}
-  .social a{width:46px;height:46px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center;transition:background .15s}
-  .social a:hover{background:var(--green)}
-  .social svg{width:22px;height:22px;fill:#fff}
+      .x-foot { display: grid; gap: 8px; padding-top: 24px; border-top: 1px solid var(--stroke-secondary); }
+      .x-foot p { font-size: var(--size-small); }
+      .x-foot .fineprint { font-size: var(--size-caption); color: var(--text-secondary); max-width: 80ch; }
 
-  footer{background:var(--blue-dark);color:#cfe0ee;padding:28px 0;font-size:.85rem;text-align:center}
-  footer p{max-width:760px;margin:0 auto 8px}
+      /* Fade in on scroll */
+      .x-js .x-reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out); }
+      .x-js .x-reveal.is-in { opacity: 1; transform: none; }
+      @media (prefers-reduced-motion: reduce) { .x-js .x-reveal { opacity: 1; transform: none; transition: none; } }
+    </style>
+  </head>
+  <body>
+    <div class="page" id="top">
+      <header class="x-nav" id="x-nav">
+        <div class="x-nav__in">
+          <a class="x-brand" href="#top"><img class="x-logo" src="avatar.jpg" alt="" width="38" height="38" /><b style="font-weight:inherit">Siddharth <span>Khobragade</span></b></a>
+          <ul class="x-links">
+            <li><a href="#top">Home</a></li>
+            <li><a href="#help">Help</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#free-session">Free Session</a></li>
+            <li><a href="#books-music">Books &amp; Music</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+          <a class="x-btn-gold" href="mailto:siddharth.hypnotherapist@gmail.com?subject=Free%20Session%20Request">Book Free Session</a>
+        </div>
+      </header>
 
-  @media (max-width:760px){
-    .nav ul{display:none;position:absolute;top:68px;left:0;right:0;background:#fff;flex-direction:column;gap:0;border-bottom:1px solid #e6ece8}
-    .nav ul.open{display:flex}
-    .nav ul a{display:block;padding:14px 22px}
-    .menu-btn{display:block}
-    .about .grid{grid-template-columns:1fr;text-align:center}
-    .about h2{text-align:center}
-    .about img{margin:0 auto}
-    section{padding:56px 0}
-  }
-</style>
-</head>
-<body>
+      <section class="x-hero" aria-label="Introduction">
+        <img class="x-hero__img" src="hero.png" alt="A misty lake at blue hour with a gold sunrise" />
+        <div class="x-hero__copy">
+          <p class="x-eyebrow">Siddharth Khobragade</p>
+          <h1>Mind Coach</h1>
+          <p class="x-hero__tags">Mental Health · Hypnotherapy · NLP Coaching</p>
+          <p class="x-hero__promise">Change the way your mind works, and your life follows.</p>
+          <div class="x-actions">
+            <a class="x-btn-gold x-btn-gold--lg" href="mailto:siddharth.hypnotherapist@gmail.com?subject=Free%20Session%20Request">Book Your Free Session</a>
+            <a class="x-textlink" href="#help">See how I help</a>
+          </div>
+        </div>
+      </section>
 
-<header class="nav">
-  <div class="wrap">
-    <a class="brand" href="#top"><img src="logo.png" alt="Mind is Everything logo">Siddharth Khobragade</a>
-    <button class="menu-btn" aria-label="Menu" onclick="document.getElementById('menu').classList.toggle('open')">&#9776;</button>
-    <ul id="menu">
-      <li><a href="#help">How I Help</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="#free-session">Free Session</a></li>
-      <li><a href="#books">Books</a></li>
-      <li><a href="#music">Music</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-  </div>
-</header>
+      <main class="main">
+        <div class="x-trust x-reveal">
+          <section class="stats" aria-label="At a glance">
+            <div class="stat"><span class="stat__fig">24+</span><span class="stat__label">Years of experience</span></div>
+            <div class="stat"><span class="stat__fig">1000s</span><span class="stat__label">Clients helped</span></div>
+            <div class="stat"><span class="stat__fig">All ages</span><span class="stat__label">Children to the elderly</span></div>
+          </section>
+          <p class="x-trust__note">Sessions online, join from anywhere in the world.</p>
+        </div>
 
-<section class="hero" id="top">
-  <div class="wrap">
-    <img src="logo.png" alt="Mind is Everything logo">
-    <h1>Mind Coach</h1>
-    <p class="sub">Mental Health &nbsp;|&nbsp; Hypnotherapy &nbsp;|&nbsp; NLP Coaching</p>
-    <p class="name">Siddharth Khobragade</p>
-    <a class="btn" href="#free-session">Book Your Free Session</a>
-  </div>
-</section>
+        <section class="section" id="help" data-nav="Help">
+          <div class="head x-center x-reveal">
+            <p class="head__eyebrow">How can I help you?</p>
+            <h2>Whatever is weighing on your mind, it can change.</h2>
+            <p class="head__sub">Your mind is the most powerful tool you have. When you understand how it works, you can change how you feel, how you think and how you live.</p>
+          </div>
+          <div class="cards x-help">
+            <div class="x-reveal">
+              <div class="x-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M6 24c4-6 8-6 12 0s8 6 12 0 8-6 12 0"/><path d="M6 33c4-4 8-4 12 0s8 4 12 0 8-4 12 0"/><path d="M33 8a7 7 0 1 0 7 9 6 6 0 0 1-7-9z"/></svg></div>
+              <h3>Stress and anxiety</h3>
+              <p>Calm your mind, stop overthinking and feel in control again.</p>
+            </div>
+            <div class="x-reveal">
+              <div class="x-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 10 4 19l20 9 20-9-20-9z"/><path d="M12 23v9c0 3 5.5 6 12 6s12-3 12-6v-9"/><path d="M44 19v11"/></svg></div>
+              <h3>Students and exam fear</h3>
+              <p>Build focus, memory and confidence before exams.</p>
+            </div>
+            <div class="x-reveal">
+              <div class="x-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M30 8a15 15 0 1 0 10 25A13 13 0 0 1 30 8z"/><path d="M36 10h6l-6 7h6"/></svg></div>
+              <h3>Habits and sleep</h3>
+              <p>Break unwanted habits and enjoy deep, restful sleep.</p>
+            </div>
+            <div class="x-reveal">
+              <div class="x-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M10 40 24 8l14 32"/><path d="m17 25 4 3 3-4 3 4 4-3"/><path d="M24 8V4"/><path d="M6 40h36"/></svg></div>
+              <h3>Confidence and success</h3>
+              <p>Believe in yourself and move toward your goals.</p>
+            </div>
+          </div>
+        </section>
 
-<div class="trust">
-  <div class="wrap">
-    <span>24+ years of experience</span>
-    <span>Thousands of clients helped</span>
-    <span>From children to the elderly</span>
-  </div>
-</div>
+        <section class="section" id="how" data-nav="How it works">
+          <div class="head x-center x-reveal">
+            <p class="head__eyebrow">How it works</p>
+            <h2>Three gentle steps to begin.</h2>
+          </div>
+          <div class="steps x-steps">
+            <article class="step x-reveal">
+              <div class="step__intro"><p class="step__num">1</p></div>
+              <div>
+                <h3>Email me</h3>
+                <p>Ask for your free first session.</p>
+              </div>
+            </article>
+            <article class="step x-reveal">
+              <div class="step__intro"><p class="step__num">2</p></div>
+              <div>
+                <h3>We talk, online</h3>
+                <p>About what you want to change.</p>
+              </div>
+            </article>
+            <article class="step x-reveal">
+              <div class="step__intro"><p class="step__num">3</p></div>
+              <div>
+                <h3>Your personal plan</h3>
+                <p>Hypnotherapy and NLP, at your pace.</p>
+              </div>
+            </article>
+          </div>
+        </section>
 
-<section id="help">
-  <div class="wrap">
-    <h2>How can I help you?</h2>
-    <p class="lead">Your mind is the most powerful tool you have. When you understand how it works, you can change how you feel, how you think and how you live.</p>
-    <div class="cards">
-      <div class="card"><div class="icon">🌿</div><h3>Stress and anxiety</h3><p>Calm your mind, stop overthinking and feel in control again.</p></div>
-      <div class="card"><div class="icon">📚</div><h3>Students and exam fear</h3><p>Build focus, memory and confidence before exams.</p></div>
-      <div class="card"><div class="icon">🌙</div><h3>Habits and sleep</h3><p>Break unwanted habits and enjoy deep, restful sleep.</p></div>
-      <div class="card"><div class="icon">⭐</div><h3>Confidence and success</h3><p>Believe in yourself and move toward your goals.</p></div>
+        <section class="section" id="about" data-nav="About">
+          <div class="x-about">
+            <div class="x-mono x-reveal" role="img" aria-label="Siddharth Khobragade monogram"><span>SK</span></div>
+            <div class="x-about__body x-reveal">
+              <p class="x-eyebrow">Meet your coach</p>
+              <h2>Siddharth Khobragade</h2>
+              <p>I am a certified clinical hypnotherapist, NLP trainer and author. For more than 24 years, I have helped thousands of people, from young children to the elderly, overcome stress, anxiety, fear, bad habits and self-doubt.</p>
+              <blockquote class="x-pull">“Mind is everything.”</blockquote>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="free-session" data-nav="Free Session">
+          <div class="x-split x-split--rev">
+            <img class="x-reveal" src="session.png" alt="A calm therapy room with an armchair, tea and a laptop" />
+            <div class="x-split__body x-reveal">
+              <p class="x-eyebrow">Your first session is free</p>
+              <h2>Let us talk first.</h2>
+              <p>Not sure if hypnotherapy or NLP is right for you? That is completely fine. Let us talk first. There is no charge and no pressure to continue.</p>
+              <h3>In your first session</h3>
+              <ol class="x-list">
+                <li>We talk about what you are going through.</li>
+                <li>I explain how hypnotherapy and NLP work, in simple words.</li>
+                <li>You ask any questions you have.</li>
+                <li>We decide together whether more sessions will help you.</li>
+              </ol>
+              <h3>How to book</h3>
+              <p>Send me an email with your name, your city or country, and a few lines about what you would like help with. I will reply with a time that suits you.</p>
+              <a class="x-btn-gold x-btn-gold--lg" href="mailto:siddharth.hypnotherapist@gmail.com?subject=Free%20Session%20Request">Book Your Free Session</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="books-music" data-nav="Books & Music">
+          <div class="x-split">
+            <img class="x-reveal" src="books-music.png" alt="Books, headphones and a guitar" />
+            <div class="x-split__body x-reveal">
+              <p class="x-eyebrow">Books &amp; Music</p>
+              <div class="x-media">
+                <div>
+                  <h3>Books</h3>
+                  <p>After more than 24 years of helping people, I have put my most useful techniques into simple, easy-to-read books, written in plain language with real stories and small daily exercises.</p>
+                  <ul class="x-list">
+                    <li>Stress, anxiety and calming the nervous system</li>
+                    <li>Self-hypnosis and reprogramming the mind</li>
+                    <li>Manifestation and positive thinking</li>
+                    <li>Exam stress and smart study for students</li>
+                  </ul>
+                  <a class="btn" href="https://digitalshelf.sanghaglobaldynamics.com/" target="_blank" rel="noopener">Visit the Book Store</a>
+                </div>
+                <div>
+                  <h3>Music</h3>
+                  <p>Besides helping people as a mind coach, I am a singer, songwriter and composer. I write and compose songs in Hindi. A song can calm a restless mind, lift a heavy heart and bring back hope. My songs will be shared here soon.</p>
+                </div>
+                <div>
+                  <h3>Watch on YouTube</h3>
+                  <p>Short videos on hypnosis, the subconscious mind and everyday psychology, in Hindi and English.</p>
+                  <a class="btn" href="https://www.youtube.com/@mindiseverything.official" target="_blank" rel="noopener">YouTube</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="words" data-nav="Clients">
+          <div class="head x-center x-reveal">
+            <p class="head__eyebrow">Testimonials</p>
+            <h2>Words from clients</h2>
+          </div>
+          <div class="x-quote x-reveal">
+            <span class="x-quote__mark" aria-hidden="true">“</span>
+            <p>Client stories are coming soon.</p>
+          </div>
+        </section>
+
+        <section class="section" id="contact" data-nav="Contact">
+          <div class="x-contact x-reveal">
+            <p class="x-eyebrow">Contact</p>
+            <h2>Get in touch</h2>
+            <p style="max-width: 56ch">Have a question, or want to book your free first session? Send me an email. I read every message myself and reply as soon as I can.</p>
+            <a class="x-email" href="mailto:siddharth.hypnotherapist@gmail.com">siddharth.hypnotherapist@gmail.com</a>
+            <p>Sessions are available online, so you can join from anywhere.</p>
+            <div class="links" style="justify-content: center">
+              <a class="btn" href="https://www.instagram.com/mindiseverything.official/" target="_blank" rel="noopener">Instagram</a>
+              <a class="btn" href="https://www.youtube.com/@mindiseverything.official" target="_blank" rel="noopener">YouTube</a>
+              <a class="btn" href="https://x.com/Hypnotherapy_SK" target="_blank" rel="noopener">X</a>
+              <a class="btn" href="https://www.facebook.com/mindiseverything.official" target="_blank" rel="noopener">Facebook</a>
+              <a class="btn" href="https://www.linkedin.com/in/mindiseverythingofficial" target="_blank" rel="noopener">LinkedIn</a>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="x-foot">
+        <p class="x-foot__line"><img class="x-logo x-logo--sm" src="avatar.jpg" alt="Mind is Everything logo" width="36" height="36" loading="lazy" /><span>© 2026 Siddharth Khobragade · Mind is Everything</span></p>
+        <p class="fineprint">Hypnotherapy and NLP coaching support wellbeing and are not a substitute for medical or psychiatric care. If you are in crisis, contact a doctor or local emergency service.</p>
+      </footer>
     </div>
-  </div>
-</section>
-
-<section class="about" id="about">
-  <div class="wrap grid">
-    <img src="logo.png" alt="Mind is Everything logo">
-    <div>
-      <h2>Meet Siddharth Khobragade</h2>
-      <p>I am a certified clinical hypnotherapist, NLP trainer and author. For more than 24 years, I have helped thousands of people, from young children to the elderly, overcome stress, anxiety, fear, bad habits and self-doubt.</p>
-      <p>I believe your mind is the most powerful tool you have. When you understand how it works, you can change how you feel, how you think and how you live.</p>
-    </div>
-  </div>
-</section>
-
-<section id="free-session">
-  <div class="wrap">
-    <h2>Your first session is free</h2>
-    <p class="lead">Not sure if hypnotherapy or NLP is right for you? That is completely fine. Let us talk first. There is no charge and no pressure to continue.</p>
-    <ol class="steps">
-      <li>We talk about what you are going through</li>
-      <li>I explain how hypnotherapy and NLP work, in simple words</li>
-      <li>You ask any questions you have</li>
-      <li>We decide together whether more sessions will help you</li>
-    </ol>
-  </div>
-</section>
-
-<section class="free">
-  <div class="wrap">
-    <h2>How to book</h2>
-    <p>Send me an email with your name, your city or country, and a few lines about what you would like help with. I will reply with a time that suits you.</p>
-    <a class="btn" href="mailto:siddharth.hypnotherapist@gmail.com?subject=Free%20Session%20Request">Book Your Free Session</a>
-  </div>
-</section>
-
-<section class="books" id="books">
-  <div class="wrap">
-    <h2>Books to help you change your mind and your life</h2>
-    <p class="lead">After more than 24 years of helping people, I have put my most useful techniques into simple, easy-to-read books. Each book is written in plain language, with real stories and small daily exercises you can start today.</p>
-    <div class="topics">
-      <span>Stress, anxiety and calming the nervous system</span>
-      <span>Self-hypnosis and reprogramming the mind</span>
-      <span>Manifestation and positive thinking</span>
-      <span>Exam stress and smart study for students</span>
-    </div>
-    <p class="center"><a class="btn solid" href="https://digitalshelf.sanghaglobaldynamics.com/" target="_blank" rel="noopener">Visit the Book Store</a></p>
-  </div>
-</section>
-
-<section class="music about" id="music">
-  <div class="wrap">
-    <h2>Music that heals the mind</h2>
-    <p>Besides helping people as a mind coach, I am a singer, songwriter and composer. I write and compose songs in Hindi.</p>
-    <p>Music has a deep effect on how we feel. A song can calm a restless mind, lift a heavy heart and bring back hope. That is why music is a big part of my work.</p>
-    <p><em>My songs will be shared here soon.</em></p>
-  </div>
-</section>
-
-<section class="contact" id="contact">
-  <div class="wrap box">
-    <h2>Get in touch</h2>
-    <p>Have a question, or want to book your free first session? Send me an email. I read every message myself and reply as soon as I can.</p>
-    <p style="margin-top:12px"><strong>Email:</strong> <a href="mailto:siddharth.hypnotherapist@gmail.com">siddharth.hypnotherapist@gmail.com</a></p>
-    <p>Sessions are available online, so you can join from anywhere.</p>
-    <div class="social">
-      <a href="https://www.instagram.com/mindiseverything.official" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2zm0 2c-3.1 0-3.5 0-4.7.1-1.1.1-1.7.2-2.1.4-.5.2-.9.4-1.3.8-.4.4-.6.8-.8 1.3-.2.4-.3 1-.4 2.1-.1 1.2-.1 1.6-.1 4.7s0 3.5.1 4.7c.1 1.1.2 1.7.4 2.1.2.5.4.9.8 1.3.4.4.8.6 1.3.8.4.2 1 .3 2.1.4 1.2.1 1.6.1 4.7.1s3.5 0 4.7-.1c1.1-.1 1.7-.2 2.1-.4.5-.2.9-.4 1.3-.8.4-.4.6-.8.8-1.3.2-.4.3-1 .4-2.1.1-1.2.1-1.6.1-4.7s0-3.5-.1-4.7c-.1-1.1-.2-1.7-.4-2.1-.2-.5-.4-.9-.8-1.3-.4-.4-.8-.6-1.3-.8-.4-.2-1-.3-2.1-.4-1.2-.1-1.6-.1-4.7-.1zm0 3.3a4.5 4.5 0 110 9 4.5 4.5 0 010-9zm0 7.4a2.9 2.9 0 100-5.8 2.9 2.9 0 000 5.8zm5.7-7.6a1.1 1.1 0 11-2.1 0 1.1 1.1 0 012.1 0z"/></svg></a>
-      <a href="https://www.facebook.com/mindiseverything.official" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.5c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.3v3.2h2.8V22h3.4z"/></svg></a>
-      <a href="https://www.linkedin.com/in/mindiseverythingofficial" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M6.9 8.9H3.6V20h3.3V8.9zM5.2 3.5a1.9 1.9 0 100 3.8 1.9 1.9 0 000-3.8zM20.4 13.6c0-3-.6-5-4.1-5-1.7 0-2.8.9-3.2 1.8h-.1V8.9H9.8V20h3.3v-5.5c0-1.4.3-2.8 2.1-2.8 1.7 0 1.8 1.6 1.8 2.9V20h3.3l.1-6.4z"/></svg></a>
-      <a href="https://x.com/Hypnotherapy_SK" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L2 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"/></svg></a>
-      <a href="https://www.youtube.com/channel/UCk6VOlOoOu8FLUIPvDp2cVA" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 00.5 6.2 31 31 0 000 12a31 31 0 00.5 5.8 3 3 0 002.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 002.1-2.1A31 31 0 0024 12a31 31 0 00-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap">
-    <p>Note: Hypnotherapy and coaching support your mental wellbeing. They are not a replacement for medical or psychiatric treatment. If you are in crisis, please contact a doctor or your local emergency services.</p>
-    <p>&copy; <span id="yr"></span> Siddharth Khobragade. All rights reserved.</p>
-  </div>
-</footer>
-
-<script>
-  document.getElementById('yr').textContent = new Date().getFullYear();
-  document.querySelectorAll('#menu a').forEach(a => a.addEventListener('click', () => document.getElementById('menu').classList.remove('open')));
-</script>
-</body>
+    <script src="hark.js"></script>
+    <script>
+      (function () {
+        var nav = document.getElementById("x-nav");
+        function onScroll() { nav.classList.toggle("is-solid", window.scrollY > 40); }
+        window.addEventListener("scroll", onScroll, { passive: true });
+        onScroll();
+        if (!("IntersectionObserver" in window)) return;
+        document.documentElement.classList.add("x-js");
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); }
+          });
+        }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+        document.querySelectorAll(".x-reveal").forEach(function (el) { io.observe(el); });
+      })();
+    </script>
+  </body>
 </html>
