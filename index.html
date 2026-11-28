@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Siddharth Khobragade | Mind Coach - Hypnotherapy & NLP Coaching</title>
+<meta name="description" content="Siddharth Khobragade, certified clinical hypnotherapist, NLP trainer and author with 24+ years of experience. Help for stress, anxiety, exam fear, sleep, habits and confidence. Your first session is free.">
+<meta property="og:title" content="Siddharth Khobragade | Mind Coach">
+<meta property="og:description" content="Mental Health | Hypnotherapy | NLP Coaching. Your first session is free.">
+<meta property="og:image" content="https://www.siddharthkhobragade.com/logo.png">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue:#1d5f97; --blue-dark:#123f66; --green:#4f9a3a; --mint:#eef6f0;
+    --ink:#1f2a33; --muted:#5b6770; --white:#fff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Lato',sans-serif;color:var(--ink);line-height:1.7;background:var(--white)}
+  a{color:var(--blue)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+
+  /* Nav */
+  header.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid #e6ece8}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:700;font-size:1.05rem}
+  .brand img{width:42px;height:42px;border-radius:50%;object-fit:cover}
+  .nav ul{display:flex;gap:26px;list-style:none}
+  .nav ul a{text-decoration:none;color:var(--ink);font-size:.95rem}
+  .nav ul a:hover{color:var(--blue)}
+  .menu-btn{display:none;background:none;border:0;font-size:1.6rem;cursor:pointer;color:var(--ink)}
+
+  /* Hero */
+  .hero{background:linear-gradient(135deg,var(--blue-dark) 0%,var(--blue) 55%,#2f7d6a 100%);color:#fff;padding:90px 0 80px;text-align:center}
+  .hero img{width:120px;height:120px;border-radius:50%;object-fit:cover;box-shadow:0 8px 30px rgba(0,0,0,.25);margin-bottom:22px}
+  .hero h1{font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(2.6rem,7vw,4.4rem);letter-spacing:1px;line-height:1.1}
+  .hero .sub{font-size:clamp(1.05rem,2.6vw,1.35rem);margin-top:14px;opacity:.95}
+  .hero .name{margin-top:6px;opacity:.85;font-weight:300}
+  .btn{display:inline-block;background:#fff;color:var(--blue-dark);padding:14px 30px;border-radius:40px;font-weight:700;text-decoration:none;margin-top:30px;box-shadow:0 6px 18px rgba(0,0,0,.18);transition:transform .15s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn.solid{background:var(--blue);color:#fff}
+
+  .trust{background:var(--mint);padding:22px 0;text-align:center;font-weight:700;color:var(--blue-dark)}
+  .trust span{display:inline-block;margin:4px 16px}
+
+  section{padding:76px 0}
+  h2{font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(1.8rem,4vw,2.4rem);color:var(--blue-dark);margin-bottom:14px;text-align:center}
+  .lead{color:var(--muted);text-align:center;max-width:720px;margin:0 auto 40px}
+
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px}
+  .card{background:#fff;border:1px solid #e3ebe6;border-radius:16px;padding:26px;box-shadow:0 4px 14px rgba(18,63,102,.06)}
+  .card .icon{font-size:2rem}
+  .card h3{margin:8px 0 6px;color:var(--blue-dark);font-size:1.15rem}
+  .card p{color:var(--muted);font-size:.97rem}
+
+  .about{background:var(--mint)}
+  .about .grid{display:grid;grid-template-columns:200px 1fr;gap:40px;align-items:center}
+  .about img{width:200px;height:200px;border-radius:50%;object-fit:cover;box-shadow:0 6px 20px rgba(0,0,0,.12)}
+  .about h2{text-align:left}
+  .about p{margin-bottom:12px}
+
+  .steps{max-width:720px;margin:0 auto;list-style:none;counter-reset:s}
+  .steps li{counter-increment:s;position:relative;padding:12px 0 12px 56px;border-bottom:1px solid #edf1ee}
+  .steps li::before{content:counter(s);position:absolute;left:0;top:10px;width:38px;height:38px;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+
+  .free{background:linear-gradient(135deg,var(--blue) 0%,#2f7d6a 100%);color:#fff;text-align:center}
+  .free h2{color:#fff}
+  .free p{max-width:640px;margin:0 auto;opacity:.95}
+
+  .books .topics{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-bottom:28px}
+  .books .topics span{background:var(--mint);color:var(--blue-dark);padding:8px 16px;border-radius:30px;font-size:.95rem}
+  .center{text-align:center}
+
+  .music p{max-width:720px;margin:0 auto 12px;text-align:center;color:var(--muted)}
+
+  .contact .box{max-width:640px;margin:0 auto;text-align:center}
+  .social{display:flex;gap:14px;justify-content:center;margin-top:24px}
+  .social a{width:46px;height:46px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center;transition:background .15s}
+  .social a:hover{background:var(--green)}
+  .social svg{width:22px;height:22px;fill:#fff}
+
+  footer{background:var(--blue-dark);color:#cfe0ee;padding:28px 0;font-size:.85rem;text-align:center}
+  footer p{max-width:760px;margin:0 auto 8px}
+
+  @media (max-width:760px){
+    .nav ul{display:none;position:absolute;top:68px;left:0;right:0;background:#fff;flex-direction:column;gap:0;border-bottom:1px solid #e6ece8}
+    .nav ul.open{display:flex}
+    .nav ul a{display:block;padding:14px 22px}
+    .menu-btn{display:block}
+    .about .grid{grid-template-columns:1fr;text-align:center}
+    .about h2{text-align:center}
+    .about img{margin:0 auto}
+    section{padding:56px 0}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="logo.png" alt="Mind is Everything logo">Siddharth Khobragade</a>
+    <button class="menu-btn" aria-label="Menu" onclick="document.getElementById('menu').classList.toggle('open')">&#9776;</button>
+    <ul id="menu">
+      <li><a href="#help">How I Help</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#free-session">Free Session</a></li>
+      <li><a href="#books">Books</a></li>
+      <li><a href="#music">Music</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <img src="logo.png" alt="Mind is Everything logo">
+    <h1>Mind Coach</h1>
+    <p class="sub">Mental Health &nbsp;|&nbsp; Hypnotherapy &nbsp;|&nbsp; NLP Coaching</p>
+    <p class="name">Siddharth Khobragade</p>
+    <a class="btn" href="#free-session">Book Your Free Session</a>
+  </div>
+</section>
+
+<div class="trust">
+  <div class="wrap">
+    <span>24+ years of experience</span>
+    <span>Thousands of clients helped</span>
+    <span>From children to the elderly</span>
+  </div>
+</div>
+
+<section id="help">
+  <div class="wrap">
+    <h2>How can I help you?</h2>
+    <p class="lead">Your mind is the most powerful tool you have. When you understand how it works, you can change how you feel, how you think and how you live.</p>
+    <div class="cards">
+      <div class="card"><div class="icon">🌿</div><h3>Stress and anxiety</h3><p>Calm your mind, stop overthinking and feel in control again.</p></div>
+      <div class="card"><div class="icon">📚</div><h3>Students and exam fear</h3><p>Build focus, memory and confidence before exams.</p></div>
+      <div class="card"><div class="icon">🌙</div><h3>Habits and sleep</h3><p>Break unwanted habits and enjoy deep, restful sleep.</p></div>
+      <div class="card"><div class="icon">⭐</div><h3>Confidence and success</h3><p>Believe in yourself and move toward your goals.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap grid">
+    <img src="logo.png" alt="Mind is Everything logo">
+    <div>
+      <h2>Meet Siddharth Khobragade</h2>
+      <p>I am a certified clinical hypnotherapist, NLP trainer and author. For more than 24 years, I have helped thousands of people, from young children to the elderly, overcome stress, anxiety, fear, bad habits and self-doubt.</p>
+      <p>I believe your mind is the most powerful tool you have. When you understand how it works, you can change how you feel, how you think and how you live.</p>
+    </div>
+  </div>
+</section>
+
+<section id="free-session">
+  <div class="wrap">
+    <h2>Your first session is free</h2>
+    <p class="lead">Not sure if hypnotherapy or NLP is right for you? That is completely fine. Let us talk first. There is no charge and no pressure to continue.</p>
+    <ol class="steps">
+      <li>We talk about what you are going through</li>
+      <li>I explain how hypnotherapy and NLP work, in simple words</li>
+      <li>You ask any questions you have</li>
+      <li>We decide together whether more sessions will help you</li>
+    </ol>
+  </div>
+</section>
+
+<section class="free">
+  <div class="wrap">
+    <h2>How to book</h2>
+    <p>Send me an email with your name, your city or country, and a few lines about what you would like help with. I will reply with a time that suits you.</p>
+    <a class="btn" href="mailto:siddharth.hypnotherapist@gmail.com?subject=Free%20Session%20Request">Book Your Free Session</a>
+  </div>
+</section>
+
+<section class="books" id="books">
+  <div class="wrap">
+    <h2>Books to help you change your mind and your life</h2>
+    <p class="lead">After more than 24 years of helping people, I have put my most useful techniques into simple, easy-to-read books. Each book is written in plain language, with real stories and small daily exercises you can start today.</p>
+    <div class="topics">
+      <span>Stress, anxiety and calming the nervous system</span>
+      <span>Self-hypnosis and reprogramming the mind</span>
+      <span>Manifestation and positive thinking</span>
+      <span>Exam stress and smart study for students</span>
+    </div>
+    <p class="center"><a class="btn solid" href="https://digitalshelf.sanghaglobaldynamics.com/" target="_blank" rel="noopener">Visit the Book Store</a></p>
+  </div>
+</section>
+
+<section class="music about" id="music">
+  <div class="wrap">
+    <h2>Music that heals the mind</h2>
+    <p>Besides helping people as a mind coach, I am a singer, songwriter and composer. I write and compose songs in Hindi.</p>
+    <p>Music has a deep effect on how we feel. A song can calm a restless mind, lift a heavy heart and bring back hope. That is why music is a big part of my work.</p>
+    <p><em>My songs will be shared here soon.</em></p>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap box">
+    <h2>Get in touch</h2>
+    <p>Have a question, or want to book your free first session? Send me an email. I read every message myself and reply as soon as I can.</p>
+    <p style="margin-top:12px"><strong>Email:</strong> <a href="mailto:siddharth.hypnotherapist@gmail.com">siddharth.hypnotherapist@gmail.com</a></p>
+    <p>Sessions are available online, so you can join from anywhere.</p>
+    <div class="social">
+      <a href="https://www.instagram.com/mindiseverything.official" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2zm0 2c-3.1 0-3.5 0-4.7.1-1.1.1-1.7.2-2.1.4-.5.2-.9.4-1.3.8-.4.4-.6.8-.8 1.3-.2.4-.3 1-.4 2.1-.1 1.2-.1 1.6-.1 4.7s0 3.5.1 4.7c.1 1.1.2 1.7.4 2.1.2.5.4.9.8 1.3.4.4.8.6 1.3.8.4.2 1 .3 2.1.4 1.2.1 1.6.1 4.7.1s3.5 0 4.7-.1c1.1-.1 1.7-.2 2.1-.4.5-.2.9-.4 1.3-.8.4-.4.6-.8.8-1.3.2-.4.3-1 .4-2.1.1-1.2.1-1.6.1-4.7s0-3.5-.1-4.7c-.1-1.1-.2-1.7-.4-2.1-.2-.5-.4-.9-.8-1.3-.4-.4-.8-.6-1.3-.8-.4-.2-1-.3-2.1-.4-1.2-.1-1.6-.1-4.7-.1zm0 3.3a4.5 4.5 0 110 9 4.5 4.5 0 010-9zm0 7.4a2.9 2.9 0 100-5.8 2.9 2.9 0 000 5.8zm5.7-7.6a1.1 1.1 0 11-2.1 0 1.1 1.1 0 012.1 0z"/></svg></a>
+      <a href="https://www.facebook.com/mindiseverything.official" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.5c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.3v3.2h2.8V22h3.4z"/></svg></a>
+      <a href="https://www.linkedin.com/in/mindiseverythingofficial" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M6.9 8.9H3.6V20h3.3V8.9zM5.2 3.5a1.9 1.9 0 100 3.8 1.9 1.9 0 000-3.8zM20.4 13.6c0-3-.6-5-4.1-5-1.7 0-2.8.9-3.2 1.8h-.1V8.9H9.8V20h3.3v-5.5c0-1.4.3-2.8 2.1-2.8 1.7 0 1.8 1.6 1.8 2.9V20h3.3l.1-6.4z"/></svg></a>
+      <a href="https://x.com/Hypnotherapy_SK" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L2 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Note: Hypnotherapy and coaching support your mental wellbeing. They are not a replacement for medical or psychiatric treatment. If you are in crisis, please contact a doctor or your local emergency services.</p>
+    <p>&copy; <span id="yr"></span> Siddharth Khobragade. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  document.querySelectorAll('#menu a').forEach(a => a.addEventListener('click', () => document.getElementById('menu').classList.remove('open')));
+</script>
+</body>
+</html>
