@@ -88,3 +88,10 @@
 .x-hero--compact .x-actions { margin: 0 0 0 auto !important; }
 @media (max-width: 700px) { .x-hero--compact .x-hero__copy { padding-top: 88px !important; } .x-hero--compact .x-hero__promise { padding-left: 0; border-left: 0; } .x-hero--compact .x-actions { margin: 0 !important; } }
 .x-inlink { color: #7fd8d0; text-decoration: underline; overflow-wrap: anywhere; } .x-inlink:hover { color: #f0c36a; }
+/* Quiet photo credits and source lists */
+.x-credit, .x-credit a { font-size: 11px !important; color: #9ec9e8 !important; opacity: .75; text-decoration: none !important; padding: 4px 10px !important; }
+.x-credit a:hover { opacity: 1; text-decoration: underline !important; }
+.x-sources, .x-sources li, .x-sources a { font-size: 12px !important; color: #9ec9e8 !important; line-height: 1.5; }
+.x-sources a { text-decoration: none !important; opacity: .85; } .x-sources a:hover { text-decoration: underline !important; opacity: 1; }
+.x-article__body p > .x-inlink:only-child, .x-article__body p:has(> .x-inlink) { font-size: 13px; }
+.x-inlink { color: #9ec9e8 !important; }
