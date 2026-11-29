@@ -266,4 +266,10 @@ for f in glob.glob(os.path.join(OUT, '*.html')):
     t = open(f, encoding='utf-8').read()
     t = re.sub(r'href="([^"]*site\.css)(\?v=[^"]*)?"', lambda m: f'href="{m.group(1)}?v={_ver}"', t)
     open(f, 'w', encoding='utf-8').write(t)
+RV = """<script>(function(){var d=document.documentElement;d.classList.add('rv');var els=document.querySelectorAll('.x-reveal');if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('is-in')});return;}var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('is-in');io.unobserve(x.target);}})},{rootMargin:'0px 0px -40px 0px'});els.forEach(function(e){io.observe(e)});setTimeout(function(){els.forEach(function(e){e.classList.add('is-in')})},2500);})();</script>"""
+for f in glob.glob(os.path.join(OUT, '*.html')):
+    t = open(f, encoding='utf-8').read()
+    if 'x-reveal' in t and "classList.add('rv')" not in t:
+        t = t.replace('</body>', RV + '</body>', 1)
+        open(f, 'w', encoding='utf-8').write(t)
 print(f'posts found: {len(posts)}; converted: {n}; hubs:', {k: sum(p["hub"]==k for p in posts) for k,_ in HUBS})

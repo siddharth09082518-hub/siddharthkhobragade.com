@@ -719,3 +719,7 @@ figcaption, .x-credit, .x-figure figcaption, .x-subfig figcaption, .x-post-hero 
   color: #a3a8b4 !important; font-size: 11.5px !important; line-height: 1.4; margin-top: 6px; opacity: .85; letter-spacing: .01em; }
 figcaption a, .x-credit a { color: inherit !important; text-decoration: none !important; border: 0 !important; }
 figcaption a:hover, .x-credit a:hover { text-decoration: underline !important; }
+
+/* ---- Reveal: visible by default; animate only when JS is running (v2) ---- */
+.x-reveal { opacity: 1; transform: none; }
+html.rv .x-reveal:not(.is-in) { opacity: 0; transform: translateY(12px); }
