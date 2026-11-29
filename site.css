@@ -755,3 +755,7 @@ html.rv .x-reveal:not(.is-in) { opacity: 0; transform: translateY(12px); }
 .x-toc li::before { content: counter(toc); flex: none; width: 24px; height: 24px; border-radius: 50%; background: #2f80ed; color: #fff; font-size: 12px; font-weight: 700; display: grid; place-items: center; margin-top: 2px; }
 .x-toc a { color: #1f2a5c !important; font-weight: 600; text-decoration: none !important; line-height: 1.45; }
 .x-toc a:hover { color: #2f80ed !important; text-decoration: underline !important; }
+/* TOC: remove the browser's own "1." numbers (keep only the blue circles) */
+.x-toc ol, .x-toc ul { list-style: none !important; padding-left: 0 !important; margin-left: 0 !important; }
+.x-toc li { list-style: none !important; padding-left: 0 !important; }
+.x-toc li::marker { content: "" !important; }
