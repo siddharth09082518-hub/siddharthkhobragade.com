@@ -201,12 +201,21 @@ def amz_box(hub):
 # ---------- posts ----------
 tpl = unify(clean_common(open(os.path.join(D, 'post-template.html'), encoding='utf-8').read()))
 
+def listify(body):
+    # <p>Intro:</p> followed by 2+ short <p> lines  ->  intro + <ul><li>..</li></ul>
+    pat = re.compile(r'(<p>[^<]{3,200}:</p>)((?:\s*<p>[^<]{1,110}</p>){2,})')
+    def rep(m):
+        items = re.findall(r'<p>([^<]{1,110})</p>', m.group(2))
+        if any(len(i) > 110 for i in items): return m.group(0)
+        return m.group(1) + '\n<ul>' + ''.join(f'<li>{i.strip()}</li>' for i in items) + '</ul>'
+    return pat.sub(rep, body)
 def convert_post(p):
     src = open(os.path.join(SRC, p['href']), encoding='utf-8').read()
     m = re.search(r'<div class="x-article__body">(.*?)\n\s*</div>\s*(?:<p class="x-pn">.*?</p>\s*)?</article>', src, re.S)
     if not m: return None
     body = m.group(1)
     body = re.sub(r'<aside class="x-cta.*?</aside>', '', body, flags=re.S)
+    body = listify(body)
     faq = ''; srcs = ''
     fm = re.search(r'<h3>(?:Questions people ask|Frequently Asked Questions|FAQs?)</h3>\s*(<div class="x-faq">.*?</div>)', body, re.S)
     if fm: faq = fm.group(1); body = body.replace(fm.group(0), '')
@@ -224,7 +233,7 @@ def convert_post(p):
         mm = re.search(r'id="%s">.*?</h2>\s*<p>(.*?)</p>' % re.escape(sid), body, re.S)
         if mm:
             s = strip_tags(mm.group(1)).strip(); s = re.split(r'(?<=[.!?])\s', s)[0]
-            if 20 < len(s) < 220: tk.append(s)
+            if 20 < len(s) < 220 and s not in tk: tk.append(s)
     tk_html = '<ul>' + ''.join(f'<li>{html.escape(s)}</li>' for s in tk[:3]) + '</ul>' if tk else ''
     desc = re.search(r'<meta name="description" content="([^"]*)"', src)
     desc = html.unescape(desc.group(1)) if desc else p['summary']

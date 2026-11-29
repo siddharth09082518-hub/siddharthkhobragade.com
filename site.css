@@ -759,3 +759,9 @@ html.rv .x-reveal:not(.is-in) { opacity: 0; transform: translateY(12px); }
 .x-toc ol, .x-toc ul { list-style: none !important; padding-left: 0 !important; margin-left: 0 !important; }
 .x-toc li { list-style: none !important; padding-left: 0 !important; }
 .x-toc li::marker { content: "" !important; }
+
+/* ---- Article readability basics (v2) ---- */
+.x-prose p { margin: 0 0 1.05em !important; line-height: 1.75; }
+.x-prose ul, .x-prose ol { margin: .4em 0 1.2em 1.2em !important; padding-left: .6em; }
+.x-prose li { margin: .35em 0; line-height: 1.6; }
+.x-prose ul li::marker { color: #d8b66c; }
