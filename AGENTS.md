@@ -18,6 +18,8 @@ Use several keys separated by spaces, e.g. `data-cat="education study students"`
 When a section gets its first post, change that tile's `<em>Coming soon</em>` in blog.html to the post count.
 
 ## Writing rules
+- HUMAN VOICE (Siddharth's rule, every post from every AI): before publishing, edit the wording so it reads like a real person talking to a friend. Warm, plain, simple English; short and varied sentences; contractions; small personal touches. Remove AI habits: no 'delve', 'unlock', 'game-changer', 'in today's fast-paced world', 'In conclusion', long em-dash chains, or rule-of-three lists everywhere. If Human Prose Editor / Human Writing tools are available, run the draft through them. Do NOT add deliberate spelling or grammar mistakes. Never change facts, numbers, dates, links, image URLs, credits, headings or PROMPT: lines.
+- SAVE DRAFTS: save every collected draft (humanized text) as a Google Doc in the Drive folder 'Blog Drafts' before publishing.
 - Simple, warm, human English. Short sentences. Open with a story or real example. No academic tone.
 - 900–1200 words, FAQ of 3–5 questions, 2–4 real source links. Never invent facts, numbers, dates or quotes.
 - If a story is made up, add at the end: `<p class="x-note"><em>Note: the story in this post is a composite of common experiences. Names and details are changed.</em></p>`. Never present an invented person as a real client.
