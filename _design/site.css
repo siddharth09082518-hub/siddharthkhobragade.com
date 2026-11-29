@@ -675,3 +675,7 @@ a.x-tag:hover { background: var(--gold-soft); }
 .x-step:nth-child(3)::before { background: #d8b66c; }
 .x-step h3, .x-step p { padding: 0 22px; }
 .x-step h3 { margin-top: 18px; }
+
+/* ---- Topic chips: wrap neatly, never cut (v3) ---- */
+.x-chips--scroll { flex-wrap: wrap !important; overflow: visible !important; justify-content: center !important; row-gap: 10px; }
+@media (max-width: 560px) { .x-chips .x-chip { min-height: 40px; padding: 0 14px 0 6px; font-size: 14px; } .x-chips .x-chip .x-chip__e { width: 26px; height: 26px; font-size: 14px; } }
