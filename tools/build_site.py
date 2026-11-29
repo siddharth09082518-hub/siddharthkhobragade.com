@@ -1,0 +1,231 @@
+#!/usr/bin/env python3
+"""Build the redesigned site from _design templates.
+Usage: python3 tools/build_site.py . .   (live)   |   python3 tools/build_site.py . _preview --preview
+Source of truth: _src/blog.html (cards) + _src/<post>.html (old-format posts). Design: _design/.
+--preview: writes into <out_dir> with <base href="/"> fixes so it works under /_preview/.
+"""
+import re, sys, os, json, html, glob
+
+REPO, OUT = sys.argv[1], sys.argv[2]
+SRC = os.path.join(REPO, '_src')
+PREVIEW = '--preview' in sys.argv
+D = os.path.join(REPO, '_design')
+os.makedirs(OUT, exist_ok=True)
+
+HUBS = [('mind','Mind &amp; Calm'),('study','Students &amp; Study'),('money','Money &amp; Career'),
+        ('ai','AI &amp; Free Prompts'),('life','Life &amp; Leisure'),('news','News Briefs')]
+HUBNAME = dict(HUBS)
+CAT2HUB = {'ai':'ai','prompts':'ai','education':'study','study':'study','students':'study','jobs':'money',
+           'finance':'money','money-online':'money','health':'mind','manifestation':'mind','mind-science':'mind',
+           'hypnosis':'mind','sleep':'mind','stress':'mind','entertainment':'life','food':'life','games':'life',
+           'sports':'life','travel':'life','trends':'life','news':'news'}
+
+def strip_tags(s): return re.sub(r'<[^>]+>', '', s)
+
+# ---------- collect posts from current blog.html ----------
+old_blog = open(os.path.join(SRC, 'blog.html'), encoding='utf-8').read()
+posts = []
+for m in re.finditer(r'<article class="x-card[^"]*" data-cat="([^"]+)">(.*?)</article>', old_blog, re.S):
+    cats, inner = m.group(1).split(), m.group(2)
+    href = re.search(r'href="([^"]+\.html)"', inner)
+    if not href: continue
+    href = href.group(1)
+    img = re.search(r'<img src="([^"]+)"', inner)
+    title = re.search(r'<h3>(.*?)</h3>', inner, re.S)
+    summ = re.search(r'</h3>\s*<p>(.*?)</p>', inner, re.S)
+    path = os.path.join(SRC, href)
+    if not os.path.exists(path) or any(p['href'] == href for p in posts): continue
+    src = open(path, encoding='utf-8').read()
+    date = re.search(r'"datePublished":\s*"([0-9-]{10})', src)
+    body = re.search(r'<div class="x-article__body">(.*)</article>', src, re.S)
+    words = len(strip_tags(body.group(1)).split()) if body else 800
+    hub = next((CAT2HUB[c] for c in cats if c in CAT2HUB), 'mind')
+    if href.startswith('world-news-brief'): hub = 'news'
+    posts.append(dict(href=href, cats=cats, hub=hub,
+        img=html.unescape(img.group(1)) if img else 'hero.png',
+        title=strip_tags(title.group(1)).strip() if title else href,
+        summary=strip_tags(summ.group(1)).strip() if summ else '',
+        date=date.group(1) if date else '2026-11-20', mins=max(2, round(words/220))))
+posts.sort(key=lambda p: p['date'], reverse=True)
+
+def fmt_date(d):
+    y, m, dd = d.split('-'); mon = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split()[int(m)-1]
+    return f'{int(dd)} {mon} {y}'
+
+def esc(s): return html.escape(s, quote=True)
+
+def card(p, horiz=False):
+    cls = 'x-card x-card--h x-reveal' if horiz else 'x-card x-reveal'
+    img = p['img'].replace('w=640', 'w=640')
+    return f'''        <!-- CARD -->
+        <article class="{cls}" data-hub="{p['hub']}">
+          <a class="x-card__img" href="{p['href']}"><img src="{esc(img)}" alt="" loading="lazy" width="640" height="360" /></a>
+          <div class="x-card__body">
+            <span class="x-tag">{HUBNAME[p['hub']]}</span>
+            <h3><a href="{p['href']}">{esc(p['title'])}</a></h3>
+            <p class="x-muted">{esc(p['summary'])}</p>
+            <p class="x-card__meta"><time datetime="{p['date']}">{fmt_date(p['date'])}</time> · {p['mins']} min read</p>
+          </div>
+        </article>
+        <!-- /CARD -->
+'''
+
+def featured(p):
+    return f'''      <!-- CARD -->
+      <article class="x-featured x-reveal" data-hub="{p['hub']}">
+        <a class="x-featured__img" href="{p['href']}"><img src="{esc(p['img'].replace('w=640','w=1280'))}" alt="" width="1200" height="675" /></a>
+        <div class="x-featured__body">
+          <span class="x-tag">{HUBNAME[p['hub']]}</span>
+          <h2><a href="{p['href']}">{esc(p['title'])}</a></h2>
+          <p class="x-lede">{esc(p['summary'])}</p>
+          <p class="x-card__meta"><time datetime="{p['date']}">{fmt_date(p['date'])}</time> · {p['mins']} min read</p>
+          <a class="x-btn x-btn--gold" href="{p['href']}">Read the article</a>
+        </div>
+      </article>
+      <!-- /CARD -->
+'''
+
+def fill_section(doc, sec_id, cards_html):
+    # replace all CARD blocks inside <section id="sec_id"> with cards_html
+    m = re.search(r'(<section[^>]*id="%s"[^>]*>)(.*?)(</section>)' % re.escape(sec_id), doc, re.S)
+    if not m: return doc
+    inner = m.group(2)
+    first = inner.find('<!-- CARD -->'); last = inner.rfind('<!-- /CARD -->')
+    if first < 0: return doc
+    inner = inner[:first] + cards_html.lstrip() + inner[last+len('<!-- /CARD -->'):]
+    return doc[:m.start()] + m.group(1) + inner + m.group(3) + doc[m.end():]
+
+def clean_common(doc):
+    # remove manual ad units without a slot id (Auto ads handle placement)
+    doc = re.sub(r'\s*<div class="x-ad">.*?</div>', '', doc, flags=re.S)
+    return doc
+
+
+# ---------- unify header/footer with the homepage ----------
+_IDX = open(os.path.join(D, 'index.html'), encoding='utf-8').read()
+_H = _IDX[_IDX.find('<div class="x-topbar">'):_IDX.find('</header>')+len('</header>')]
+_fs = _IDX.find('<footer class="x-footer">'); _sc = _IDX.find('<script>', _fs)
+_F = _IDX[_fs:_sc]
+_js = _IDX[_sc:]
+_NAVJS = '<script>\n' + _js[_js.find('(function () {'):_js.find('/* ---- hero search')] + '})();\n</script>\n'
+
+def unify(doc):
+    a = doc.find('<div class="x-topbar">'); b = doc.find('<main id="main">')
+    if a >= 0 and b > a: doc = doc[:a] + _H + '\n\n' + doc[b:]
+    fs = doc.find('<footer class="x-footer">'); sc = doc.find('<script', fs)
+    if fs >= 0 and sc > fs: doc = doc[:fs] + _F + doc[sc:]
+    doc = doc.replace('class="x-grid"', 'class="x-grid x-grid--3"')
+    return doc.replace('</body>', _NAVJS + '</body>', 1)
+
+# ---------- blog.html ----------
+blog = open(os.path.join(D, 'blog.html'), encoding='utf-8').read()
+nonnews = [p for p in posts if p['hub'] != 'news']
+feat = nonnews[0]
+blog = fill_section(blog, 'featured', featured(feat))
+blog = fill_section(blog, 'latest', ''.join(card(p) for p in [p for p in posts if p is not feat][:6]))
+PICKS = ['what-is-mind.html', 'why-manifestation-fails.html', '30-day-board-exam-plan.html']
+picks = [p for h in PICKS for p in posts if p['href'] == h] or nonnews[1:4]
+blog = fill_section(blog, 'picks', ''.join(card(p) for p in picks[:3]))
+for key, _ in HUBS:
+    hp = [p for p in posts if p['hub'] == key]
+    if hp:
+        blog = fill_section(blog, 'hub-' + key, ''.join(card(p) for p in hp))
+    else:  # no empty sections
+        blog = re.sub(r'\s*<!-- HUB: [^>]*-->\s*<section[^>]*id="hub-%s".*?</section>' % key, '', blog, flags=re.S)
+blog = unify(clean_common(blog))
+open(os.path.join(OUT, 'blog.html'), 'w', encoding='utf-8').write(blog)
+
+# ---------- index.html ----------
+idx = clean_common(open(os.path.join(D, 'index.html'), encoding='utf-8').read())
+# point homepage "latest" cards at real newest posts if it uses CARD markers
+if '<!-- CARD -->' in idx:
+    m = re.search(r'<section[^>]*id="([^"]*)"[^>]*>(?:(?!</section>).)*<!-- CARD -->', idx, re.S)
+    if m: idx = fill_section(idx, m.group(1), ''.join(card(p) for p in nonnews[:4]))
+open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(idx)
+
+# ---------- posts ----------
+tpl = unify(clean_common(open(os.path.join(D, 'post-template.html'), encoding='utf-8').read()))
+
+def convert_post(p):
+    src = open(os.path.join(SRC, p['href']), encoding='utf-8').read()
+    m = re.search(r'<div class="x-article__body">(.*?)\n\s*</div>\s*(?:<p class="x-pn">.*?</p>\s*)?</article>', src, re.S)
+    if not m: return None
+    body = m.group(1)
+    body = re.sub(r'<aside class="x-cta.*?</aside>', '', body, flags=re.S)
+    faq = ''; srcs = ''
+    fm = re.search(r'<h3>(?:Questions people ask|Frequently Asked Questions|FAQs?)</h3>\s*(<div class="x-faq">.*?</div>)', body, re.S)
+    if fm: faq = fm.group(1); body = body.replace(fm.group(0), '')
+    sm = re.search(r'<h3>Sources</h3>\s*(<ul class="x-sources">.*?</ul>)', body, re.S)
+    if sm: srcs = sm.group(1); body = body.replace(sm.group(0), '')
+    toc = []
+    def h2(mm):
+        t = strip_tags(mm.group(1)).strip(); sid = re.sub(r'[^a-z0-9]+', '-', t.lower()).strip('-')[:60]
+        toc.append((sid, t)); return f'<h2 id="{sid}">{mm.group(1)}</h2>'
+    body = re.sub(r'<h3 class="x-sec">(.*?)</h3>', h2, body, flags=re.S)
+    toc_html = '<ol>' + ''.join(f'<li><a href="#{i}">{html.escape(t)}</a></li>' for i, t in toc) + '</ol>' if toc else ''
+    # takeaways: first sentence of the paragraph after each of the first 3 sections
+    tk = []
+    for sid, t in toc[:4]:
+        mm = re.search(r'id="%s">.*?</h2>\s*<p>(.*?)</p>' % re.escape(sid), body, re.S)
+        if mm:
+            s = strip_tags(mm.group(1)).strip(); s = re.split(r'(?<=[.!?])\s', s)[0]
+            if 20 < len(s) < 220: tk.append(s)
+    tk_html = '<ul>' + ''.join(f'<li>{html.escape(s)}</li>' for s in tk[:3]) + '</ul>' if tk else ''
+    desc = re.search(r'<meta name="description" content="([^"]*)"', src)
+    desc = html.unescape(desc.group(1)) if desc else p['summary']
+    ogs = re.findall(r'<meta property="og:image" content="([^"]+)"', src)
+    hero = next((o for o in ogs if 'pexels' in o), ogs[-1] if ogs else 'https://www.siddharthkhobragade.com/hero.png')
+    cred = re.search(r'<figcaption class="x-credit">(.*?)</figcaption>', src, re.S)
+    cred = cred.group(1) if cred else ''
+    rel = [q for q in posts if q['hub'] == p['hub'] and q is not p][:3] or nonnews[:3]
+    out = tpl
+    rep = {'{{TITLE}}': esc(p['title']), '{{DESCRIPTION}}': esc(desc), '{{CATEGORY}}': HUBNAME[p['hub']],
+           '{{DATE}}': p['date'], '{{READTIME}}': f"{p['mins']} min read", '{{HERO_IMG}}': esc(hero),
+           '{{HERO_CREDIT}}': cred, '{{TAKEAWAYS}}': tk_html, '{{TOC}}': toc_html, '{{BODY}}': body.strip(),
+           '{{FAQ}}': faq, '{{SOURCES}}': srcs, '{{RELATED}}': ''.join(card(q) for q in rel),
+           '{{CANONICAL}}': 'https://www.siddharthkhobragade.com/' + p['href']}
+    for k, v in rep.items(): out = out.replace(k, v)
+    if not tk_html: out = re.sub(r'\s*<div class="x-takeaways">.*?</div>', '', out, count=1, flags=re.S)
+    if not faq: out = re.sub(r'\s*<section id="faq".*?</section>', '', out, count=1, flags=re.S)
+    if not srcs: out = re.sub(r'\s*<section id="sources".*?</section>', '', out, count=1, flags=re.S)
+    if not toc_html: out = re.sub(r'\s*<nav class="x-toc[^"]*".*?</nav>', '', out, flags=re.S)
+    # keep FAQPage + datePublished JSON-LD from the old page
+    old_ld = re.findall(r'<script type="application/ld\+json">(.*?)</script>', src, re.S)
+    if old_ld:
+        out = re.sub(r'<script type="application/ld\+json">.*?</script>', '<script type="application/ld+json">' + old_ld[-1] + '</script>', out, count=1, flags=re.S)
+    return out
+
+n = 0
+only = [a for a in sys.argv[3:] if a.endswith('.html')]
+for p in posts:
+    if only and p['href'] not in only: continue
+    o = convert_post(p)
+    if o:
+        open(os.path.join(OUT, p['href']), 'w', encoding='utf-8').write(o); n += 1
+
+# ---------- preview fixes ----------
+if PREVIEW:
+    pv = '/' + os.path.basename(OUT.rstrip('/')) + '/'
+    local = set(os.listdir(OUT))
+    for f in glob.glob(os.path.join(OUT, '*.html')):
+        s = open(f, encoding='utf-8').read()
+        s = s.replace('<head>', '<head>\n<meta name="robots" content="noindex,nofollow" />', 1)
+        s = s.replace('href="site.css"', f'href="{pv}site.css"')
+        def fix(mm):
+            attr, url = mm.group(1), mm.group(2)
+            if re.match(r'(https?:|mailto:|#|/|data:|javascript:)', url): return mm.group(0)
+            base = url.split('#')[0]
+            return f'{attr}="{pv if base in local else "/"}{url}"'
+        s = re.sub(r'\b(href|src)="([^"]+)"', fix, s)
+        open(f, 'w', encoding='utf-8').write(s)
+    import shutil; shutil.copy(os.path.join(D, 'site.css'), os.path.join(OUT, 'site.css'))
+else:
+    import shutil; shutil.copy(os.path.join(D, 'site.css'), os.path.join(OUT, 'site.css'))
+
+import hashlib
+_ver = hashlib.md5(open(os.path.join(D, 'site.css'), 'rb').read()).hexdigest()[:8]
+for f in glob.glob(os.path.join(OUT, '*.html')):
+    t = open(f, encoding='utf-8').read()
+    t = re.sub(r'href="([^"]*site\.css)(\?v=[^"]*)?"', lambda m: f'href="{m.group(1)}?v={_ver}"', t)
+    open(f, 'w', encoding='utf-8').write(t)
+print(f'posts found: {len(posts)}; converted: {n}; hubs:', {k: sum(p["hub"]==k for p in posts) for k,_ in HUBS})

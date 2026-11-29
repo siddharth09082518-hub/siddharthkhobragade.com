@@ -3,19 +3,28 @@
 Site: https://www.siddharthkhobragade.com, static HTML on GitHub Pages (branch `main`, pushes go live in ~2 min).
 Owner: Siddharth Khobragade, Mind Coach, clinical hypnotherapist and NLP trainer (24 years), author.
 
+## IMPORTANT — new design since 29 Nov 2026 (read first)
+The live site uses a NerdWallet-style design built by a script. The live `blog.html`, `index.html` and every post page in the root are GENERATED — never edit them by hand, and never look for `id="x-posts"` in the root `blog.html` (it no longer exists).
+- Source of truth: `_src/blog.html` (the list of post cards, old format) and `_src/<slug>.html` (each post, old format).
+- Design templates: `_design/` (site.css, index.html, blog.html, post-template.html).
+- Build: `python3 tools/build_site.py . .` — regenerates the root `blog.html`, `index.html`, all posts and `site.css`. Always run it after any change in `_src/`, then commit everything.
+- Deleting a post (e.g. world-news-brief older than 7 days): delete `_src/<slug>.html`, its card in `_src/blog.html`, the root `<slug>.html` and its sitemap entry, then rebuild.
+- Other root pages (who-i-help, how-i-help, books, music, contact, free-session, privacy, jobs pages not in `_src`, etc.) are still hand-edited as before.
+
 ## How a blog post is made
-1. Copy an existing post page as the template, e.g. `how-to-study-smart-not-long.html`. Keep the whole <head>, nav, footer, scripts, CSS and the WhatsApp button (site-nav.js); only change the content.
+1. Work inside `_src/`. Copy an existing post there as the template, e.g. `_src/how-to-study-smart-not-long.html`, and change only the content (old format is fine — the build script converts it).
 2. File name: short lowercase slug, e.g. `exam-stress-tips-for-parents.html`.
-3. In <head>, update: <title>, meta description, og:title/og:description/twitter tags, canonical/og:url, keywords meta, og:image, and the two JSON-LD blocks (BlogPosting + FAQPage).
-4. In <main>: eyebrow (section name linking to blog.html#cat-KEY), h2 title, date, read time, lede, body (<p>, <h3>, <ul>), photos as `<figure class="x-subfig"><img ...><figcaption class="x-credit">Photo: ...</figcaption></figure>`, the "Go deeper" book box (`.x-bookbox`), FAQ (`.x-faq` details), Sources list, free-session CTA, prev/next links.
-5. Add a card to `blog.html` inside `<div class="x-explore" id="x-posts">` at the TOP, with `data-cat` set to the right category keys (see below). Copy an existing card's markup.
-6. Add the URL to `sitemap.xml`.
+3. In <head>, update: <title>, meta description, og:image (real Pexels photo), canonical, and the JSON-LD blocks (BlogPosting with datePublished + FAQPage).
+4. Body inside `<div class="x-article__body">`: section headings as `<h3 class="x-sec">` (they become H2 + table of contents), sub-headings `<h3>`, `<p>`, `<ul>`, photos as `<figure class="x-subfig"><img ...><figcaption class="x-credit">Photo: ...</figcaption></figure>`, optional "Go deeper" book box (`.x-bookbox`), then `<h3>Questions people ask</h3><div class="x-faq">…details…</div>`, then `<h3>Sources</h3><ul class="x-sources">…</ul>`.
+5. Add a card to `_src/blog.html` inside `<div class="x-explore" id="x-posts">` at the TOP (copy an existing card: data-cat keys, Pexels img, kicker, h3 title, one-line summary, href).
+6. Add the URL to `sitemap.xml`, run `python3 tools/build_site.py . .`, commit and push.
+Hubs on the new blog (from data-cat): Mind & Calm (health, manifestation, mind-science, hypnosis, sleep, stress), Students & Study (education, study, students), Money & Career (finance, money-online, jobs), AI & Free Prompts (ai, prompts), Life & Leisure (entertainment, food, games, sports, travel, trends), News Briefs (news).
 
 ## Category keys (blog.html filter, data-cat)
 ai, sports, news, entertainment, games, trends, money-online, finance, health, travel, food, education, study, manifestation, jobs, prompts (Free AI Prompts).
 Health sub-keys: stress, nervous, sleep, students, parents, subconscious, hypnosis, mind-science.
 Use several keys separated by spaces, e.g. `data-cat="education study students"`.
-When a section gets its first post, change that tile's `<em>Coming soon</em>` in blog.html to the post count.
+
 
 ## Writing rules
 - HUMAN VOICE (Siddharth's rule, every post from every AI): before publishing, edit the wording so it reads like a real person talking to a friend. Warm, plain, simple English; short and varied sentences; contractions; small personal touches. Remove AI habits: no 'delve', 'unlock', 'game-changer', 'in today's fast-paced world', 'In conclusion', long em-dash chains, or rule-of-three lists everywhere. If Human Prose Editor / Human Writing tools are available, run the draft through them. Do NOT add deliberate spelling or grammar mistakes. Never change facts, numbers, dates, links, image URLs, credits, headings or PROMPT: lines.
