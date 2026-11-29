@@ -723,3 +723,10 @@ figcaption a:hover, .x-credit a:hover { text-decoration: underline !important; }
 /* ---- Reveal: visible by default; animate only when JS is running (v2) ---- */
 .x-reveal { opacity: 1; transform: none; }
 html.rv .x-reveal:not(.is-in) { opacity: 0; transform: translateY(12px); }
+
+/* ---- Tighter, fuller layout (v2) ---- */
+:root { --page: 1240px; }
+.x-section { padding: 44px 0; }
+@media (min-width: 768px) { .x-section { padding: 60px 0; } .x-section--tight { padding: 36px 0; } }
+.x-head { margin-bottom: 22px; }
+.x-head p, .x-lede { max-width: 720px; }
