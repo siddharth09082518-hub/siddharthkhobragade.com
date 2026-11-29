@@ -745,3 +745,13 @@ html.rv .x-reveal:not(.is-in) { opacity: 0; transform: translateY(12px); }
 .x-wa:hover { background: #1ebe5b; }
 @media (max-width: 600px) { .x-wa { height: 48px; padding: 0 14px 0 10px; font-size: 14px; right: 12px; bottom: 12px; } .x-wa svg { width: 24px; height: 24px; } }
 .x-bookbar { display: none !important; }
+
+/* ---- Prominent table of contents (v2) ---- */
+.x-toc { background: linear-gradient(160deg, #eef4ff 0%, #f7f2ff 100%) !important; border: 0 !important; border-left: 5px solid #2f80ed !important; border-radius: 16px !important; padding: 20px 22px !important; box-shadow: 0 8px 24px -12px rgba(47,128,237,.35); }
+.x-toc h2, .x-toc .x-eyebrow { display: flex; align-items: center; gap: 8px; color: #1b2a6b !important; font-size: 15px !important; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; margin: 0 0 12px !important; }
+.x-toc h2::before, .x-toc .x-eyebrow::before { content: "📑"; font-size: 18px; }
+.x-toc ol { margin: 0; padding: 0; list-style: none; counter-reset: toc; display: grid; gap: 6px; }
+.x-toc li { counter-increment: toc; display: flex; gap: 10px; align-items: flex-start; }
+.x-toc li::before { content: counter(toc); flex: none; width: 24px; height: 24px; border-radius: 50%; background: #2f80ed; color: #fff; font-size: 12px; font-weight: 700; display: grid; place-items: center; margin-top: 2px; }
+.x-toc a { color: #1f2a5c !important; font-weight: 600; text-decoration: none !important; line-height: 1.45; }
+.x-toc a:hover { color: #2f80ed !important; text-decoration: underline !important; }
