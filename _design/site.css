@@ -730,3 +730,11 @@ html.rv .x-reveal:not(.is-in) { opacity: 0; transform: translateY(12px); }
 @media (min-width: 768px) { .x-section { padding: 60px 0; } .x-section--tight { padding: 36px 0; } }
 .x-head { margin-bottom: 22px; }
 .x-head p, .x-lede { max-width: 720px; }
+
+/* ---- Amazon picks box (v1) ---- */
+.x-amz { margin: 32px 0; padding: 20px 22px; border-radius: 16px; background: #fffaf0; border: 1px solid #f1dfb4; }
+.x-amz__title { font-weight: 700; margin: 0 0 10px; color: #1f2333; }
+.x-amz ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.x-amz li a { color: #8a6a1f; font-weight: 600; text-decoration: none; }
+.x-amz li a:hover { text-decoration: underline; }
+.x-amz__note { margin: 12px 0 0; font-size: 12px; color: #9aa0ad; }

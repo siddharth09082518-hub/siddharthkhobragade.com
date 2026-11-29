@@ -26,6 +26,9 @@ Health sub-keys: stress, nervous, sleep, students, parents, subconscious, hypnos
 Use several keys separated by spaces, e.g. `data-cat="education study students"`.
 
 
+## Amazon Associates
+Tracking tag: `siddharthkhob-21` (account: Sangha Global Dynamics). The build script adds a "Helpful picks on Amazon" box with tagged search links to every post automatically. Any manual Amazon link must end with `tag=siddharthkhob-21` and use rel="nofollow sponsored". Text links only, a few per post (AdSense-safe).
+
 ## Writing rules
 - HUMAN VOICE (Siddharth's rule, every post from every AI): before publishing, edit the wording so it reads like a real person talking to a friend. Warm, plain, simple English; short and varied sentences; contractions; small personal touches. Remove AI habits: no 'delve', 'unlock', 'game-changer', 'in today's fast-paced world', 'In conclusion', long em-dash chains, or rule-of-three lists everywhere. If Human Prose Editor / Human Writing tools are available, run the draft through them. Do NOT add deliberate spelling or grammar mistakes. Never change facts, numbers, dates, links, image URLs, credits, headings or PROMPT: lines.
 - SAVE DRAFTS: save every collected draft (humanized text) as a Google Doc in the Drive folder 'Blog Drafts' before publishing.
