@@ -713,3 +713,9 @@ a.x-tag:hover { background: var(--gold-soft); }
 .x-cta.x-tip .x-btn:hover { transform: translateY(-2px); }
 @media (min-width: 760px) { .x-cta.x-tip { grid-template-columns: 1fr auto; column-gap: 28px; }
   .x-cta.x-tip::before, .x-cta.x-tip h3, .x-cta.x-tip p { grid-column: 1; } .x-cta.x-tip .x-btn { grid-column: 2; grid-row: 1 / span 3; align-self: center; } }
+
+/* ---- Photo credits: quiet, blend with background (v2) ---- */
+figcaption, .x-credit, .x-figure figcaption, .x-subfig figcaption, .x-post-hero figcaption {
+  color: #a3a8b4 !important; font-size: 11.5px !important; line-height: 1.4; margin-top: 6px; opacity: .85; letter-spacing: .01em; }
+figcaption a, .x-credit a { color: inherit !important; text-decoration: none !important; border: 0 !important; }
+figcaption a:hover, .x-credit a:hover { text-decoration: underline !important; }
