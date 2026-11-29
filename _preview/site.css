@@ -642,3 +642,23 @@ a.x-tag:hover { background: var(--gold-soft); }
 .x-chips .x-chip:nth-child(6n+4) { --c: #00a8a8; --bg: #e6f8f8; }
 .x-chips .x-chip:nth-child(6n+5) { --c: #27ae60; --bg: #e9f8ef; }
 .x-chips .x-chip:nth-child(6n+6) { --c: #e84393; --bg: #ffeef6; }
+
+/* ---- Attractive search (v2) ---- */
+.x-search--hero { max-width: 760px; margin: 22px auto 0; }
+.x-search .x-search__field { padding: 7px 7px 7px 20px; border: 2px solid transparent; border-radius: 999px;
+  background: linear-gradient(#fff, #fff) padding-box, linear-gradient(120deg, #d8b66c, #2f80ed, #e84393, #27ae60) border-box;
+  box-shadow: 0 12px 32px -12px rgba(16,24,40,.25); }
+.x-search .x-search__field:focus-within { box-shadow: 0 0 0 5px rgba(216,182,108,.22), 0 16px 36px -12px rgba(16,24,40,.3); }
+.x-search .x-search__field > svg.x-ico { width: 22px; height: 22px; color: #8a6a1f; fill: none; stroke: currentColor; stroke-width: 2; }
+.x-search input, .x-search .x-input { border: 0 !important; box-shadow: none !important; background: transparent; font-size: 17px; padding: 0; }
+.x-btn--google { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1px solid #dadce0; border-radius: 999px; background: #fff; color: #3c4043; font-weight: 600; cursor: pointer; }
+.x-btn--google:hover { background: #f8f9fa; box-shadow: 0 2px 8px rgba(60,64,67,.2); }
+.x-g { width: 18px; height: 18px; flex: none; }
+.x-search__results li { list-style: none; }
+.x-search__results .x-search__google a { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; border-top: 1px solid var(--line); margin-top: 6px; padding-top: 12px; font-weight: 600; color: #1a73e8; }
+.x-search__results .x-search__google small { width: 100%; font-weight: 400; }
+@media (max-width: 560px) { .x-btn--google span, .x-search .x-btn--gold { display: none; } .x-btn--google { padding: 0 12px; } }
+/* Blog topic chips: one line, no wrapping */
+.x-chips .x-chip { white-space: nowrap; flex: none; }
+.x-search--hero + .x-chips, .x-chips--scroll { justify-content: center; }
+@media (max-width: 900px) { .x-chips--scroll { justify-content: flex-start; } }

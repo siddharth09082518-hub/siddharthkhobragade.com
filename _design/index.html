@@ -274,6 +274,7 @@
               <svg class="x-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
               <input id="q" name="q" type="search" placeholder="Try: stress, sleep, exam fear, habits" aria-controls="q-results" aria-autocomplete="list" />
               <button class="x-btn x-btn--gold" type="submit">Search</button>
+              <button class="x-btn x-btn--google" type="button" data-google="q" title="Search on Google"><svg class="x-g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M45 24.5c0-1.6-.1-2.8-.4-4H24v7.6h11.8c-.2 2-1.5 5-4.4 7l6.8 5.3C42.3 36.7 45 31.2 45 24.5z"/><path fill="#34A853" d="M24 46c5.9 0 10.9-2 14.5-5.4l-6.8-5.3c-1.8 1.3-4.3 2.2-7.7 2.2-5.8 0-10.8-3.9-12.6-9.3l-7 5.4C8 40.6 15.4 46 24 46z"/><path fill="#FBBC05" d="M11.4 28.2c-.5-1.4-.7-2.8-.7-4.2s.3-2.9.7-4.2l-7-5.4C2.9 17.3 2 20.6 2 24s.9 6.7 2.4 9.6l7-5.4z"/><path fill="#EA4335" d="M24 10.5c4.1 0 6.9 1.8 8.5 3.3l6.2-6C34.9 4.2 29.9 2 24 2 15.4 2 8 7.4 4.4 14.4l7 5.4c1.8-5.4 6.8-9.3 12.6-9.3z"/></svg><span>Google</span></button>
             </div>
             <ul class="x-search__results" id="q-results" role="listbox"></ul>
           </form>
@@ -767,9 +768,11 @@
       box.innerHTML = hits.length
         ? hits.map(function (p) { return '<li><a role="option" href="' + p.u + '">' + esc(p.t) + "<small>" + esc(p.d) + "</small></a></li>"; }).join("")
         : '<li><a role="option" href="blog.html?q=' + encodeURIComponent(v) + '">Search the blog for “' + esc(v) + '”<small>Blog</small></a></li>';
+      box.innerHTML += '<li class="x-search__google"><a href="https://www.google.com/search?q=' + encodeURIComponent(q.value.trim()) + '" target="_blank" rel="noopener">Search Google for “' + esc(q.value.trim()) + '”<small>Opens in a new tab</small></a></li>';
       box.classList.add("is-open");
     });
     document.addEventListener("click", function (e) { if (!e.target.closest(".x-search")) box.classList.remove("is-open"); });
+    document.querySelectorAll("[data-google]").forEach(function (btn) { btn.addEventListener("click", function () { var v = document.getElementById(btn.getAttribute("data-google")).value.trim(); window.open("https://www.google.com/search?q=" + encodeURIComponent(v || "Siddharth Khobragade mind coach"), "_blank"); }); });
 
     /* ---- quizzes ---- */
     var freq = ["Never", "Sometimes", "Often", "Almost always"];
