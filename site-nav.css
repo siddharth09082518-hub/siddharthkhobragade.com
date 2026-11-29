@@ -95,3 +95,4 @@
 .x-sources a { text-decoration: none !important; opacity: .85; } .x-sources a:hover { text-decoration: underline !important; opacity: 1; }
 .x-article__body p > .x-inlink:only-child, .x-article__body p:has(> .x-inlink) { font-size: 13px; }
 .x-inlink { color: #9ec9e8 !important; }
+.x-prompt{white-space:pre-wrap;background:rgba(255,255,255,.06);border:1px solid rgba(240,195,106,.35);border-radius:10px;padding:12px 14px;font:14px/1.5 ui-monospace,monospace;color:#f3e7c4;margin:8px 0}
