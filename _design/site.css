@@ -679,3 +679,11 @@ a.x-tag:hover { background: var(--gold-soft); }
 /* ---- Topic chips: wrap neatly, never cut (v3) ---- */
 .x-chips--scroll { flex-wrap: wrap !important; overflow: visible !important; justify-content: center !important; row-gap: 10px; }
 @media (max-width: 560px) { .x-chips .x-chip { min-height: 40px; padding: 0 14px 0 6px; font-size: 14px; } .x-chips .x-chip .x-chip__e { width: 26px; height: 26px; font-size: 14px; } }
+
+/* ---- Hero picture matches the text height (v2) ---- */
+@media (min-width: 900px) {
+  .x-hero__in { grid-template-columns: 1fr 1fr; align-items: stretch; gap: 48px; }
+  .x-hero__media { aspect-ratio: auto; height: 100%; min-height: 520px; }
+}
+@media (max-width: 899px) { .x-hero__media { aspect-ratio: 16 / 10; } }
+.x-hero__badge { padding: 14px 18px; }
