@@ -818,3 +818,8 @@ h3, h4, .x-prose h3, .x-prose h4 { font-weight: 600 !important; letter-spacing: 
 .x-card__body h3, .x-tile h3, .x-popular a, .x-faq summary, #faq summary { font-weight: 600 !important; }
 .x-car__title, .x-trust__num { font-weight: 800 !important; }
 .x-card__meta, .x-post-meta, .x-car__meta, .x-toc a, figcaption { font-family: var(--font-body) !important; }
+
+/* ---- Article images: full column width, same 16:9 size, centred (v3) ---- */
+.x-prose figure, .x-prose .x-subfig, .x-prose .x-figure { display: block !important; float: none !important; width: 100% !important; max-width: 100% !important; margin: 28px 0 !important; }
+.x-prose figure img, .x-prose .x-subfig img, .x-prose .x-figure img { display: block !important; width: 100% !important; max-width: 100% !important; height: auto !important; aspect-ratio: 16 / 9 !important; object-fit: cover !important; border-radius: 16px !important; box-shadow: 0 10px 28px -14px rgba(16,24,40,.35); }
+.x-prose figure figcaption { text-align: left; margin-top: 8px !important; }
