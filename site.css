@@ -765,3 +765,56 @@ html.rv .x-reveal:not(.is-in) { opacity: 0; transform: translateY(12px); }
 .x-prose ul, .x-prose ol { margin: .4em 0 1.2em 1.2em !important; padding-left: .6em; }
 .x-prose li { margin: .35em 0; line-height: 1.6; }
 .x-prose ul li::marker { color: #d8b66c; }
+
+/* ===== Hark: standard page width + news carousel ===== */
+:root { --page: 1320px; }
+.x-wrap { max-width: var(--page) !important; padding-inline: 20px !important; }
+@media (min-width: 768px) { .x-wrap { padding-inline: 32px !important; } }
+.x-wrap--narrow { max-width: calc(var(--narrow) + 64px) !important; }
+.x-car { --w: min(880px, 68%); --h: clamp(380px, 40vw, 520px); position: relative; }
+.x-car__stage { position: relative; height: var(--h); overflow: hidden; touch-action: pan-y; user-select: none; }
+.x-car__slide { position: absolute; top: 0; left: 50%; width: var(--w); height: 100%; transform: translateX(calc(-50% + var(--d, 0) * 80%)) scale(.86); opacity: .45; filter: saturate(.8); z-index: 1; border-radius: 22px; overflow: hidden; transition: transform .6s cubic-bezier(.2,.7,.2,1), opacity .6s ease, filter .6s ease; }
+.x-car__slide.is-active { transform: translateX(-50%) scale(1); opacity: 1; filter: none; z-index: 3; box-shadow: 0 30px 60px -28px rgba(12,18,48,.55); }
+.x-car__slide.is-side { z-index: 2; cursor: pointer; }
+.x-car__slide.is-side:hover { opacity: .65; }
+.x-car__slide.is-off { opacity: 0; pointer-events: none; }
+.x-car__link { position: absolute; inset: 0; display: block; color: #fff !important; text-decoration: none !important; background: var(--navy); }
+.x-car__img { position: absolute; inset: 0; width: 100%; height: 100% !important; object-fit: cover; border-radius: 0 !important; -webkit-user-drag: none; pointer-events: none; transition: transform 6s ease; }
+.x-car__slide.is-active .x-car__img { transform: scale(1.04); }
+.x-car__link::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(12,18,48,0) 35%, rgba(12,18,48,.55) 62%, rgba(8,12,32,.92) 100%); }
+.x-car__body { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 32px 40px 34px; }
+.x-car__tag { padding: 5px 12px; border-radius: 999px; background: rgba(216,182,108,.95); color: var(--navy); font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.x-car__title { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; max-width: 760px; font-size: clamp(22px, 2.6vw, 34px); font-weight: 800; line-height: 1.18; letter-spacing: -0.02em; color: #fff; text-shadow: 0 2px 12px rgba(0,0,0,.25); }
+.x-car__slide.is-active .x-car__link:hover .x-car__title { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.x-car__meta { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 500; color: rgba(255,255,255,.88); }
+.x-car__meta img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; border: 2px solid rgba(255,255,255,.8); }
+.x-car__meta i { font-style: normal; opacity: .7; }
+.x-car__slide:not(.is-active) .x-car__body { opacity: 0; transition: opacity .3s; }
+.x-car__arrow { position: absolute; z-index: 4; top: 50%; transform: translateY(-50%); width: 48px; height: 48px; border: 0; border-radius: 50%; background: rgba(255,255,255,.95); color: var(--navy); font-size: 30px; line-height: 1; display: grid; place-items: center; padding-bottom: 4px; box-shadow: 0 8px 22px -8px rgba(12,18,48,.45); transition: transform .2s, background .2s; }
+.x-car__arrow:hover { background: var(--gold); transform: translateY(-50%) scale(1.06); }
+.x-car__arrow--prev { left: calc(50% - var(--w) / 2 - 24px); }
+.x-car__arrow--next { right: calc(50% - var(--w) / 2 - 24px); }
+.x-car__dots { display: flex; justify-content: center; gap: 8px; margin-top: 20px; }
+.x-car__dots button { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 999px; background: var(--line-2); transition: width .3s, background .3s; }
+.x-car__dots button[aria-current="true"] { width: 28px; background: var(--gold); }
+@media (max-width: 767px) { .x-car { --w: 86%; --h: 420px; } .x-car__slide { transform: translateX(calc(-50% + var(--d, 0) * 96%)) scale(.9); border-radius: 18px; } .x-car__body { padding: 20px 20px 22px; gap: 10px; } .x-car__title { font-size: 22px; -webkit-line-clamp: 4; } .x-car__arrow { display: none; } }
+@media (prefers-reduced-motion: reduce) { .x-car__slide, .x-car__img { transition: none !important; } .x-car__slide.is-active .x-car__img { transform: none; } }
+
+/* ===== Hark: Typography (Montserrat headings + Inter body) ===== */
+:root { --font-head: "Montserrat", "Helvetica Neue", Arial, sans-serif; --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; --font: var(--font-body); }
+body, p, li, td, th, input, textarea, select, .x-prose, .x-lede, .x-muted, .x-card__body p, .x-faq details > div { font-family: var(--font-body) !important; font-weight: 400; }
+.x-prose { letter-spacing: -0.003em; }
+.x-prose strong, .x-prose b { font-weight: 600; }
+h1, h2, h3, h4, h5, h6, .x-prose h2, .x-prose h3, .x-prose h4, .x-post-head h1, .x-hero h1, .x-head h2, .x-featured__body h2, .x-related h2 { font-family: var(--font-head) !important; letter-spacing: -0.015em !important; }
+h1, .x-hero h1, .x-post-head h1 { font-weight: 800 !important; letter-spacing: -0.025em !important; }
+h2, .x-prose h2, .x-head h2 { font-weight: 700 !important; }
+h3, h4, .x-prose h3, .x-prose h4 { font-weight: 600 !important; letter-spacing: -0.01em !important; }
+.x-brand, .x-menu > li > a, .x-menu > li > button, .x-mega__col h4, .x-drawer summary, .x-drawer > .x-drawer__in > a, .x-topbar, .x-footer h4, .x-crumbs { font-family: var(--font-head) !important; }
+.x-menu > li > a, .x-menu > li > button { font-weight: 600 !important; letter-spacing: 0; }
+.x-mega__col li a, .x-drawer ul a, .x-footer a, .x-footer p { font-family: var(--font-body) !important; }
+.x-btn, .x-btn--google, .x-btn--yt, .x-chip, .x-tag, .x-badge, .x-eyebrow, .x-more, .x-tile__go, .x-pager a, .x-pager span, .x-share a, .x-share button, .x-wa, .x-car__tag { font-family: var(--font-head) !important; font-weight: 600 !important; letter-spacing: .01em; }
+.x-eyebrow, .x-tag, .x-car__tag { font-weight: 700 !important; letter-spacing: .08em !important; }
+.x-card__body h3, .x-tile h3, .x-step h3, .x-tool h3, .x-vcard h3, .x-popular a, .x-car__title, .x-toc h2, .x-takeaways h2, .x-takeaways h3, .x-faq summary, #faq summary, .x-author h3, .x-cta h3, .x-trust__num, .x-result__score { font-family: var(--font-head) !important; }
+.x-card__body h3, .x-tile h3, .x-popular a, .x-faq summary, #faq summary { font-weight: 600 !important; }
+.x-car__title, .x-trust__num { font-weight: 800 !important; }
+.x-card__meta, .x-post-meta, .x-car__meta, .x-toc a, figcaption { font-family: var(--font-body) !important; }

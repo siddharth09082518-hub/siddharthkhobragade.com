@@ -299,6 +299,15 @@ for f in glob.glob(os.path.join(OUT, '*.html')):
     if 'site.css?v=' in t and 'class="x-wa"' not in t and 'site-nav.js' not in t:
         t = t.replace('</body>', WA + '</body>', 1)
         open(f, 'w', encoding='utf-8').write(t)
+FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">'
+for f in glob.glob(os.path.join(OUT, '*.html')):
+    t = open(f, encoding='utf-8').read()
+    if 'site.css?v=' not in t: continue
+    if 'family=Montserrat' not in t:
+        t = re.sub(r'(<link rel="stylesheet" href="[^"]*site\.css)', FONTS + r'\n\1', t, count=1)
+    if ('id="home-blog"' in t or 'id="latest"' in t) and 'carousel.js' not in t:
+        t = t.replace('</body>', '<script src="carousel.js" defer></script></body>', 1)
+    open(f, 'w', encoding='utf-8').write(t)
 RV = """<script>(function(){var d=document.documentElement;d.classList.add('rv');var els=document.querySelectorAll('.x-reveal');if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('is-in')});return;}var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('is-in');io.unobserve(x.target);}})},{rootMargin:'0px 0px -40px 0px'});els.forEach(function(e){io.observe(e)});setTimeout(function(){els.forEach(function(e){e.classList.add('is-in')})},2500);})();</script>"""
 for f in glob.glob(os.path.join(OUT, '*.html')):
     t = open(f, encoding='utf-8').read()
