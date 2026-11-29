@@ -114,7 +114,7 @@ def unify(doc):
     if a >= 0 and b > a: doc = doc[:a] + _H + '\n\n' + doc[b:]
     fs = doc.find('<footer class="x-footer">'); sc = doc.find('<script', fs)
     if fs >= 0 and sc > fs: doc = doc[:fs] + _F + doc[sc:]
-    doc = doc.replace('class="x-grid"', 'class="x-grid x-grid--3"')
+    doc = doc.replace('class="x-grid"', 'class="x-grid x-grid--3"').replace('href="#tools"', 'href="index.html#tools"')
     return doc.replace('</body>', _NAVJS + '</body>', 1)
 
 # ---------- blog.html ----------
