@@ -662,3 +662,16 @@ a.x-tag:hover { background: var(--gold-soft); }
 .x-chips .x-chip { white-space: nowrap; flex: none; }
 .x-search--hero + .x-chips, .x-chips--scroll { justify-content: center; }
 @media (max-width: 900px) { .x-chips--scroll { justify-content: flex-start; } }
+
+/* ---- Steps with pictures (v2) ---- */
+.x-step { padding: 0 0 24px; overflow: hidden; border: 0; border-radius: 18px; box-shadow: 0 1px 2px rgba(16,24,40,.06), 0 10px 28px rgba(16,24,40,.08); transition: transform .2s ease, box-shadow .2s ease; }
+.x-step:hover { transform: translateY(-5px); box-shadow: 0 18px 40px rgba(16,24,40,.14); }
+.x-step__img { margin: 0; aspect-ratio: 16 / 8; overflow: hidden; }
+.x-step__img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s ease; }
+.x-step:hover .x-step__img img { transform: scale(1.05); }
+.x-step::before { position: absolute; top: 14px; left: 14px; z-index: 2; margin: 0; width: 44px; height: 44px; font-size: 18px; color: #fff; border: 3px solid #fff; box-shadow: 0 6px 14px rgba(0,0,0,.25); }
+.x-step:nth-child(1)::before { background: #25d366; }
+.x-step:nth-child(2)::before { background: #2f80ed; }
+.x-step:nth-child(3)::before { background: #d8b66c; }
+.x-step h3, .x-step p { padding: 0 22px; }
+.x-step h3 { margin-top: 18px; }
