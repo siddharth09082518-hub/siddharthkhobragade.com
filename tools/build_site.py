@@ -117,6 +117,27 @@ def unify(doc):
     doc = doc.replace('class="x-grid"', 'class="x-grid x-grid--3"').replace('href="#tools"', 'href="index.html#tools"')
     return doc.replace('</body>', _NAVJS + '</body>', 1)
 
+
+# ---------- YouTube videos (from _src/videos.json) ----------
+_vj = os.path.join(SRC, 'videos.json')
+VIDEOS = json.load(open(_vj, encoding='utf-8')) if os.path.exists(_vj) else None
+def vcard(v):
+    vid, title, kind = v
+    return (f'<article class="x-vcard x-reveal{" x-vcard--short" if kind=="short" else ""}">'
+            f'<button class="x-vcard__play" type="button" data-yt="{vid}" aria-label="Play: {esc(title)}">'
+            f'<img src="https://i.ytimg.com/vi/{vid}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360" />'
+            f'<span class="x-vcard__btn" aria-hidden="true">▶</span></button>'
+            f'<h3>{esc(title)}</h3></article>')
+VJS = """<script>document.addEventListener('click',function(e){var b=e.target.closest('[data-yt]');if(!b)return;var id=b.getAttribute('data-yt');var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0';f.allow='autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;f.title='YouTube video';f.className='x-vcard__frame';b.replaceWith(f);});</script>"""
+def videos_section(limit=None, heading=True):
+    vs = VIDEOS['videos'][:limit] if limit else VIDEOS['videos']
+    return ('<section class="x-section x-band" id="videos"><div class="x-wrap">'
+      + ('<div class="x-head x-head--row"><div class="x-head" style="margin:0"><span class="x-eyebrow">▶ On YouTube</span><h2>Watch: the mind, explained simply</h2><p class="x-muted">Short Hindi and Hinglish videos on psychology and the mind.</p></div>'
+         f'<a class="x-btn x-btn--yt" href="{VIDEOS["channel"]}" target="_blank" rel="noopener">▶ Subscribe on YouTube</a></div>' if heading else '')
+      + '<div class="x-vgrid">' + ''.join(vcard(v) for v in vs) + '</div>'
+      + (f'<p class="x-center" style="margin-top:24px"><a class="x-more" href="videos.html">See all videos →</a></p>' if limit else '')
+      + '</div></section>')
+
 # ---------- blog.html ----------
 blog = open(os.path.join(D, 'blog.html'), encoding='utf-8').read()
 nonnews = [p for p in posts if p['hub'] != 'news']
@@ -141,7 +162,24 @@ idx = clean_common(open(os.path.join(D, 'index.html'), encoding='utf-8').read())
 if '<!-- CARD -->' in idx:
     m = re.search(r'<section[^>]*id="([^"]*)"[^>]*>(?:(?!</section>).)*<!-- CARD -->', idx, re.S)
     if m: idx = fill_section(idx, m.group(1), ''.join(card(p) for p in nonnews[:4]))
+if VIDEOS and 'id="videos"' not in idx:
+    idx = idx.replace('<!-- 9. Latest from the blog -->', videos_section(4) + '\n    <!-- 9. Latest from the blog -->', 1)
+    idx = idx.replace('</body>', VJS + '</body>', 1)
 open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(idx)
+# videos.html page (built from the blog page shell)
+if VIDEOS:
+    vb = open(os.path.join(OUT, 'blog.html'), encoding='utf-8').read()
+    a = vb.find('<main id="main">'); b = vb.find('</main>')
+    main = ('<main id="main"><section class="x-section x-section--tight"><div class="x-wrap"><div class="x-head x-head--center"><p class="x-eyebrow">Videos</p><h1>Mind is Everything on YouTube</h1>'
+            '<p class="x-lede">Simple Hindi and Hinglish videos on psychology, habits and the mind. Tap any video to play it here.</p>'
+            f'<p><a class="x-btn x-btn--yt x-btn--lg" href="{VIDEOS["channel"]}" target="_blank" rel="noopener">▶ Subscribe on YouTube</a></p></div></div></section>'
+            + videos_section(None, heading=False) + '</main>')
+    vp = vb[:a] + main + vb[b+len('</main>'):]
+    vp = re.sub(r'<title>.*?</title>', '<title>Videos | Mind is Everything – Siddharth Khobragade</title>', vp, count=1, flags=re.S)
+    vp = re.sub(r'<meta name="description" content="[^"]*"', '<meta name="description" content="Watch short Hindi and Hinglish videos on psychology, habits and the mind by Mind Coach Siddharth Khobragade."', vp, count=1)
+    vp = re.sub(r'<link rel="canonical" href="[^"]*"', '<link rel="canonical" href="https://www.siddharthkhobragade.com/videos.html"', vp, count=1)
+    vp = vp.replace('</body>', VJS + '</body>', 1)
+    open(os.path.join(OUT, 'videos.html'), 'w', encoding='utf-8').write(vp)
 
 # ---------- posts ----------
 tpl = unify(clean_common(open(os.path.join(D, 'post-template.html'), encoding='utf-8').read()))
