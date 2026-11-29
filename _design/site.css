@@ -630,3 +630,15 @@ a.x-tag:hover { background: var(--gold-soft); }
   .x-featured__img { max-height: 220px; }
   .x-post-hero, .x-post-hero img { max-height: 240px; }
 }
+
+/* ---- Colourful topic chips (v2) ---- */
+.x-chips .x-chip { --c: #2f80ed; --bg: #eaf3ff; min-height: 44px; padding: 0 18px 0 8px; gap: 8px; border: 0; background: var(--bg); color: #1f2333; font-weight: 600;
+  box-shadow: 0 2px 6px rgba(16,24,40,.06); transition: transform .18s ease, box-shadow .18s ease, background .18s ease, color .18s ease; }
+.x-chips .x-chip .x-chip__e { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #fff; font-size: 16px; box-shadow: 0 2px 6px -2px var(--c); }
+.x-chips .x-chip:hover { background: var(--c); color: #fff; transform: translateY(-2px); box-shadow: 0 10px 20px -8px var(--c); }
+.x-chips .x-chip:nth-child(6n+1) { --c: #2f80ed; --bg: #eaf3ff; }
+.x-chips .x-chip:nth-child(6n+2) { --c: #6c5ce7; --bg: #f0eeff; }
+.x-chips .x-chip:nth-child(6n+3) { --c: #f2994a; --bg: #fff2e6; }
+.x-chips .x-chip:nth-child(6n+4) { --c: #00a8a8; --bg: #e6f8f8; }
+.x-chips .x-chip:nth-child(6n+5) { --c: #27ae60; --bg: #e9f8ef; }
+.x-chips .x-chip:nth-child(6n+6) { --c: #e84393; --bg: #ffeef6; }
