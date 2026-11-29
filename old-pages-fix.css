@@ -1,0 +1,7 @@
+/* Bring old-design pages closer to the new look (fonts + wide headings) */
+body, p, li, input, textarea { font-family: "Inter", -apple-system, "Segoe UI", Roboto, Arial, sans-serif !important; }
+h1, h2, h3, h4, .x-hero h1, .x-hero__promise, .x-brand, nav a, .btn, .x-btn-gold, .x-btn-line, .x-eyebrow { font-family: "Montserrat", "Helvetica Neue", Arial, sans-serif !important; font-style: normal !important; }
+.x-hero h1 { max-width: 22ch !important; font-weight: 800 !important; letter-spacing: -0.025em !important; font-size: clamp(36px, 5.2vw, 64px) !important; line-height: 1.1 !important; }
+.x-hero__promise { max-width: 60ch !important; font-weight: 500 !important; font-size: clamp(17px, 1.6vw, 21px) !important; line-height: 1.55 !important; }
+h2 { font-weight: 700 !important; letter-spacing: -0.015em !important; }
+h3 { font-weight: 600 !important; }
