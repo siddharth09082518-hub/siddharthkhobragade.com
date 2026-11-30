@@ -201,21 +201,12 @@ def amz_box(hub):
 # ---------- posts ----------
 tpl = unify(clean_common(open(os.path.join(D, 'post-template.html'), encoding='utf-8').read()))
 
-def listify(body):
-    # <p>Intro:</p> followed by 2+ short <p> lines  ->  intro + <ul><li>..</li></ul>
-    pat = re.compile(r'(<p>[^<]{3,200}:</p>)((?:\s*<p>[^<]{1,110}</p>){2,})')
-    def rep(m):
-        items = re.findall(r'<p>([^<]{1,110})</p>', m.group(2))
-        if any(len(i) > 110 for i in items): return m.group(0)
-        return m.group(1) + '\n<ul>' + ''.join(f'<li>{i.strip()}</li>' for i in items) + '</ul>'
-    return pat.sub(rep, body)
 def convert_post(p):
     src = open(os.path.join(SRC, p['href']), encoding='utf-8').read()
     m = re.search(r'<div class="x-article__body">(.*?)\n\s*</div>\s*(?:<p class="x-pn">.*?</p>\s*)?</article>', src, re.S)
     if not m: return None
     body = m.group(1)
     body = re.sub(r'<aside class="x-cta.*?</aside>', '', body, flags=re.S)
-    body = listify(body)
     faq = ''; srcs = ''
     fm = re.search(r'<h3>(?:Questions people ask|Frequently Asked Questions|FAQs?)</h3>\s*(<div class="x-faq">.*?</div>)', body, re.S)
     if fm: faq = fm.group(1); body = body.replace(fm.group(0), '')
@@ -241,6 +232,13 @@ def convert_post(p):
     hero = next((o for o in ogs if 'pexels' in o), ogs[-1] if ogs else 'https://www.siddharthkhobragade.com/hero.png')
     cred = re.search(r'<figcaption class="x-credit">(.*?)</figcaption>', src, re.S)
     cred = cred.group(1) if cred else ''
+    # the intro already sits under the H1: drop the body copy when the wording is the same
+    plain = lambda x: ' '.join(html.unescape(strip_tags(x)).split())
+    body = re.sub(r'\s*<p class="x-article__lede">(.*?)</p>', lambda mm: '' if plain(mm.group(1)) == plain(desc) else mm.group(0), body, flags=re.S)
+    # don't show the hero photo again as the first picture in the article
+    fig = re.search(r'\s*<figure class="x-subfig">\s*<img src="([^"]+)".*?</figure>', body, re.S)
+    if fig and html.unescape(fig.group(1)).split('?')[0] == html.unescape(hero).split('?')[0]:
+        body = body[:fig.start()] + body[fig.end():]
     rel = [q for q in posts if q['hub'] == p['hub'] and q is not p][:3] or nonnews[:3]
     out = tpl
     rep = {'{{TITLE}}': esc(p['title']), '{{DESCRIPTION}}': esc(desc), '{{CATEGORY}}': HUBNAME[p['hub']],
