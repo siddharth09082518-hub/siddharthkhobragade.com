@@ -16,7 +16,7 @@ def text_only(s):
 
 for path in sorted(ROOT.glob("*.html")):
     source = path.read_text(encoding="utf-8")
-    scripts = re.findall(r'<script type="application/ld\\+json">(.*?)</script>', source, re.S)
+    scripts = re.findall(r'<script type="application/ld\+json">(.*?)</script>', source, re.S)
     if not scripts:
         continue
     parsed = []
@@ -49,7 +49,7 @@ for path in sorted(ROOT.glob("*.html")):
         errors.append(f"{path.name}: canonical and mainEntityOfPage do not match")
     if not article.get("image") or article.get("image") != og_image:
         errors.append(f"{path.name}: schema image and og:image do not match")
-    if not re.fullmatch(r"\\d{4}-\\d{2}-\\d{2}", str(article.get("datePublished", ""))):
+    if not re.fullmatch(r"\d{4}-\\d{2}-\\d{2}", str(article.get("datePublished", ""))):
         errors.append(f"{path.name}: datePublished missing or not YYYY-MM-DD")
     if not article.get("author", {}).get("name"):
         errors.append(f"{path.name}: author name missing")
@@ -75,6 +75,6 @@ if checked == 0:
     errors.append("No generated BlogPosting pages found; did the site build run?")
 print(f"Structured data validation: {checked} article pages checked.")
 if errors:
-    print("\\n".join("ERROR: " + e for e in errors))
+    print("\n".join("ERROR: " + e for e in errors))
     sys.exit(1)
 print("PASS: JSON-LD is valid and matches article metadata/visible FAQ.")
