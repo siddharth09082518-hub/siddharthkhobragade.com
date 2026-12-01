@@ -265,8 +265,8 @@ def convert_post(p):
     canonical = rep['{{CANONICAL}}']
     article_schema = {
         "@context": "https://schema.org", "@type": "BlogPosting",
-        "headline": p['title'], "description": desc, "image": hero,
-        "datePublished": p['date'], "articleSection": HUBNAME[p['hub']],
+        "headline": html.unescape(p['title']), "description": desc, "image": hero,
+        "datePublished": p['date'], "articleSection": html.unescape(HUBNAME[p['hub']]),
         "mainEntityOfPage": {"@type": "WebPage", "@id": canonical},
         "author": {"@type": "Person", "name": "Siddharth Khobragade",
             "url": "https://www.siddharthkhobragade.com/"},
@@ -286,7 +286,7 @@ def convert_post(p):
     nodes = parsed if isinstance(parsed, list) else [parsed]
     article = next((node for node in nodes if node.get("@type") == "BlogPosting"), None)
     page_ref = article.get("mainEntityOfPage", {}) if article else {}
-    if not article or article.get("headline") != p['title'] or page_ref.get("@id") != canonical:
+    if not article or article.get("headline") != html.unescape(p['title']) or page_ref.get("@id") != canonical:
         raise ValueError(f"Article structured data mismatch: {p['href']}")
     if any(node.get("@type") not in ("BlogPosting", "FAQPage") for node in nodes):
         raise ValueError(f"Unexpected JSON-LD type in {p['href']}")
