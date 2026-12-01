@@ -12,7 +12,7 @@ errors = []
 checked = 0
 
 def text_only(s):
-    return html.unescape(re.sub(r"<[^>]+>", "", s)).strip()
+    return html.unescape(html.unescape(re.sub(r"<[^>]+>", "", s))).strip()
 
 for path in sorted(ROOT.glob("*.html")):
     source = path.read_text(encoding="utf-8")
@@ -57,7 +57,9 @@ for path in sorted(ROOT.glob("*.html")):
         errors.append(f"{path.name}: description missing")
 
     faq_nodes = [obj for obj in parsed if obj.get("@type") == "FAQPage"]
-    details = re.findall(r'<details>(.*?)</details>', source, re.S)
+    faq_section_match = re.search(r'<section id="faq".*?</section>', source, re.S)
+    faq_section = faq_section_match.group(0) if faq_section_match else ""
+    details = re.findall(r'<details>(.*?)</details>', faq_section, re.S)
     visible_questions = []
     for detail in details:
         q = re.search(r'<summary>(.*?)</summary>', detail, re.S)
