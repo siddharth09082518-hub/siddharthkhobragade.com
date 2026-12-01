@@ -12,8 +12,8 @@ PREVIEW = '--preview' in sys.argv
 D = os.path.join(REPO, '_design')
 os.makedirs(OUT, exist_ok=True)
 
-HUBS = [('mind','Mind &amp; Calm'),('study','Students &amp; Study'),('money','Money &amp; Career'),
-        ('ai','AI &amp; Free Prompts'),('life','Life &amp; Leisure'),('news','News Briefs')]
+HUBS = [('mind','Mind &amp; Psychology'),('study','Study &amp; Memory'),('money','Career &amp; Productivity'),
+        ('ai','Mindset &amp; Personal Growth'),('life','Life &amp; Leisure'),('news','News Briefs')]
 HUBNAME = dict(HUBS)
 CAT2HUB = {'ai':'ai','prompts':'ai','education':'study','study':'study','students':'study','jobs':'money',
            'finance':'money','money-online':'money','health':'mind','manifestation':'mind','mind-science':'mind',
