@@ -252,10 +252,46 @@ def convert_post(p):
     if not faq: out = re.sub(r'\s*<section id="faq".*?</section>', '', out, count=1, flags=re.S)
     if not srcs: out = re.sub(r'\s*<section id="sources".*?</section>', '', out, count=1, flags=re.S)
     if not toc_html: out = re.sub(r'\s*<nav class="x-toc[^"]*".*?</nav>', '', out, flags=re.S)
-    # keep FAQPage + datePublished JSON-LD from the old page
-    old_ld = re.findall(r'<script type="application/ld\+json">(.*?)</script>', src, re.S)
-    if old_ld:
-        out = re.sub(r'<script type="application/ld\+json">.*?</script>', '<script type="application/ld+json">' + old_ld[-1] + '</script>', out, count=1, flags=re.S)
+    # Generate page-specific structured data from actual metadata and visible FAQ content.
+    faq_items = []
+    for detail in re.findall(r'<details>(.*?)</details>', faq, re.S):
+        q = re.search(r'<summary>(.*?)</summary>', detail, re.S)
+        a = re.search(r'<p>(.*?)</p>', detail, re.S)
+        if q and a:
+            question, answer = plain(q.group(1)), plain(a.group(1))
+            if question and answer:
+                faq_items.append({"@type": "Question", "name": question,
+                    "acceptedAnswer": {"@type": "Answer", "text": answer}})
+    canonical = rep['{{CANONICAL}}']
+    article_schema = {
+        "@context": "https://schema.org", "@type": "BlogPosting",
+        "headline": p['title'], "description": desc, "image": hero,
+        "datePublished": p['date'], "articleSection": HUBNAME[p['hub']],
+        "mainEntityOfPage": {"@type": "WebPage", "@id": canonical},
+        "author": {"@type": "Person", "name": "Siddharth Khobragade",
+            "url": "https://www.siddharthkhobragade.com/"},
+        "publisher": {"@type": "Person", "name": "Siddharth Khobragade",
+            "url": "https://www.siddharthkhobragade.com/"}
+    }
+    schema_graph = [article_schema]
+    if faq_items:
+        schema_graph.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faq_items})
+    schema_json = json.dumps(schema_graph, ensure_ascii=False).replace("<", "\\u003c")
+    out = out.replace('{{STRUCTURED_DATA}}', schema_json)
+    # Fail the build if JSON-LD is malformed, mismatched, or FAQ markup is out of sync.
+    emitted = re.search(r'<script type="application/ld\+json">(.*?)</script>', out, re.S)
+    if not emitted:
+        raise ValueError(f"Missing structured data in {p['href']}")
+    parsed = json.loads(emitted.group(1))
+    nodes = parsed if isinstance(parsed, list) else [parsed]
+    article = next((node for node in nodes if node.get("@type") == "BlogPosting"), None)
+    page_ref = article.get("mainEntityOfPage", {}) if article else {}
+    if not article or article.get("headline") != p['title'] or page_ref.get("@id") != canonical:
+        raise ValueError(f"Article structured data mismatch: {p['href']}")
+    if any(node.get("@type") not in ("BlogPosting", "FAQPage") for node in nodes):
+        raise ValueError(f"Unexpected JSON-LD type in {p['href']}")
+    if bool(faq_items) != any(node.get("@type") == "FAQPage" for node in nodes):
+        raise ValueError(f"FAQ structured data mismatch: {p['href']}")
     return out
 
 n = 0
