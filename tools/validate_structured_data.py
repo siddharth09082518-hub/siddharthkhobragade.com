@@ -49,7 +49,7 @@ for path in sorted(ROOT.glob("*.html")):
         errors.append(f"{path.name}: canonical and mainEntityOfPage do not match")
     if not article.get("image") or article.get("image") != og_image:
         errors.append(f"{path.name}: schema image and og:image do not match")
-    if not re.fullmatch(r"\\d{4}-\\d{2}-\\d{2}", str(article.get("datePublished", ""))):
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(article.get("datePublished", ""))):
         errors.append(f"{path.name}: datePublished missing or not YYYY-MM-DD")
     if not article.get("author", {}).get("name"):
         errors.append(f"{path.name}: author name missing")
