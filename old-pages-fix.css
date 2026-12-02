@@ -1,7 +1,43 @@
-/* Bring old-design pages closer to the new look (fonts + wide headings) */
+/* Premium warm-paper theme for legacy service pages. Keep navy hero, navigation and booking panels. */
+:root {
+  color-scheme: light !important;
+  --x-navy: #101a36 !important;
+  --x-navy-deep: #0a122b !important;
+  --x-navy-card: #172447 !important;
+  --x-gold: #c9a45e !important;
+  --x-gold-soft: #e8d5aa !important;
+  --text-primary: #1b2740 !important;
+  --text-secondary: #5b667a !important;
+  --fill-primary: #101a36 !important;
+  --text-primary-on: #fffdf9 !important;
+  --fill-primary-on: #faf8f3 !important;
+  --fill-tertiary: #fffdf9 !important;
+  --stroke-primary: rgba(201,164,94,.42) !important;
+  --stroke-secondary: rgba(27,39,64,.12) !important;
+  --hover-wash: rgba(201,164,94,.10) !important;
+}
+body { background: #faf8f3 !important; color: #1b2740 !important; }
 body, p, li, input, textarea { font-family: "Inter", -apple-system, "Segoe UI", Roboto, Arial, sans-serif !important; }
-h1, h2, h3, h4, .x-hero h1, .x-hero__promise, .x-brand, nav a, .btn, .x-btn-gold, .x-btn-line, .x-eyebrow { font-family: "Montserrat", "Helvetica Neue", Arial, sans-serif !important; font-style: normal !important; }
-.x-hero h1 { max-width: 22ch !important; font-weight: 800 !important; letter-spacing: -0.025em !important; font-size: clamp(36px, 5.2vw, 64px) !important; line-height: 1.1 !important; }
-.x-hero__promise { max-width: 60ch !important; font-weight: 500 !important; font-size: clamp(17px, 1.6vw, 21px) !important; line-height: 1.55 !important; }
-h2 { font-weight: 700 !important; letter-spacing: -0.015em !important; }
-h3 { font-weight: 600 !important; }
+h1, h2, h3, h4, .x-hero h1, .x-hero__promise {
+  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif !important;
+  font-style: normal !important; font-weight: 600 !important; letter-spacing: -.02em !important;
+}
+.x-hero h1 { max-width: 22ch !important; font-size: clamp(42px, 5.2vw, 68px) !important; line-height: 1.02 !important; }
+.x-hero__promise { max-width: 60ch !important; font-size: clamp(17px, 1.6vw, 21px) !important; line-height: 1.6 !important; color: #596477 !important; }
+.x-band h1, .x-band h2, .x-band h3 { color: #fffdf9 !important; }
+.x-band p:not(.x-eyebrow) { color: #d2d8e5 !important; }
+.x-band .x-eyebrow, .x-band .head__eyebrow { color: #e4c783 !important; }
+.x-contact { box-shadow: 0 24px 60px -32px rgba(10,18,43,.55); }
+.x-contact p { color: #c8d0e0 !important; }
+.x-contact .x-online { color: #f3eee4 !important; }
+.x-contact .x-tip { color: #d8deea !important; }
+.x-social a { background: #fffdf9 !important; border-color: #e8e1d5 !important; color: #1b2740 !important; box-shadow: 0 8px 24px -18px rgba(16,27,54,.28); }
+.x-social h3 { color: #1b2740 !important; }
+.x-social span { color: #657086 !important; }
+.x-notice { background: #fffdf9 !important; }
+.x-notice h2, .x-notice p { color: #1b2740 !important; }
+.x-foot { color: #5b667a; }
+.x-foot a { color: #795d25; }
+.x-foot .fineprint { color: #687286; }
+.x-btn-gold, .x-btn-line { font-family: "Inter", sans-serif !important; font-weight: 600 !important; }
+@media (max-width: 600px) { .x-band__copy { padding-top: 138px; } .x-contact { padding-inline: 18px; } .x-email { font-size: clamp(20px, 5vw, 32px); } }
