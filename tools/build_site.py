@@ -161,7 +161,7 @@ idx = clean_common(open(os.path.join(D, 'index.html'), encoding='utf-8').read())
 # point homepage "latest" cards at real newest posts if it uses CARD markers
 if '<!-- CARD -->' in idx:
     m = re.search(r'<section[^>]*id="([^"]*)"[^>]*>(?:(?!</section>).)*<!-- CARD -->', idx, re.S)
-    if m: idx = fill_section(idx, m.group(1), ''.join(card(p) for p in nonnews[:4]))
+    if m: idx = fill_section(idx, m.group(1), ''.join(card(p) for p in nonnews[:5]))
 if VIDEOS and 'id="videos"' not in idx:
     idx = idx.replace('<!-- 9. Latest from the blog -->', videos_section(4) + '\n    <!-- 9. Latest from the blog -->', 1)
     idx = idx.replace('</body>', VJS + '</body>', 1)
