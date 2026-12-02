@@ -846,7 +846,7 @@ html.rv .x-reveal:not(.is-in) { opacity: 0; transform: translateY(12px); }
 body { background: var(--paper); }
 .x-nav { background: var(--navy); border-bottom-color: rgba(255,255,255,.13); }
 .x-topbar { background: #10243d; }
-.x-btn { border-radius: 5px; }
+.x-btn { border-radius: var(--r-pill); }
 .x-btn--gold { background: var(--gold); color: #fff; }
 .x-btn--gold:hover { background: var(--gold-hover); color: #fff; }
 .x-btn--outline { background: transparent; border-color: rgba(20,45,77,.35); }
@@ -896,7 +896,8 @@ body { background: var(--paper); }
 .x-hero__actions .x-btn--outline:hover { background: rgba(255,255,255,.1); border-color: #fff; color: #fff; }
 .x-hero .x-search { margin-top: 26px; max-width: 620px; }
 .x-hero .x-search label { color: #e7ebef; font-size: 14px; }
-.x-hero .x-search__field { border-radius: 5px; box-shadow: none; }
+.x-hero .x-search__field { border-radius: var(--r-pill); box-shadow: none; }
+.x-hero .x-search .x-btn { border-radius: var(--r-pill); }
 .x-hero .x-chips { justify-content: flex-start; }
 .x-hero .x-chip { min-height: 36px; background: rgba(255,255,255,.1); color: #f8f7f2; box-shadow: none; border: 1px solid rgba(255,255,255,.16); }
 .x-hero .x-chip__e { width: 25px; height: 25px; }
