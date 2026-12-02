@@ -8,6 +8,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: generated-site-main
+  cancel-in-progress: false
+
 jobs:
   build:
     if: ${{ !contains(github.event.head_commit.message, '[generated-site]') }}
