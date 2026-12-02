@@ -644,18 +644,18 @@ a.x-tag:hover { background: var(--gold-soft); }
 
 /* prose: the text column */
 .x-prose { max-width: var(--art-main); font-size: var(--fs-article); line-height: var(--lh-prose); color: #23283a; letter-spacing: -0.003em; }
-.x-prose p { margin: 0 0 1.4em; }
+.x-prose p { margin: 0 0 1em; }
 .x-prose p:empty, .x-prose .x-article__lede { display: none; }   /* lede already in header */
-.x-prose > h2 { margin: 2.2em 0 .7em; padding-top: 1.1em; border-top: 1px solid var(--line); font-size: clamp(25px, 2.8vw, 32px); line-height: 1.22; }
+.x-prose > h2 { margin: 1.7em 0 .55em; padding-top: .8em; border-top: 1px solid var(--line); font-size: clamp(25px, 2.8vw, 32px); line-height: 1.22; }
 .x-prose > h2:first-of-type { margin-top: 0; padding-top: 0; border-top: 0; }
-.x-prose h3 { margin: 1.8em 0 .55em; font-size: 21px; line-height: 1.35; }
+.x-prose h3 { margin: 1.25em 0 .4em; font-size: 21px; line-height: 1.35; }
 .x-prose h2 + h3 { margin-top: .6em; }
-.x-prose h4 { margin: 1.6em 0 .4em; }
+.x-prose h4 { margin: 1.15em 0 .35em; }
 .x-prose strong { color: var(--ink); }
 .x-prose a { text-decoration-color: rgba(138, 106, 31, .35); }
 .x-prose a:hover { text-decoration-color: currentColor; }
-.x-prose ul, .x-prose ol { margin: 0 0 1.5em; padding-left: 1.4em; }
-.x-prose li { margin: 0 0 .55em; padding-left: .3em; }
+.x-prose ul, .x-prose ol { margin: 0 0 1.1em; padding-left: 1.4em; }
+.x-prose li { margin: 0 0 .4em; padding-left: .3em; }
 .x-prose li > p { margin: 0; }
 .x-prose ul li::marker { color: var(--gold); }
 .x-prose ol li::marker { color: var(--link); font-weight: 700; }
@@ -765,7 +765,7 @@ figcaption a:hover, .x-credit a:hover { text-decoration: underline; }
   .x-post-hero figcaption { padding: 0 var(--gutter); }
   .x-post-hero + .x-section { padding-top: 24px; }
   .x-prose { font-size: 17.5px; line-height: 1.72; }
-  .x-prose > h2 { font-size: 24px; margin-top: 2em; }
+  .x-prose > h2 { font-size: 24px; margin-top: 1.5em; padding-top: .7em; }
   .x-prose h3 { font-size: 19px; }
   .x-figure, .x-subfig { margin: 1.8em 0 2em; }
   .x-takeaways { padding: 20px 18px 18px; }
