@@ -36,7 +36,8 @@ for m in re.finditer(r'<article class="x-card[^"]*" data-cat="([^"]+)">(.*?)</ar
     path = os.path.join(SRC, href)
     if not os.path.exists(path) or any(p['href'] == href for p in posts): continue
     src = open(path, encoding='utf-8').read()
-    date = re.search(r'"datePublished":\s*"([0-9-]{10})', src)
+    date = (re.search(r'"datePublished":\s*"([0-9-]{10})', src)
+            or re.search(r'<meta\s+property="article:published_time"\s+content="([0-9-]{10})"', src))
     body = re.search(r'<div class="x-article__body">(.*)</article>', src, re.S)
     words = len(strip_tags(body.group(1)).split()) if body else 800
     hub = next((CAT2HUB[c] for c in cats if c in CAT2HUB), 'mind')
