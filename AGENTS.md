@@ -54,3 +54,6 @@ No Kindle links. Amazon paperback links are fine.
 - Do not change site design, nav, index.html, books.html or legal pages unless asked.
 - Do not delete existing posts. Do not add phone numbers (the WhatsApp button already handles contact).
 - Open a pull request; the owner reviews and merges.
+
+## Detailed blog playbook (mandatory)
+Before drafting, editing, illustrating, or publishing any blog post, read `docs/BLOG_PLAYBOOK.md` in full. It is the detailed, cumulative standard for article structure, voice, SEO, safety, images, sources, workflow and QA. Every major article subtitle (`<h3 class="x-sec">`) must have its own unique, sharp, relevant, credited photograph immediately below the heading. Do not treat font/spacing updates as satisfying the image requirement. Update the playbook and this file whenever the owner gives a new blog instruction; add a dated revision-history entry. Verify the public page after deployment before reporting it live.
