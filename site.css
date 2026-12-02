@@ -944,3 +944,24 @@ body { background: var(--paper); }
 @media (prefers-reduced-motion: reduce) {
   .x-hero *, .x-approach * { scroll-behavior: auto; transition-duration: .01ms !important; }
 }
+
+
+/* Navigation readability and brand-to-menu spacing */
+@media (min-width: 940px) {
+  .x-nav__in { gap: 18px; }
+  .x-brand { font-size: 18.5px; }
+  .x-brand small { font-size: 13.5px; }
+  .x-menu { margin-left: clamp(28px, 3.2vw, 52px); margin-right: auto; gap: 4px; }
+  .x-menu > li > a, .x-menu > li > button { font-size: 16px; padding-inline: 10px; }
+  .x-nav__cta { margin-left: 0; font-size: 16px; }
+}
+@media (min-width: 1200px) {
+  .x-menu > li > a, .x-menu > li > button { font-size: 16.5px; padding-inline: 11px; }
+}
+@media (min-width: 940px) and (max-width: 1199px) {
+  .x-menu { margin-left: 22px; gap: 0; }
+  .x-menu > li > a, .x-menu > li > button { font-size: 14.5px; padding-inline: 7px; }
+  .x-brand { font-size: 16.5px; }
+  .x-brand small { font-size: 12.5px; }
+  .x-nav__cta { padding-inline: 14px; font-size: 14px; }
+}
