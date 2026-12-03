@@ -1388,3 +1388,7 @@ body { background: var(--paper); }
 .x-dd__menu a b{color:#fff!important;opacity:1!important;font-weight:600}
 .x-dd__menu a span{color:#c9d3e3!important;opacity:1!important}
 .x-dd__menu a:hover b{color:#f5b700!important}
+
+
+/* Keep long official links inside the mobile article column. */
+.x-inlink{overflow-wrap:anywhere;word-break:break-word}
