@@ -376,3 +376,11 @@ for name in ('index.html', 'blog.html'):
         box = '<section class="x-amz-sec" style="padding:8px 0 40px"><div class="x-wrap">' + amz_box('home') + '</div></section>'
         t = t.replace('<footer class="x-footer">', box + '<footer class="x-footer">', 1)
         open(f, 'w', encoding='utf-8').write(t)
+
+# ---------- Infolinks (pid 3450245) on every page ----------
+INFOLINKS = ('<script type="text/javascript">var infolinks_pid = 3450245; var infolinks_wsid = 0;</script>'
+             '<script type="text/javascript" src="https://resources.infolinks.com/js/infolinks_main.js"></script>')
+for f in glob.glob(os.path.join(OUT, '*.html')):
+    t = open(f, encoding='utf-8').read()
+    if 'infolinks_pid' not in t and '</body>' in t:
+        open(f, 'w', encoding='utf-8').write(t.replace('</body>', INFOLINKS + '\n</body>', 1))
