@@ -1036,3 +1036,52 @@ body { background: var(--paper); }
  .x-hero__trust-icon { font-size:23px; }
  .x-hero__actions .x-btn { min-height:52px; padding-inline:15px; }
 }
+
+
+/* Desktop hero correction: remove legacy clipped/offset photo treatment */
+.x-hero .x-hero__media {
+  margin-left: 0;
+  width: 100%;
+  max-width: none;
+  clip-path: none;
+  -webkit-clip-path: none;
+  inset: auto;
+}
+.x-hero .x-hero__media img {
+  width: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center center;
+}
+@media (min-width: 900px) {
+  .x-hero .x-wrap.x-hero__in {
+    grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
+  }
+  .x-hero .x-hero__media {
+    margin: 0;
+    width: 100%;
+    clip-path: none;
+    border-radius: 0;
+  }
+}
+@media (min-width: 900px) and (max-width: 1199px) {
+  .x-hero__in > :first-child {
+    padding: 38px clamp(22px, 3vw, 36px) 34px;
+  }
+  .x-hero h1 {
+    font-size: clamp(40px, 4.2vw, 52px);
+  }
+  .x-hero__sub {
+    font-size: 16px;
+  }
+  .x-hero__trust-item {
+    gap: 6px;
+    font-size: 12px;
+  }
+  .x-hero__trust-item + .x-hero__trust-item {
+    padding-left: 7px;
+  }
+  .x-hero__trust-icon {
+    font-size: 24px;
+  }
+}
