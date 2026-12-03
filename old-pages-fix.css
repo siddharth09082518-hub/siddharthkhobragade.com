@@ -78,3 +78,79 @@ h1, h2, h3, h4, .x-hero h1, .x-hero__promise {
 .x-wa svg{width:28px!important;height:28px!important;fill:#fff!important;color:#fff!important}
 .x-wa *{color:#fff!important}
 @media (max-width:640px){.x-wa{right:12px!important;bottom:12px!important;height:48px!important;padding:0 14px 0 10px!important;font-size:14px!important}.x-wa svg{width:24px!important;height:24px!important}}
+
+
+/* Higher contrast for small labels on light legacy-page surfaces. */
+.section .head__eyebrow,
+.section .x-eyebrow,
+.main .head__eyebrow,
+.main .x-eyebrow,
+.x-legal .head__eyebrow,
+.x-legal .x-eyebrow,
+.x-part-label,
+.part-label,
+.x-part {
+  color: #8a6420 !important;
+}
+/* The music pull quote sits on a light paper surface. */
+.x-pull,
+.x-quote .x-pull,
+blockquote.x-pull {
+  color: #101a36 !important;
+}
+
+/* Compact mobile navigation for the legacy pages. */
+.x-mobile-toggle {
+  display: none;
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  z-index: 80;
+  width: 46px;
+  height: 46px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255,255,255,.35);
+  border-radius: 10px;
+  background: #101a36;
+  color: #fff;
+  font: 700 25px/1 Inter, Arial, sans-serif;
+  cursor: pointer;
+}
+.x-mobile-panel {
+  display: none;
+  position: absolute;
+  top: 68px;
+  left: 12px;
+  right: 12px;
+  z-index: 79;
+  padding: 10px 18px 16px;
+  border: 1px solid rgba(255,255,255,.16);
+  border-radius: 14px;
+  background: #101a36;
+  box-shadow: 0 18px 38px rgba(0,0,0,.3);
+}
+.x-mobile-panel:not([hidden]) { display: block; }
+.x-mobile-panel a {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  border-bottom: 1px solid rgba(255,255,255,.13);
+  color: #fff !important;
+  font: 500 15px/1.35 Inter, Arial, sans-serif;
+  text-decoration: none;
+}
+.x-mobile-panel a:last-child { border-bottom: 0; }
+.x-mobile-panel a:hover,
+.x-mobile-panel a:focus-visible { color: #f5b700 !important; }
+@media (max-width: 899px) {
+  .x-nav .x-links,
+  .x-nav .x-nav__links,
+  .x-nav .x-nav-links,
+  .x-nav .x-nav__menu { display: none !important; }
+  .x-nav .x-nav__in { flex-wrap: nowrap !important; }
+  .x-nav .x-nav__in > .x-btn-gold,
+  .x-nav .x-nav__in > .x-btn { display: none !important; }
+  .x-mobile-toggle { display: inline-flex; }
+  .x-nav { position: relative; }
+}

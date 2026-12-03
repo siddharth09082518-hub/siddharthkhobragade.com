@@ -217,7 +217,11 @@
           </ul>
           <a class="x-btn-gold" href="free-session.html">Book Free Session</a>
         </div>
-      </header>
+      <button class="x-mobile-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="x-mobile-panel">☰</button>
+<div class="x-mobile-panel" id="x-mobile-panel" hidden>
+<a href="index.html">Home</a><a href="who-i-help.html">Who I Help</a><a href="how-i-help.html">How I Help</a><a href="free-session.html">Free Session</a><a href="books.html">Books</a><a href="music.html">Music</a><a href="blog.html">Blog</a><a href="contact.html">Contact</a>
+</div>
+</header>
 
       <section class="x-band" aria-label="Introduction">
         <div class="x-band__copy">
@@ -300,5 +304,21 @@
       })();
     </script>
   <script>(function(){var d=document.documentElement;d.classList.add('rv');var els=document.querySelectorAll('.x-reveal');if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('is-in')});return;}var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('is-in');io.unobserve(x.target);}})},{rootMargin:'0px 0px -40px 0px'});els.forEach(function(e){io.observe(e)});setTimeout(function(){els.forEach(function(e){e.classList.add('is-in')})},2500);})();</script><script type="text/javascript">var infolinks_pid = 3450245; var infolinks_wsid = 0;</script><script type="text/javascript" src="https://resources.infolinks.com/js/infolinks_main.js"></script>
+<script>
+(function(){
+ var button=document.querySelector('.x-mobile-toggle');
+ var panel=document.getElementById('x-mobile-panel');
+ if(!button||!panel)return;
+ function close(){panel.hidden=true;button.setAttribute('aria-expanded','false');button.setAttribute('aria-label','Open navigation menu');button.textContent='☰';}
+ button.addEventListener('click',function(){
+  var opening=panel.hidden;panel.hidden=!opening;
+  button.setAttribute('aria-expanded',String(opening));
+  button.setAttribute('aria-label',opening?'Close navigation menu':'Open navigation menu');
+  button.textContent=opening?'×':'☰';
+ });
+ panel.addEventListener('click',function(e){if(e.target.closest('a'))close();});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+})();
+</script>
 </body>
 </html>
