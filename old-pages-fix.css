@@ -152,5 +152,7 @@ blockquote.x-pull {
   .x-nav .x-nav__in > .x-btn-gold,
   .x-nav .x-nav__in > .x-btn { display: none !important; }
   .x-mobile-toggle { display: inline-flex; }
-  .x-nav { position: relative; }
 }
+
+/* Part labels on the cream resource cards need the same readable gold. */
+.x-card__body .x-card__kicker { color: #8a6420 !important; }
