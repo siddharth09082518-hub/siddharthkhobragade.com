@@ -366,3 +366,13 @@ for f in glob.glob(os.path.join(OUT, '*.html')):
         t = t.replace('</article>', amz_box(hub) + '</article>', 1)
     if t != o:
         open(f, 'w', encoding='utf-8').write(t)
+
+# ---------- Amazon picks on homepage and Blog page ----------
+AMZ['home'] = [('Bestselling self-help books','self help books bestseller'),('Study planners for students','study planner for students'),
+               ('Personal finance books (India)','personal finance books india'),('Beginner books on AI & ChatGPT','artificial intelligence books for beginners')]
+for name in ('index.html', 'blog.html'):
+    f = os.path.join(OUT, name); t = open(f, encoding='utf-8').read()
+    if 'x-amz' not in t and '<footer class="x-footer">' in t:
+        box = '<section class="x-amz-sec" style="padding:8px 0 40px"><div class="x-wrap">' + amz_box('home') + '</div></section>'
+        t = t.replace('<footer class="x-footer">', box + '<footer class="x-footer">', 1)
+        open(f, 'w', encoding='utf-8').write(t)
