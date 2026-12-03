@@ -1379,3 +1379,12 @@ body { background: var(--paper); }
   .x-hero2 .x-h2__badge{left:-2%;bottom:0}
   .x-hero2 .x-h2-blob--br{width:200px;height:200px}
 }
+
+/* Menu + dropdown: bright readable text (4 Dec 2026) */
+.x-nav .x-brand b,.x-nav .x-brand{color:#fff!important}
+.x-nav .x-brand b span,.x-nav .x-brand span{color:#e7b84e!important}
+.x-nav .x-dd__btn,.x-nav .x-dd__btn[aria-expanded="true"],.x-nav .x-dd:hover .x-dd__btn{color:#fff!important;opacity:1!important}
+.x-nav .x-dd__btn[aria-expanded="true"],.x-nav .x-dd:hover>.x-dd__btn{color:#f5b700!important}
+.x-dd__menu a b{color:#fff!important;opacity:1!important;font-weight:600}
+.x-dd__menu a span{color:#c9d3e3!important;opacity:1!important}
+.x-dd__menu a:hover b{color:#f5b700!important}

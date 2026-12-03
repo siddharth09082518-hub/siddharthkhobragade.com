@@ -59,3 +59,15 @@ h1, h2, h3, h4, .x-hero h1, .x-hero__promise {
 .x-nav .x-links > li > a[aria-current],.x-nav .x-links > li > a.is-active{color:#f5b700!important}
 .x-nav .x-dd__btn svg{stroke:#fff!important}
 .x-hero .x-eyebrow{color:#f5b700!important}
+
+/* Menu + dropdown: bright readable text (4 Dec 2026) */
+.x-nav .x-brand b,.x-nav .x-brand{color:#fff!important}
+.x-nav .x-brand b span,.x-nav .x-brand span{color:#e7b84e!important}
+.x-nav .x-dd__btn,.x-nav .x-dd__btn[aria-expanded="true"],.x-nav .x-dd:hover .x-dd__btn{color:#fff!important;opacity:1!important}
+.x-nav .x-dd__btn[aria-expanded="true"],.x-nav .x-dd:hover>.x-dd__btn{color:#f5b700!important}
+.x-dd__menu a b{color:#fff!important;opacity:1!important;font-weight:600}
+.x-dd__menu a span{color:#c9d3e3!important;opacity:1!important}
+.x-dd__menu a:hover b{color:#f5b700!important}
+
+.x-hero .x-chips a,.x-band .x-chips a{color:#fff!important;border-color:rgba(245,183,0,.6)!important;background:rgba(255,255,255,.06)!important;opacity:1!important}
+.x-hero .x-chips a:hover,.x-band .x-chips a:hover{background:#f5b700!important;color:#12294a!important}
