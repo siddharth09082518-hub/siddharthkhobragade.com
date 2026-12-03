@@ -1207,3 +1207,44 @@ body { background: var(--paper); }
     object-position: center center;
   }
 }
+
+
+/* Final desktop fix: preserve the entire therapy photograph on real monitors */
+@media (min-width: 1101px) {
+  .x-hero .x-wrap.x-hero__in {
+    grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
+    align-items: center;
+    min-height: 0;
+  }
+  .x-hero .x-hero__in > :first-child {
+    padding: 34px clamp(30px, 3.4vw, 52px) 34px;
+  }
+  .x-hero .x-hero__media {
+    align-self: center;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    margin: 0;
+    clip-path: none;
+    -webkit-clip-path: none;
+    border: 0;
+    border-radius: 0;
+    background: #082541;
+  }
+  .x-hero .x-hero__media::before {
+    display: none;
+  }
+  .x-hero .x-hero__media img {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    object-position: center center;
+    background: #082541;
+  }
+}
