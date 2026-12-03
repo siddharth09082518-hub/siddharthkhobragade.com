@@ -1350,3 +1350,32 @@ body { background: var(--paper); }
   .x-hero .x-wrap.x-hero__in { max-width: 1320px; margin-left: auto; margin-right: auto; }
   .x-hero .x-hero__in > :first-child { padding-left: 24px; }
 }
+
+/* ===== Hero v2 (Canva design, 4 Dec 2026): navy, big white-ring photo circle, yellow badge ===== */
+.x-hero.x-hero2{position:relative;overflow:hidden;background:#12294a;padding:0}
+.x-hero2 .x-h2-blob{position:absolute;border-radius:50%;background:#f5b700;z-index:0}
+.x-hero2 .x-h2-blob--tl{width:200px;height:200px;left:-100px;top:-100px}
+.x-hero2 .x-h2-blob--br{width:300px;height:300px;right:-110px;bottom:-130px}
+.x-hero2 .x-h2__in{position:relative;z-index:1;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)!important;gap:40px;align-items:center;max-width:1320px;margin:0 auto;padding:48px 24px 56px!important;min-height:0}
+.x-hero2 .x-h2__text{padding:0!important;display:block!important}
+.x-hero2 .x-eyebrow{display:block;color:#fff;font:italic 700 clamp(16px,1.3vw,20px)/1.3 Montserrat,Inter,sans-serif;margin:0 0 18px;letter-spacing:0;text-transform:none}
+.x-hero2 h1{font-family:Poppins,Montserrat,sans-serif!important;font-weight:800;text-transform:uppercase;color:#fff;font-size:clamp(34px,3.9vw,58px)!important;line-height:1.02!important;letter-spacing:-.01em;max-width:none!important;margin:0 0 22px}
+.x-hero2 h1 em{color:#f5b700;font-style:normal}
+.x-hero2 .x-h2__rule{display:block;width:180px;height:4px;background:#f5b700;border-radius:2px;margin:0 0 22px}
+.x-hero2 .x-h2__sub{color:#e8eef7;font:400 clamp(17px,1.45vw,21px)/1.55 Montserrat,Inter,sans-serif;max-width:560px;margin:0 0 24px}
+.x-hero2 .x-h2__sub strong{color:#f5b700;font-weight:700}
+.x-hero2 .x-h2__how{margin:0 0 26px}
+.x-hero2 .x-hero__trust{margin:0 0 22px}
+.x-hero2 .x-search{max-width:600px}
+.x-hero2 .x-h2__media{position:relative;justify-self:end;width:min(100%,600px);aspect-ratio:1/1;height:auto!important;background:none!important;clip-path:none!important;overflow:visible!important;border:0!important}
+.x-hero2 .x-h2__media::before{display:none!important}
+.x-hero2 .x-h2__circle{width:100%;height:100%;border-radius:50%;border:clamp(10px,1.2vw,18px) solid #fff;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.35);background:#fff}
+.x-hero2 .x-h2__circle img{width:100%!important;height:100%!important;object-fit:cover;display:block;aspect-ratio:1/1!important;max-height:none!important;animation:none!important}
+.x-hero2 .x-h2__badge{position:absolute;left:-4%;bottom:4%;width:clamp(120px,11vw,160px);height:clamp(120px,11vw,160px);border-radius:50%;background:#f5b700;color:#12294a;display:flex;align-items:center;justify-content:center;text-align:center;font:800 clamp(15px,1.3vw,19px)/1.15 Poppins,Montserrat,sans-serif;text-transform:uppercase;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .2s}
+.x-hero2 .x-h2__badge:hover{transform:scale(1.06)}
+@media (max-width:900px){
+  .x-hero2 .x-h2__in{grid-template-columns:1fr!important;gap:28px;padding:32px 20px 44px!important}
+  .x-hero2 .x-h2__media{order:-1;justify-self:center;width:min(86vw,420px)}
+  .x-hero2 .x-h2__badge{left:-2%;bottom:0}
+  .x-hero2 .x-h2-blob--br{width:200px;height:200px}
+}
