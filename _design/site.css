@@ -1344,3 +1344,9 @@ body { background: var(--paper); }
 .x-article .x-figure img{animation:xKen 14s ease-in-out infinite alternate;will-change:transform}
 .x-subfig img{animation:none!important;transform:none!important}
 @media (prefers-reduced-motion:reduce){.x-article .x-figure img{animation:none}}
+
+/* Big screens: keep the hero inside the same 1320px width as the menu, so text lines up with the logo */
+@media (min-width: 1101px) {
+  .x-hero .x-wrap.x-hero__in { max-width: 1320px; margin-left: auto; margin-right: auto; }
+  .x-hero .x-hero__in > :first-child { padding-left: 24px; }
+}
