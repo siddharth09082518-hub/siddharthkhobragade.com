@@ -41,3 +41,21 @@ h1, h2, h3, h4, .x-hero h1, .x-hero__promise {
 .x-foot .fineprint { color: #687286; }
 .x-btn-gold, .x-btn-line { font-family: "Inter", sans-serif !important; font-weight: 600 !important; }
 @media (max-width: 600px) { .x-band__copy { padding-top: 138px; } .x-contact { padding-inline: 18px; } .x-email { font-size: clamp(20px, 5vw, 32px); } }
+
+/* ===== Bright, high-contrast text on photo heroes (4 Dec 2026) ===== */
+.x-hero{position:relative}
+.x-hero .x-hero__img{filter:brightness(.55) saturate(.95)}
+.x-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,24,46,.88) 0%,rgba(10,24,46,.65) 45%,rgba(10,24,46,.25) 100%);pointer-events:none;z-index:0}
+.x-hero .x-hero__copy{position:relative;z-index:1}
+.x-hero h1,.x-hero .x-hero__copy h1{color:#fff!important;text-shadow:0 2px 18px rgba(0,0,0,.45)}
+.x-hero h1 em{color:#f5b700!important}
+.x-hero .x-eyebrow{color:#f5b700!important;opacity:1!important}
+.x-hero .x-hero__promise,.x-hero .x-hero__copy p{color:#f2f5fa!important;opacity:1!important;text-shadow:0 1px 10px rgba(0,0,0,.45)}
+.x-hero .x-textlink{color:#fff!important;border-color:#f5b700!important;opacity:1!important}
+/* menu over the photo: make links bright white */
+.x-nav:not(.is-scrolled) .x-nav__links a,.x-nav:not(.is-scrolled) a.x-nav__link,.x-nav:not(.is-scrolled) nav a{color:#fff!important;opacity:1!important;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.x-nav:not(.is-scrolled) .x-brand,.x-nav:not(.is-scrolled) .x-brand *{color:#fff!important}
+.x-nav .x-links > li > a,.x-nav .x-links > li > .x-dd__btn{color:#fff!important;opacity:1!important}
+.x-nav .x-links > li > a[aria-current],.x-nav .x-links > li > a.is-active{color:#f5b700!important}
+.x-nav .x-dd__btn svg{stroke:#fff!important}
+.x-hero .x-eyebrow{color:#f5b700!important}
