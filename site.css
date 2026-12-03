@@ -1337,3 +1337,9 @@ body { background: var(--paper); }
     background: transparent;
   }
 }
+
+/* ===== Living images: slow gentle zoom (Ken Burns), calm and light ===== */
+@keyframes xKen{0%{transform:scale(1) translate(0,0)}100%{transform:scale(1.08) translate(-1.5%,-1%)}}
+.x-article figure,.x-subfig,.x-card__img,.x-hero__img,.x-feature__img{overflow:hidden}
+.x-article figure img,.x-subfig img,.x-article__hero img,.x-card__img img,.x-hero img{animation:xKen 14s ease-in-out infinite alternate;will-change:transform}
+@media (prefers-reduced-motion:reduce){.x-article figure img,.x-subfig img,.x-article__hero img,.x-card__img img,.x-hero img{animation:none}}

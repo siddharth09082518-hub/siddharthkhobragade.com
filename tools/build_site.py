@@ -350,3 +350,19 @@ for f in glob.glob(os.path.join(OUT, '*.html')):
         t = t.replace('</body>', RV + '</body>', 1)
         open(f, 'w', encoding='utf-8').write(t)
 print(f'posts found: {len(posts)}; converted: {n}; hubs:', {k: sum(p["hub"]==k for p in posts) for k,_ in HUBS})
+
+# ---------- Safety net for posts written straight into the root (e.g. by ChatGPT) ----------
+ADS = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9260881913350767" crossorigin="anonymous"></script>'
+HUBWORDS = [('money', 'money salary saving invest finance budget freelanc income loan'), ('ai', ' ai chatgpt prompt artificial'),
+            ('study', 'study exam student revision ssc school'), ('mind', 'mind stress anxiety calm sleep habit brain hypno'),
+            ('news', 'news brief')]
+for f in glob.glob(os.path.join(OUT, '*.html')):
+    t = open(f, encoding='utf-8').read(); o = t
+    if 'adsbygoogle.js' not in t:
+        t = t.replace('</head>', ADS + '\n</head>', 1)
+    if 'BlogPosting' in t and 'x-amz' not in t and '</article>' in t:
+        title = (re.search(r'<title>(.*?)</title>', t, re.S) or [None, ''])[1].lower()
+        hub = next((h for h, w in HUBWORDS if any(x.strip() and x in ' ' + title for x in w.split(' '))), 'life')
+        t = t.replace('</article>', amz_box(hub) + '</article>', 1)
+    if t != o:
+        open(f, 'w', encoding='utf-8').write(t)
