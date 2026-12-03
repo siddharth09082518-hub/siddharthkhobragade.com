@@ -1338,8 +1338,9 @@ body { background: var(--paper); }
   }
 }
 
-/* ===== Living images: slow gentle zoom (Ken Burns), calm and light ===== */
+/* ===== Living image: gentle zoom ONLY on the main image under the post title; sub-heading images stay still ===== */
 @keyframes xKen{0%{transform:scale(1) translate(0,0)}100%{transform:scale(1.08) translate(-1.5%,-1%)}}
-.x-article figure,.x-subfig,.x-card__img,.x-hero__img,.x-feature__img{overflow:hidden}
-.x-article figure img,.x-subfig img,.x-article__hero img,.x-card__img img,.x-hero img{animation:xKen 14s ease-in-out infinite alternate;will-change:transform}
-@media (prefers-reduced-motion:reduce){.x-article figure img,.x-subfig img,.x-article__hero img,.x-card__img img,.x-hero img{animation:none}}
+.x-article .x-figure{overflow:hidden}
+.x-article .x-figure img{animation:xKen 14s ease-in-out infinite alternate;will-change:transform}
+.x-subfig img{animation:none!important;transform:none!important}
+@media (prefers-reduced-motion:reduce){.x-article .x-figure img{animation:none}}
