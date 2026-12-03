@@ -1248,3 +1248,92 @@ body { background: var(--paper); }
     background: #082541;
   }
 }
+
+
+/* Desktop hero: balance text height with the photo so there are no blank bands */
+@media (min-width: 1101px) {
+  .x-hero .x-wrap.x-hero__in {
+    grid-template-columns: minmax(0, 40fr) minmax(0, 60fr);
+    align-items: stretch;
+    min-height: 0;
+    gap: 0;
+  }
+  .x-hero .x-hero__in > :first-child {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 30px clamp(26px, 3vw, 44px);
+  }
+  .x-hero .x-eyebrow {
+    margin-bottom: 16px;
+    font-size: clamp(17px, 1.45vw, 22px);
+  }
+  .x-hero h1 {
+    margin-bottom: 14px;
+    font-size: clamp(40px, 4.1vw, 58px);
+    line-height: 1;
+  }
+  .x-hero__sub {
+    margin-bottom: 18px;
+    font-size: clamp(15px, 1.2vw, 17px);
+    line-height: 1.45;
+  }
+  .x-hero__actions {
+    gap: 10px;
+    margin: 0 0 16px;
+  }
+  .x-hero__actions .x-btn {
+    min-height: 52px;
+    padding-inline: 20px;
+  }
+  .x-hero__trust {
+    margin-bottom: 18px;
+    gap: 5px;
+  }
+  .x-hero__trust-item {
+    gap: 6px;
+    padding-right: 6px;
+    font-size: clamp(11px, .9vw, 13px);
+  }
+  .x-hero__trust-item + .x-hero__trust-item {
+    padding-left: 8px;
+  }
+  .x-hero__trust-icon {
+    font-size: 24px;
+  }
+  .x-hero .x-search label {
+    margin-bottom: 6px;
+    font-size: 14px;
+  }
+  .x-hero .x-search__field {
+    min-height: 52px;
+  }
+  .x-hero .x-hero__media {
+    align-self: stretch;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    aspect-ratio: auto;
+    overflow: hidden;
+    margin: 0;
+    clip-path: none;
+    -webkit-clip-path: none;
+    border: 0;
+    border-radius: 0;
+    background: #082541;
+  }
+  .x-hero .x-hero__media::before {
+    display: none;
+  }
+  .x-hero .x-hero__media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    max-height: none;
+    aspect-ratio: auto;
+    object-fit: cover;
+    object-position: center center;
+    background: transparent;
+  }
+}
