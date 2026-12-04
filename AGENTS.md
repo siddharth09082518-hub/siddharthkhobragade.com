@@ -31,7 +31,7 @@ Tracking tag: `siddharthkhob-21` (account: Sangha Global Dynamics). The build sc
 
 ## Writing rules
 - HUMAN VOICE (Siddharth's rule, every post from every AI): before publishing, edit the wording so it reads like a real person talking to a friend. Warm, plain, simple English; short and varied sentences; contractions; small personal touches. Remove AI habits: no 'delve', 'unlock', 'game-changer', 'in today's fast-paced world', 'In conclusion', long em-dash chains, or rule-of-three lists everywhere. If Human Prose Editor / Human Writing tools are available, run the draft through them. Do NOT add deliberate spelling or grammar mistakes. Never change facts, numbers, dates, links, image URLs, credits, headings or PROMPT: lines.
-- SAVE DRAFTS: save every collected draft (humanized text) as a Google Doc in the Drive folder 'Blog Drafts' before publishing.
+- SAVE DRAFTS: if a Google Drive connector is available, also save each final draft as a Google Doc in the Drive folder 'Blog Drafts'. If Drive is not available, publish anyway and say in the run summary that the Drive copy was skipped.
 - Simple, warm, human English. Short sentences. Open with a story or real example. No academic tone.
 - 900–1200 words, FAQ of 3–5 questions, 2–4 real source links. Never invent facts, numbers, dates or quotes.
 - If a story is made up, add at the end: `<p class="x-note"><em>Note: the story in this post is a composite of common experiences. Names and details are changed.</em></p>`. Never present an invented person as a real client.
@@ -53,4 +53,4 @@ No Kindle links. Amazon paperback links are fine.
 ## Do not
 - Do not change site design, nav, index.html, books.html or legal pages unless asked.
 - Do not delete existing posts. Do not add phone numbers (the WhatsApp button already handles contact).
-- Open a pull request; the owner reviews and merges.
+- Owner's decision (4 Dec 2026, in chat: "I will not do it... do it by yourself"): the owner does not review pull requests. Daily publishing tasks (posts, news briefs, jobs refresh) commit and push directly to main. Claude audits the live site afterwards.
