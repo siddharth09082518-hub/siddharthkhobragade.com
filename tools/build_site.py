@@ -163,6 +163,10 @@ idx = clean_common(open(os.path.join(D, 'index.html'), encoding='utf-8').read())
 if '<!-- CARD -->' in idx:
     m = re.search(r'<section[^>]*id="([^"]*)"[^>]*>(?:(?!</section>).)*<!-- CARD -->', idx, re.S)
     if m: idx = fill_section(idx, m.group(1), ''.join(card(p) for p in nonnews[:5]))
+# homepage "From the blog" (#home-blog): always the 6 newest non-news posts
+_m = re.search(r'(<section[^>]*id="home-blog"[^>]*>.*?<div class="x-grid x-grid--3">)(.*?)(</div>\s*</div>\s*</section>)', idx, re.S)
+if _m:
+    idx = idx[:_m.start()] + _m.group(1) + ''.join(card(p) for p in nonnews[:6]) + '\n        ' + _m.group(3) + idx[_m.end():]
 if VIDEOS and 'id="videos"' not in idx:
     idx = idx.replace('<!-- 9. Latest from the blog -->', videos_section(4) + '\n    <!-- 9. Latest from the blog -->', 1)
     idx = idx.replace('</body>', VJS + '</body>', 1)
@@ -408,3 +412,13 @@ for f in glob.glob(os.path.join(OUT, '*.html')):
         slug = os.path.basename(f)[:-5]
         t = t.replace('<aside class="x-amz"', yt_box(slug) + '<aside class="x-amz"', 1)
         open(f, 'w', encoding='utf-8').write(t)
+
+# ---------- dates shown as "4 Dec 2026" everywhere ----------
+import datetime as _dt
+def _fmt(m):
+    try: d = _dt.date.fromisoformat(m.group(1)); return f'<time datetime="{m.group(1)}">{d.day} {d.strftime("%b %Y")}</time>'
+    except Exception: return m.group(0)
+for f in glob.glob(os.path.join(OUT, '*.html')):
+    t = open(f, encoding='utf-8').read()
+    n = re.sub(r'<time datetime="(\d{4}-\d{2}-\d{2})">\1</time>', _fmt, t)
+    if n != t: open(f, 'w', encoding='utf-8').write(n)
