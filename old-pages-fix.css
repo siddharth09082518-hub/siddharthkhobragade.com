@@ -156,3 +156,11 @@ blockquote.x-pull {
 
 /* Part labels on the cream resource cards need the same readable gold. */
 .x-card__body .x-card__kicker { color: #8a6420 !important; }
+
+/* Phones: never let anything make the page wider than the screen (keeps the ☰ menu visible) */
+html,body{max-width:100%;overflow-x:hidden}
+@supports (overflow:clip){html,body{overflow-x:clip}}
+.x-car,.x-car__stage{overflow:hidden;max-width:100%}
+.x-hero.x-hero2{overflow:hidden!important;max-width:100vw}
+section,header,footer,main{max-width:100vw}
+img,video,iframe{max-width:100%}
