@@ -384,3 +384,27 @@ for f in glob.glob(os.path.join(OUT, '*.html')):
     t = open(f, encoding='utf-8').read()
     if 'infolinks_pid' not in t and '</body>' in t:
         open(f, 'w', encoding='utf-8').write(t.replace('</body>', INFOLINKS + '\n</body>', 1))
+
+# ---------- "Watch on my YouTube channel" box on every post (videos from _src/videos.json) ----------
+try:
+    _V = json.load(open(os.path.join(SRC_DIR if 'SRC_DIR' in dir() else '_src', 'videos.json'), encoding='utf-8'))
+except Exception:
+    _V = json.load(open('_src/videos.json', encoding='utf-8'))
+_longs = [v for v in _V['videos'] if len(v) < 3 or v[2] == 'long'] or _V['videos']
+import hashlib as _hl
+def yt_box(slug):
+    n = int(_hl.md5(slug.encode()).hexdigest(), 16)
+    picks = [_longs[(n + i) % len(_longs)] for i in range(2)] if len(_longs) > 1 else _longs
+    cards = ''.join(
+        f'<a class="x-yt__card" href="https://www.youtube.com/watch?v={v[0]}" target="_blank" rel="noopener">'
+        f'<img src="https://i.ytimg.com/vi/{v[0]}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360" />'
+        f'<span>{html.escape(v[1])}</span></a>' for v in picks)
+    return ('<aside class="x-yt" aria-label="Watch on YouTube"><h3>▶ Watch on my YouTube channel</h3>'
+            f'<div class="x-yt__grid">{cards}</div>'
+            f'<a class="x-yt__sub" href="{_V["channel"]}" target="_blank" rel="noopener">Subscribe on YouTube</a></aside>')
+for f in glob.glob(os.path.join(OUT, '*.html')):
+    t = open(f, encoding='utf-8').read()
+    if 'BlogPosting' in t and 'x-yt"' not in t and '<aside class="x-amz"' in t:
+        slug = os.path.basename(f)[:-5]
+        t = t.replace('<aside class="x-amz"', yt_box(slug) + '<aside class="x-amz"', 1)
+        open(f, 'w', encoding='utf-8').write(t)
