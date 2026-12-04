@@ -41,6 +41,11 @@ Tracking tag: `siddharthkhob-21` (account: Sangha Global Dynamics). The build sc
 - Never mention the owner's day job or employer.
 - Images: only Pexels / Unsplash / Pixabay / Wikimedia (free licences) hotlinked, with photographer credit. Pexels URLs: add `?auto=compress&cs=tinysrgb&w=1280`. No movie posters, film stills, logos or news-agency photos.
 
+## YouTube (owner's rule, every daily run)
+- Channel: https://www.youtube.com/channel/UCk6VOlOoOu8FLUIPvDp2cVA
+- Every day, check the channel (its Videos and Shorts tabs, or https://www.youtube.com/feeds/videos.xml?channel_id=UCk6VOlOoOu8FLUIPvDp2cVA) for videos not yet in `_src/videos.json`. Add each new one at the TOP of the "videos" list as ["VIDEO_ID", "exact title", "long" or "short"], then rebuild. The build puts them on videos.html, the homepage and a "Watch on my YouTube channel" box in every post automatically.
+- Inside a new post, where one of the channel's videos truly fits the topic, also add one natural in-text link to it (https://www.youtube.com/watch?v=VIDEO_ID, target="_blank" rel="noopener"). Never invent video IDs.
+
 ## Book links (use in the "Go deeper" box where they fit)
 - Study / memory: https://superprofile.bio/vp/smart-study-series-·-set-of-3-books--study--memory--mind-maps-
 - Std 10 mind maps: https://superprofile.bio/vp/ssc-mind-maps-·-std-10-·-complete-set-of-6-books--all-subjects-
