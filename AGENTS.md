@@ -1,7 +1,7 @@
 # Instructions for AI agents (ChatGPT Codex etc.) working on this site
 
 Site: https://www.siddharthkhobragade.com, static HTML on GitHub Pages (branch `main`, pushes go live in ~2 min).
-Owner: Siddharth Khobragade, Mind Coach, clinical hypnotherapist and NLP trainer (24 years), author.
+Owner: Siddharth Khobragade, Mind Coach, mind coach and NLP trainer (24 years), author.
 
 ## IMPORTANT — new design since 29 Nov 2026 (read first)
 The live site uses a NerdWallet-style design built by a script. The live `blog.html`, `index.html` and every post page in the root are GENERATED — never edit them by hand, and never look for `id="x-posts"` in the root `blog.html` (it no longer exists).
