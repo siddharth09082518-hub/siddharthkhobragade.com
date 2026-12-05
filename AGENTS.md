@@ -41,8 +41,8 @@ Tracking tag: `siddharthkhob-21` (account: Sangha Global Dynamics). The build sc
 - Never mention the owner's day job or employer.
 - Images: only Pexels / Unsplash / Pixabay / Wikimedia (free licences) hotlinked, with photographer credit. Pexels URLs: add `?auto=compress&cs=tinysrgb&w=1280`. No movie posters, film stills, logos or news-agency photos.
 
-## WhatsApp number (owner's rule, 6 Dec 2026)
-- The ONLY WhatsApp number for the site is 91 9371335588 (wa.me/919371335588). It works. Never change it back to 9152335588 or any other number unless the owner asks in chat. Booking buttons go to book.html.
+## WhatsApp number (owner's rule, 6 Dec 2026, confirmed)
+- The ONLY WhatsApp number for the site is 91 9152335588 (wa.me/919152335588). It works. Never change it to 9371335588 or any other number unless the owner asks in chat. Booking buttons go to book.html.
 
 ## YouTube (owner's rule, every daily run)
 - Channel: https://www.youtube.com/channel/UCk6VOlOoOu8FLUIPvDp2cVA
