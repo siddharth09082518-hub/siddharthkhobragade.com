@@ -41,6 +41,9 @@ Tracking tag: `siddharthkhob-21` (account: Sangha Global Dynamics). The build sc
 - Never mention the owner's day job or employer.
 - Images: only Pexels / Unsplash / Pixabay / Wikimedia (free licences) hotlinked, with photographer credit. Pexels URLs: add `?auto=compress&cs=tinysrgb&w=1280`. No movie posters, film stills, logos or news-agency photos.
 
+## WhatsApp number (owner's rule, 6 Dec 2026)
+- The ONLY WhatsApp number for the site is 91 9371335588 (wa.me/919371335588). It works. Never change it back to 9152335588 or any other number unless the owner asks in chat. Booking buttons go to book.html.
+
 ## YouTube (owner's rule, every daily run)
 - Channel: https://www.youtube.com/channel/UCk6VOlOoOu8FLUIPvDp2cVA
 - Every day, check the channel (its Videos and Shorts tabs, or https://www.youtube.com/feeds/videos.xml?channel_id=UCk6VOlOoOu8FLUIPvDp2cVA) for videos not yet in `_src/videos.json`. Add each new one at the TOP of the "videos" list as ["VIDEO_ID", "exact title", "long" or "short"], then rebuild. The build puts them on videos.html, the homepage and a "Watch on my YouTube channel" box in every post automatically.
