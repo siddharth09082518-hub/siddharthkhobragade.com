@@ -332,10 +332,10 @@ for f in glob.glob(os.path.join(OUT, '*.html')):
     t = open(f, encoding='utf-8').read()
     t = re.sub(r'href="([^"]*site\.css)(\?v=[^"]*)?"', lambda m: f'href="{m.group(1)}?v={_ver}"', t)
     open(f, 'w', encoding='utf-8').write(t)
-WA = '<a class="x-wa" target="_blank" rel="noopener" href="https://wa.me/919371335588?text=Hello%20Siddharth%20sir%2C%20I%20want%20to%20book%20a%20free%20session." aria-label="Book a free session on WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.4 6.4 0 0 0 1.3 3.4 14.6 14.6 0 0 0 5.6 5c2.1.9 2.9.9 4 .8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c-.1-.2-.3-.3-.6-.4z"/></svg><span>Book Free Session</span></a>'
+WA = '<a class="x-wa" rel="noopener" href="book.html" aria-label="Book a free session on WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.4 6.4 0 0 0 1.3 3.4 14.6 14.6 0 0 0 5.6 5c2.1.9 2.9.9 4 .8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c-.1-.2-.3-.3-.6-.4z"/></svg><span>Book Free Session</span></a>'
 for f in glob.glob(os.path.join(OUT, '*.html')):
     t = open(f, encoding='utf-8').read()
-    if 'site.css?v=' in t and 'class="x-wa"' not in t and 'site-nav.js' not in t:
+    if ('site.css?v=' in t or 'site-nav.js' in t) and 'class="x-wa"' not in t:
         t = t.replace('</body>', WA + '</body>', 1)
         open(f, 'w', encoding='utf-8').write(t)
 FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">'
@@ -422,3 +422,42 @@ for f in glob.glob(os.path.join(OUT, '*.html')):
     t = open(f, encoding='utf-8').read()
     n = re.sub(r'<time datetime="(\d{4}-\d{2}-\d{2})">\1</time>', _fmt, t)
     if n != t: open(f, 'w', encoding='utf-8').write(n)
+
+# ---------- book.html: booking form -> WhatsApp (+ Google Form copy when entry IDs are set) ----------
+GFORM_ID = '1FAIpQLScB7uqhOojEg-TU_Vm-mVajqX-kdC55XapOWyYiUv65_KsBYg'
+GFORM_ENTRIES = {}   # e.g. {'name':'entry.123', ...} - fill from the form's "Get pre-filled link" to also save answers in Google Forms
+_bk = open(os.path.join(OUT, 'blog.html'), encoding='utf-8').read()
+_a = _bk.find('<main id="main">'); _b = _bk.find('</main>')
+_opts = ['Stress / overthinking','Anxiety / worry','Exam fear / study focus','Sleep problems','Breaking a habit','Fears / phobias','Confidence / self-doubt','Emotions / relationships','Other']
+_chk = ''.join(f'<label class="bk-chk"><input type="checkbox" name="help" value="{o}"> {o}</label>' for o in _opts)
+_form = f'''<main id="main"><section class="x-section bk"><div class="x-wrap bk__wrap">
+<div class="bk__intro"><p class="x-eyebrow">Free first session</p><h1>Book your free session</h1>
+<p class="x-lede">Fill this short form. When you tap <b>Send on WhatsApp</b>, WhatsApp opens with your answers already typed, ready to send to Siddharth. You will get a reply on WhatsApp.</p>
+<ul class="bk__points"><li>✓ First session free, no pressure to continue</li><li>✓ Online sessions, from anywhere</li><li>✓ Your details stay private</li></ul></div>
+<form class="bk__form" id="bkForm" novalidate>
+<label>Full name *<input name="name" required autocomplete="name"></label>
+<div class="bk__row"><label>Age *<input name="age" required inputmode="numeric" maxlength="3"></label>
+<label>City / Country *<input name="city" required></label></div>
+<div class="bk__row"><label>Your WhatsApp number *<input name="phone" required inputmode="tel" placeholder="+91 98xxxxxxxx" autocomplete="tel"></label>
+<label>Email (optional)<input name="email" type="email" autocomplete="email"></label></div>
+<fieldset><legend>What would you like help with? *</legend><div class="bk__chks">{_chk}</div></fieldset>
+<label>Tell me a little more (optional)<textarea name="more" rows="4"></textarea></label>
+<div class="bk__row"><label>Session type *<select name="type" required><option value="">Choose…</option><option>Online (video call)</option><option>In person</option></select></label>
+<label>Preferred language<select name="lang"><option value="">Any</option><option>English</option><option>Hindi</option><option>Marathi</option></select></label></div>
+<label>Preferred day and time (optional)<input name="when" placeholder="e.g. Saturday evening"></label>
+<p class="bk__err" id="bkErr" hidden>Please fill the fields marked *.</p>
+<button class="x-btn x-btn--gold x-btn--lg bk__btn" type="submit">Send on WhatsApp</button>
+<p class="bk__note">This opens WhatsApp with your answers. Please tap <b>Send</b> there.</p>
+</form></div></section></main>
+<script>(function(){{var E={json.dumps(GFORM_ENTRIES)},F="{GFORM_ID}",f=document.getElementById('bkForm');
+f.addEventListener('submit',function(e){{e.preventDefault();var d=new FormData(f),g=function(k){{return (d.get(k)||'').trim()}},h=d.getAll('help');
+if(!g('name')||!g('age')||!g('city')||!g('phone')||!h.length||!g('type')){{document.getElementById('bkErr').hidden=false;return}}
+var m='*New free session booking*\\n\\nName: '+g('name')+'\\nAge: '+g('age')+'\\nCity/Country: '+g('city')+'\\nWhatsApp: '+g('phone')+(g('email')?'\\nEmail: '+g('email'):'')+'\\nHelp with: '+h.join(', ')+(g('more')?'\\nMore: '+g('more'):'')+'\\nSession: '+g('type')+(g('lang')?'\\nLanguage: '+g('lang'):'')+(g('when')?'\\nPreferred time: '+g('when'):'')+'\\n\\n(Sent from siddharthkhobragade.com)';
+try{{if(Object.keys(E).length){{var p=new URLSearchParams();Object.keys(E).forEach(function(k){{if(k==='help')h.forEach(function(v){{p.append(E[k],v)}});else if(g(k))p.append(E[k],g(k))}});
+fetch('https://docs.google.com/forms/d/e/'+F+'/formResponse',{{method:'POST',mode:'no-cors',body:p}})}}}}catch(x){{}}
+location.href='https://wa.me/919371335588?text='+encodeURIComponent(m);}});}})();</script>'''
+_page = _bk[:_a] + _form + _bk[_b+len('</main>'):]
+_page = re.sub(r'<title>.*?</title>', '<title>Book a Free Session | Siddharth Khobragade</title>', _page, count=1, flags=re.S)
+_page = re.sub(r'(<link rel="canonical" href=")[^"]*', r'\1https://www.siddharthkhobragade.com/book.html', _page, count=1)
+_page = re.sub(r'(<meta name="description" content=")[^"]*', r'\1Book your free first session with Siddharth Khobragade, mind coach. Fill a short form and send it on WhatsApp.', _page, count=1)
+open(os.path.join(OUT, 'book.html'), 'w', encoding='utf-8').write(_page)

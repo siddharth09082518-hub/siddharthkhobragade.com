@@ -20,7 +20,7 @@
   window.addEventListener("scroll", function () { if (!hover.matches) close(); }, { passive: true });
 })();
 (function () {
-  var WA_URL = "https://wa.me/919371335588?text=Hello%20Siddharth%20Sir!%20%F0%9F%91%8B%0A%0AI%20visited%20your%20website%20and%20felt%20interested%20in%20learning%20more%20about%20how%20you%20can%20help%20me%20overcome%20my%20challenges%20and%20improve%20my%20life.%0A%0ACould%20you%20please%20guide%20me%20and%20let%20me%20know%20how%20I%20can%20get%20started%3F%0A%0ALooking%20forward%20to%20connecting%20with%20you.%20%F0%9F%99%8F";
+  var WA_URL = "book.html";
   document.querySelectorAll(".js-wa, .x-wa").forEach(function (link) { link.href = WA_URL; link.target = "_blank"; link.rel = "noopener"; });
   if (document.querySelector(".x-wa")) return;
   var a = document.createElement("a");
