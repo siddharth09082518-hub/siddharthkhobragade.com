@@ -178,7 +178,16 @@ if VIDEOS:
     main = ('<main id="main"><section class="x-section x-section--tight"><div class="x-wrap"><div class="x-head x-head--center"><p class="x-eyebrow">Videos</p><h1>Mind is Everything on YouTube</h1>'
             '<p class="x-lede">Simple Hindi and Hinglish videos on psychology, habits and the mind. Tap any video to play it here.</p>'
             f'<p><a class="x-btn x-btn--yt x-btn--lg" href="{VIDEOS["channel"]}" target="_blank" rel="noopener">▶ Subscribe on YouTube</a></p></div></div></section>'
-            + videos_section(None, heading=False) + '</main>')
+            + videos_section(None, heading=False)
+            + '<section class="x-section"><div class="x-wrap x-prose" style="max-width:820px">'
+              '<h2>About the Mind is Everything channel</h2>'
+              '<p>Mind is Everything is my YouTube channel, where I explain how your mind works in simple Hindi and Hinglish. In 24+ years of working with people of all ages, I have seen the same struggles again and again: overthinking at night, exam fear, low confidence, habits that refuse to go, and the feeling of being stuck. These short videos take one such problem at a time and show you why it happens and what you can do about it today.</p>'
+              '<h3>What you will find here</h3>'
+              '<p><b>Psychology facts</b> that explain everyday behaviour, like why we love fresh starts on the 1st of the month or why being alone sometimes feels good. <b>Exam and study help</b> for students who feel nervous, forget answers or cannot focus. <b>Habit and mindset videos</b> on procrastination, motivation and self-talk. <b>Calm-mind practices</b> such as simple breathing and relaxation exercises you can do in a few minutes.</p>'
+              '<h3>How to get the most from the videos</h3>'
+              '<p>Pick one video that matches what you are going through right now. Watch it once, then try the small exercise or idea it suggests for a few days. Small changes, repeated daily, change the mind far more than big promises. If a topic feels heavier, read the matching article on the <a href="blog.html">blog</a>, or <a href="book.html">book a free session</a> to talk it through with me.</p>'
+              '<p>New videos are added regularly. <a href="' + VIDEOS["channel"] + '" target="_blank" rel="noopener">Subscribe on YouTube</a> so you do not miss them.</p>'
+              '</div></section></main>')
     vp = vb[:a] + main + vb[b+len('</main>'):]
     vp = re.sub(r'<title>.*?</title>', '<title>Videos | Mind is Everything – Siddharth Khobragade</title>', vp, count=1, flags=re.S)
     vp = re.sub(r'<meta name="description" content="[^"]*"', '<meta name="description" content="Watch short Hindi and Hinglish videos on psychology, habits and the mind by Mind Coach Siddharth Khobragade."', vp, count=1)
