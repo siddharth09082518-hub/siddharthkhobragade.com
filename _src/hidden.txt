@@ -1,0 +1,40 @@
+# Posts kept online but hidden from Google (noindex), the blog list, the homepage and sitemap.xml.
+# Reason: AdSense "low value content" fix (6 Dec 2026) — keep the site focused on mind, study and wellbeing.
+# One slug per line. world-news-brief-* pages are always hidden automatically.
+# Money / earning / finance
+12-real-ways-to-earn-money-online-india.html
+50-30-20-budget-rule-indian-salaries.html
+7-simple-money-habits-salary.html
+career-change-without-quitting-your-job-india.html
+degree-not-enough-skills-portfolio-2026.html
+emergency-fund-india-how-much-where.html
+first-freelance-portfolio-three-sample-projects.html
+freelancing-for-beginners-fiverr-upwork-india.html
+how-to-get-out-of-debt-india.html
+how-to-sell-ebooks-pdfs-online-india.html
+silent-money-leaks-in-your-salary.html
+sinking-funds-irregular-expenses-india.html
+sip-etf-basics-for-beginners-india.html
+start-faceless-youtube-channel-india.html
+start-freelancing-india-30-day-plan.html
+# Jobs
+latest-government-jobs-india.html
+private-hiring-drives-job-fairs-india.html
+prepare-government-exam-while-working.html
+# General AI / tech
+7-practical-ai-uses-everyday-india-2026.html
+ai-voice-cloning-scams-india-how-to-verify.html
+chatgpt-claude-gemini-beginners-guide.html
+free-ai-tools-every-indian-should-use.html
+is-ai-taking-jobs-what-to-learn.html
+use-ai-to-save-2-hours-a-day.html
+# Food / travel / movies / games / trends
+basmati-rice-types-benefits-cooking.html
+healthy-maharashtrian-breakfasts.html
+budget-weekend-trip-pune-mumbai.html
+peaceful-spiritual-places-maharashtra.html
+chaityabhoomi-ambedkar-places-to-visit.html
+feel-good-movies-series-to-watch-india.html
+films-that-teach-life-lessons.html
+free-puzzle-strategy-games-for-focus.html
+what-makes-something-go-viral.html

@@ -49,6 +49,13 @@ for m in re.finditer(r'<article class="x-card[^"]*" data-cat="([^"]+)">(.*?)</ar
         date=date.group(1) if date else '2026-11-20', mins=max(2, round(words/220))))
 posts.sort(key=lambda p: p['date'], reverse=True)
 
+# ---------- hidden posts (AdSense focus fix, 6 Dec 2026): page stays live, but noindex + not listed ----------
+_hf = os.path.join(SRC, 'hidden.txt')
+HIDDEN = {l.strip() for l in open(_hf, encoding='utf-8') if l.strip() and not l.startswith('#')} if os.path.exists(_hf) else set()
+def is_hidden(href): return href in HIDDEN or href.startswith('world-news-brief')
+all_posts = posts
+posts = [p for p in all_posts if not is_hidden(p['href'])]
+
 def fmt_date(d):
     y, m, dd = d.split('-'); mon = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split()[int(m)-1]
     return f'{int(dd)} {mon} {y}'
@@ -261,7 +268,8 @@ def convert_post(p):
            '{{FAQ}}': faq, '{{SOURCES}}': srcs, '{{RELATED}}': ''.join(card(q) for q in rel),
            '{{CANONICAL}}': 'https://www.siddharthkhobragade.com/' + p['href']}
     for k, v in rep.items(): out = out.replace(k, v)
-    out = out.replace('<!-- AUTHOR BOX -->', amz_box(p['hub']) + '\n          <!-- AUTHOR BOX -->', 1)
+    if p['hub'] in ('mind', 'study') and not is_hidden(p['href']):  # Amazon box only where it fits
+        out = out.replace('<!-- AUTHOR BOX -->', amz_box(p['hub']) + '\n          <!-- AUTHOR BOX -->', 1)
     if not tk_html: out = re.sub(r'\s*<div class="x-takeaways">.*?</div>', '', out, count=1, flags=re.S)
     if not faq: out = re.sub(r'\s*<section id="faq".*?</section>', '', out, count=1, flags=re.S)
     if not srcs: out = re.sub(r'\s*<section id="sources".*?</section>', '', out, count=1, flags=re.S)
@@ -310,9 +318,11 @@ def convert_post(p):
 
 n = 0
 only = [a for a in sys.argv[3:] if a.endswith('.html')]
-for p in posts:
+for p in all_posts:
     if only and p['href'] not in only: continue
     o = convert_post(p)
+    if o and is_hidden(p['href']):
+        o = o.replace('<head>', '<head>\n<meta name="robots" content="noindex,follow" />', 1)
     if o:
         open(os.path.join(OUT, p['href']), 'w', encoding='utf-8').write(o); n += 1
 
@@ -373,30 +383,29 @@ for f in glob.glob(os.path.join(OUT, '*.html')):
     t = open(f, encoding='utf-8').read(); o = t
     if 'adsbygoogle.js' not in t:
         t = t.replace('</head>', ADS + '\n</head>', 1)
-    if 'BlogPosting' in t and 'x-amz' not in t and '</article>' in t:
+    if False and 'BlogPosting' in t and 'x-amz' not in t and '</article>' in t:  # disabled 6 Dec 2026
         title = (re.search(r'<title>(.*?)</title>', t, re.S) or [None, ''])[1].lower()
         hub = next((h for h, w in HUBWORDS if any(x.strip() and x in ' ' + title for x in w.split(' '))), 'life')
         t = t.replace('</article>', amz_box(hub) + '</article>', 1)
     if t != o:
         open(f, 'w', encoding='utf-8').write(t)
 
-# ---------- Amazon picks on homepage and Blog page ----------
-AMZ['home'] = [('Bestselling self-help books','self help books bestseller'),('Study planners for students','study planner for students'),
-               ('Personal finance books (India)','personal finance books india'),('Beginner books on AI & ChatGPT','artificial intelligence books for beginners')]
-for name in ('index.html', 'blog.html'):
-    f = os.path.join(OUT, name); t = open(f, encoding='utf-8').read()
-    if 'x-amz' not in t and '<footer class="x-footer">' in t:
-        box = '<section class="x-amz-sec" style="padding:8px 0 40px"><div class="x-wrap">' + amz_box('home') + '</div></section>'
-        t = t.replace('<footer class="x-footer">', box + '<footer class="x-footer">', 1)
-        open(f, 'w', encoding='utf-8').write(t)
+# (Amazon boxes on homepage and Blog page removed 6 Dec 2026 - AdSense fix)
 
-# ---------- Infolinks (pid 3450245) on every page ----------
-INFOLINKS = ('<script type="text/javascript">var infolinks_pid = 3450245; var infolinks_wsid = 0;</script>'
-             '<script type="text/javascript" src="https://resources.infolinks.com/js/infolinks_main.js"></script>')
+# ---------- Infolinks REMOVED (6 Dec 2026): no second ad network while AdSense reviews the site ----------
+_IL = re.compile(r'<script type="text/javascript">var infolinks_pid = \d+; var infolinks_wsid = \d+;</script><script type="text/javascript" src="https://resources.infolinks.com/js/infolinks_main.js"></script>\n?')
 for f in glob.glob(os.path.join(OUT, '*.html')):
     t = open(f, encoding='utf-8').read()
-    if 'infolinks_pid' not in t and '</body>' in t:
-        open(f, 'w', encoding='utf-8').write(t.replace('</body>', INFOLINKS + '\n</body>', 1))
+    if 'infolinks' in t:
+        open(f, 'w', encoding='utf-8').write(_IL.sub('', t))
+
+# ---------- sitemap.xml: drop hidden posts ----------
+_sm = os.path.join(OUT, 'sitemap.xml')
+if os.path.exists(_sm) and not PREVIEW:
+    t = open(_sm, encoding='utf-8').read()
+    n2 = re.sub(r'\s*<url>\s*<loc>https://www\.siddharthkhobragade\.com/([^<]+)</loc>.*?</url>',
+                lambda m: '' if is_hidden(m.group(1)) else m.group(0), t, flags=re.S)
+    if n2 != t: open(_sm, 'w', encoding='utf-8').write(n2)
 
 # ---------- "Watch on my YouTube channel" box on every post (videos from _src/videos.json) ----------
 try:
@@ -417,9 +426,10 @@ def yt_box(slug):
             f'<a class="x-yt__sub" href="{_V["channel"]}" target="_blank" rel="noopener">Subscribe on YouTube</a></aside>')
 for f in glob.glob(os.path.join(OUT, '*.html')):
     t = open(f, encoding='utf-8').read()
-    if 'BlogPosting' in t and 'x-yt"' not in t and '<aside class="x-amz"' in t:
+    if 'BlogPosting' in t and 'x-yt"' not in t and ('<aside class="x-amz"' in t or '<!-- AUTHOR BOX -->' in t):
         slug = os.path.basename(f)[:-5]
-        t = t.replace('<aside class="x-amz"', yt_box(slug) + '<aside class="x-amz"', 1)
+        anchor = '<aside class="x-amz"' if '<aside class="x-amz"' in t else '<!-- AUTHOR BOX -->'
+        t = t.replace(anchor, yt_box(slug) + anchor, 1)
         open(f, 'w', encoding='utf-8').write(t)
 
 # ---------- dates shown as "4 Dec 2026" everywhere ----------
@@ -470,3 +480,38 @@ _page = re.sub(r'<title>.*?</title>', '<title>Book a Free Session | Siddharth Kh
 _page = re.sub(r'(<link rel="canonical" href=")[^"]*', r'\1https://www.siddharthkhobragade.com/book.html', _page, count=1)
 _page = re.sub(r'(<meta name="description" content=")[^"]*', r'\1Book your free first session with Siddharth Khobragade, mind coach. Fill a short form and send it on WhatsApp.', _page, count=1)
 open(os.path.join(OUT, 'book.html'), 'w', encoding='utf-8').write(_page)
+
+
+# ---------- about.html (built from the blog page shell; facts only from existing site pages) ----------
+_ab = open(os.path.join(OUT, 'blog.html'), encoding='utf-8').read()
+_a = _ab.find('<main id="main">'); _b = _ab.find('</main>')
+_about = """<main id="main"><section class="x-section"><div class="x-wrap x-prose" style="max-width:820px">
+<p class="x-eyebrow">About me</p>
+<h1>Hi, I'm Siddharth Khobragade</h1>
+<p class="x-lede">I'm a mind coach, hypnotherapist, NLP trainer and author. For more than 24 years I've helped people of all ages, from young children to the elderly, deal with stress, anxiety, fear, unwanted habits and self-doubt.</p>
+<figure class="x-subfig"><img src="therapy-session-hero.webp" alt="A hypnotherapy session in a calm room" loading="lazy" width="1200" height="675" /></figure>
+<h2>What I do</h2>
+<p>My work brings together hypnotherapy and NLP (Neuro-Linguistic Programming). Hypnotherapy helps change patterns at the subconscious level, where habits and fears actually live. NLP helps you notice how you think and react, and change it. I also teach self-hypnosis, simple breathing and relaxation tools, and smart study and memory techniques for students.</p>
+<p>The problems people bring to me most often are overthinking, anxiety and worry, exam fear, sleep trouble, habits like smoking or too much screen time, fears and phobias, and low confidence. You can read more on <a href="who-i-help.html">who I help</a> and <a href="how-i-help.html">how I help</a>.</p>
+<h2>Why I write this blog</h2>
+<p>Most people never get to sit with a coach. So I write about the same things I talk about in sessions: how the mind works, why we get stuck, and small, practical steps that actually help. I keep it simple and warm, the way I would explain it to a friend sitting across from me.</p>
+<p>The blog covers the mind and calm, study and memory, sleep, habits and the subconscious. My <a href="what-is-mind.html">What Is Mind?</a> series tells the story of the mind from the first cells to the human brain, and how hypnosis and NLP fit into it.</p>
+<h2>My books</h2>
+<p>I've written self-help workbooks and ebooks based on my sessions, including <em>The Nervous System Reset</em> (a 30-day self-hypnosis workbook), <em>21 Days to Reprogram Your Mind</em>, <em>The Manifestation Code</em>, <em>Older Than Language</em> (your survival brain, explained) and the <em>Smart Study</em> series for students. See them all on the <a href="books.html">books page</a>.</p>
+<h2>On YouTube</h2>
+<p>On my channel <em>Mind is Everything</em> I explain psychology and the mind in simple Hindi and Hinglish. <a href="videos.html">Watch the videos here</a>, or <a href="https://www.youtube.com/channel/UCk6VOlOoOu8FLUIPvDp2cVA" target="_blank" rel="noopener">subscribe on YouTube</a>.</p>
+<h2>How this site works</h2>
+<p>Articles on this site are for learning and general wellbeing. They are not medical advice. Hypnotherapy and NLP coaching support wellbeing and are not a substitute for medical or psychiatric care. If you are struggling with something serious, please see a doctor. Where I use stories in posts, they are composites of common experiences with names and details changed, and I say so in the post.</p>
+<p>Sources are linked at the end of each article. If you spot a mistake, please <a href="contact.html">tell me</a> and I'll fix it.</p>
+<h2>Let's talk</h2>
+<p>Your first session is free, online, and there's no pressure to continue. <a href="book.html">Book your free session</a> or reach me through the <a href="contact.html">contact page</a>. You can also find me on <a href="https://www.instagram.com/mindiseverything.official/" target="_blank" rel="noopener">Instagram</a>, <a href="https://www.facebook.com/mindiseverything.official" target="_blank" rel="noopener">Facebook</a> and <a href="https://www.linkedin.com/in/mindiseverythingofficial" target="_blank" rel="noopener">LinkedIn</a>.</p>
+<p><a class="x-btn x-btn--gold x-btn--lg" href="book.html">Book a free session</a></p>
+</div></section></main>"""
+_pg = _ab[:_a] + _about + _ab[_b+len('</main>'):]
+_pg = re.sub(r'<title>.*?</title>', '<title>About Siddharth Khobragade | Mind Coach, Hypnotherapist, NLP Trainer</title>', _pg, count=1, flags=re.S)
+_pg = re.sub(r'(<link rel="canonical" href=")[^"]*', r'\1https://www.siddharthkhobragade.com/about.html', _pg, count=1)
+_pg = re.sub(r'(<meta name="description" content=")[^"]*', r'\1Siddharth Khobragade is a mind coach, hypnotherapist, NLP trainer and author with 24+ years of helping people with stress, anxiety, exam fear, sleep and habits.', _pg, count=1)
+_pg = re.sub(r'(<meta property="og:title" content=")[^"]*', r'\1About Siddharth Khobragade', _pg, count=1)
+_pg = re.sub(r'(<meta property="og:description" content=")[^"]*', r'\1Mind coach, hypnotherapist, NLP trainer and author with 24+ years of experience.', _pg, count=1)
+_pg = re.sub(r'(<meta property="og:url" content=")[^"]*', r'\1https://www.siddharthkhobragade.com/about.html', _pg, count=1)
+open(os.path.join(OUT, 'about.html'), 'w', encoding='utf-8').write(_pg)
