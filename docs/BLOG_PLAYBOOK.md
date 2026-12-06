@@ -1,0 +1,152 @@
+# Blog Editorial & Publishing Playbook
+
+**Owner:** Siddharth Khobragade  
+**Site:** https://www.siddharthkhobragade.com  
+**Source repository:** `siddharth09082518-hub/siddharthkhobragade.com`  
+**Status:** Cumulative operating standard. This document supplements, and never weakens, `AGENTS.md`.
+
+This is the detailed editorial, production, quality-control and publishing standard for every blog article, daily article batch, and World News Brief published on the site. Read it together with the root `AGENTS.md`, the source templates, build script and the latest explicit owner instructions in the conversation. If instructions conflict, preserve the stricter safety, accuracy, image, publishing or owner requirement; do not silently remove an existing requirement.
+
+## 1. Owner's editorial purpose and voice
+
+- Write for ordinary readers who want clear, practical, trustworthy help. Use simple, warm, natural English that sounds like Siddharth explaining something usefully to a reader, not a textbook or an AI.
+- Prefer a relatable opening, a concrete situation, short and varied sentences, everyday examples, clear explanations and useful next steps. Use contractions where natural.
+- Avoid inflated claims, generic motivational filler, repeated rhetorical patterns, formulaic three-item lists, excessive em dashes and stock AI phrases such as “delve”, “unlock”, “game-changer”, “in today's fast-paced world” and “In conclusion”.
+- Do not invent a first-person experience, client story, testimonial, quotation or professional credential. Never imply a composite or illustrative story is a real client. Where a composite story is useful, include the exact disclosure required in `AGENTS.md`.
+- Run the Human Prose Editor and Human Writing steps when those tools are available. Treat them as language editing, not fact-checking. Compare the edited version against the source draft and restore any changed fact, figure, date, URL, heading, image URL, image credit, safety qualification or required literal `PROMPT:` line. Never introduce deliberate spelling or grammar errors.
+- The owner's professional experience may be stated only accurately and in context. Never mention his day job or employer.
+
+## 2. Article length, structure and usefulness
+
+- Standard evergreen article length: **1,200–1,800 words**, unless the owner explicitly sets a different length or the format is a short news brief.
+- Each article must answer a clear reader question or need. Avoid padding to hit a word count.
+- Use a clear H1 title, an informative opening, logically ordered H2/H3 sections, useful examples or steps, a concise conclusion/action point, a FAQ of **3–5 genuinely useful questions**, and a sources section.
+- Use descriptive headings. Do not use headings as keyword dumps or repeat the same point under multiple headings.
+- Add relevant internal links naturally. Use the approved book links in `AGENTS.md` only where they genuinely fit; do not force a sales box into an unrelated article.
+- For a daily batch, maintain the owner's established 14-category rotation and do not repeat article titles:
+  1. Free Study Zone
+  2. Health & Mind
+  3. AI & Technology
+  4. Free AI Prompts
+  5. Make Money Online
+  6. Personal Finance
+  7. Manifestation
+  8. Education & Careers
+  9. Sports
+  10. Movies & OTT
+  11. Games
+  12. Viral Trends
+  13. Travel & Spirituality
+  14. Food & Recipes
+- The daily blog task's established batch size is five separate posts per run. Keep category order and rotation state consistent with the current editorial workflow; do not restart or skip the sequence merely for convenience.
+
+## 3. Typography, readability and spacing
+
+- Follow the site's current design tokens and typography in `_design/site.css`; do not introduce ad hoc styles or redesign the site while publishing content.
+- Current article body baseline in the design system is approximately **18.5px** with **1.75** prose line-height. Keep body text comfortable and readable on desktop and mobile.
+- Article H1/H2/H3 hierarchy must be visibly distinct, bold/clear enough to scan, and consistent with the site's display type. Do not reduce headings to small, ordinary-looking body text.
+- Use readable paragraph widths and normal paragraph spacing. Avoid both compressed walls of text and excessive blank gaps.
+- **Spacing correction (owner feedback, 3 Dec 2026):** remove the conspicuously large vertical gaps that appeared between the end of a paragraph and the next subtitle/section. Keep a consistent, compact relationship between paragraph endings, the next heading and its image. Do not insert repeated blank paragraphs, multiple <br> tags, empty wrappers or arbitrary margins to create space.
+- Lists, callouts, captions, FAQs and source lists must use consistent spacing and not create large unexplained gaps at the end of an article.
+- Check actual rendered desktop and mobile article pages. A CSS declaration alone is not proof that the rendered typography is correct. Inspect the first screen, a middle section, consecutive paragraph/heading transitions, FAQ and final sources/closing section.
+
+## 4. Article photography — mandatory, section by section
+
+**Every major article subtitle/section heading must have its own unique, sharp, relevant, credited photograph immediately below that heading. This is mandatory, not optional.** This is also stated in `AGENTS.md`.
+
+- Place the image directly after the major section heading and before that section's explanatory paragraph or list. Do not place all images at the top, group them at the end, or use one generic image to represent several unrelated sections.
+- Every major section must have a distinct image asset. Do not reuse the same photo within an article, across multiple major headings, or across posts in the same batch unless the owner explicitly approves a justified exception.
+- Choose a photograph that illustrates that specific heading's subject, not merely a vaguely related stock image. Avoid generic filler, decorative imagery, irrelevant portraits and images that misrepresent the article.
+- Images must be sharp, sufficiently large for the display size, correctly oriented, well-composed and free of watermarks, visible artefacts, broken crops and distracting text. Check the actual image, not just its filename or search-result thumbnail.
+- Use only the allowed free image sources listed in `AGENTS.md`: Pexels, Unsplash, Pixabay or Wikimedia Commons, subject to their applicable licences and attribution requirements. Do not use movie posters, film stills, logos or news-agency photographs.
+- Every image needs a visible credit in its adjacent `figcaption.x-credit`, identifying the photographer/creator and source page. Where the licence requires additional wording, include it. Do not invent a photographer name or credit a platform as the photographer.
+- For Wikimedia Commons, open the actual `commons.wikimedia.org/wiki/File:...` file page. Verify that the file exists, inspect its licence, author and attribution terms, and copy the actual original/usable file URL from that page. Do not guess filenames, construct direct upload URLs, rely on an unverified thumbnail, or assume a similarly named file exists.
+- For Pexels, Unsplash and Pixabay, verify the actual photo page, photographer/creator, download image URL and current availability. Preserve the source-page link for attribution/audit. For Pexels image delivery, apply the site's established optimisation query where appropriate: `?auto=compress&cs=tinysrgb&w=1280`.
+- Give each image meaningful, concise alt text describing the actual visible content and its relevance. Do not keyword-stuff alt text or claim that a generic image depicts a named real person.
+- Verify every image URL returns a real image and that the image loads in the built page. A valid HTML `<img>` element or successful build does not prove that the remote image is available.
+- The article hero/social preview image (`og:image`) must also be relevant, sharp and verified. It does not replace the individual image required immediately below each major section heading.
+- Use the existing source markup pattern: `<figure class="x-subfig"><img ...><figcaption class="x-credit">Photo: ...</figcaption></figure>`.
+- If a section cannot be given a suitable verified image, do not quietly omit the image or substitute a repeated generic photo. Find a suitable licensed image before publishing.
+
+## 5. Research, source verification and factual accuracy
+
+- Research claims before writing, especially current events, public policy, health, finance, technology, products, statistics, dates, jobs and legal or regulatory matters.
+- Use primary sources first where possible: official government/agency pages, original research, company documentation, official releases and direct datasets. Use reputable independent reporting for context and cross-checking.
+- Standard evergreen posts require **at least five trustworthy, directly relevant source links** (owner instruction, 4 Dec 2026). Five weak, repetitive or unrelated links do not satisfy this requirement.
+- For current or time-sensitive information, confirm the publication/update date and that the source is current for the article's stated date. Do not use an old evergreen source to support a claim about a new event.
+- Open and inspect the cited pages. Ensure each link supports the nearby claim. Do not cite a search-result snippet as though it were a checked primary source.
+- Never fabricate quotes, citations, URLs, studies, statistics, prices, policy details, product availability, dates, job vacancies or expert consensus. If a fact cannot be verified, qualify it clearly or omit it.
+- Distinguish established evidence, expert opinion, reported claims and the author's practical suggestion. Do not present correlation as causation.
+- News briefs must be neutral, factual and based on multiple reliable sources. Clearly distinguish confirmed facts from allegations, estimates and developing reports. Correctly attribute contested claims.
+
+## 6. SEO, metadata and structured data
+
+Every post must have:
+- A unique, useful SEO title and a concise meta description that accurately represents the page.
+- A clean, readable lowercase URL slug, a correct canonical URL and appropriate Open Graph/Twitter metadata.
+- A relevant, verified hero image URL for social previews.
+- Valid JSON-LD appropriate to the page, normally `BlogPosting` with accurate headline, description, author, publisher, datePublished, dateModified when appropriate, image and mainEntityOfPage. Add FAQPage only when the visible page contains the same FAQ content and current search-engine guidance permits it.
+- A correct published date. Never invent or backdate publication dates.
+- Natural use of the main topic and related terms in the title, introduction, headings and body. Avoid keyword stuffing, repetitive exact-match phrases and misleading clickbait.
+- Useful internal links and descriptive anchor text. External links should point to the source itself, not a tracking or search redirect.
+- A corresponding blog card in `_src/blog.html` and sitemap entry, with matching title, category, date, URL and relevant card image.
+
+Validate JSON-LD syntax and check that metadata and structured data match the visible article. Do not put fabricated reviews, ratings, author credentials or unsupported schema properties into structured data.
+
+## 7. Safety and sensitive topics
+
+- Health content is educational, not diagnosis or treatment. Do not promise cures, guaranteed outcomes or substitute hypnotherapy, coaching or self-help for medical care. For serious, persistent or urgent symptoms, advise appropriate qualified medical help. Do not make unsupported medical claims.
+- Finance content must include the exact disclaimer: **“This is education, not financial advice.”** Do not present risky investments as guaranteed returns or personalised financial advice.
+- Jobs posts may list only vacancies confirmed on the employer's official website. Include the official application link and `Last updated: <date>` at the top. Do not invent deadlines or openings.
+- Respect privacy, copyright, defamation and the dignity of people described. Do not identify private individuals, publish private details, or present unverified allegations as fact.
+- For news and conflict coverage, use restrained, non-sensational language and follow platform safety rules. Avoid graphic imagery and unnecessary harmful detail.
+- Disclose affiliate relationships and follow the Amazon link requirements in `AGENTS.md`. Do not make deceptive endorsements or imply that an affiliate link changes an independent recommendation.
+
+## 8. Draft workflow and Google Docs
+
+1. Draft the complete article and verify facts, links, SEO, safety and images before publication.
+2. Run Human Prose Editor / Human Writing where available, then re-check factual integrity and required literal strings.
+3. Save each final, publication-ready draft as a **Google Doc** in the Google Drive folder **Blog Drafts**, when the Google Drive connector is available. Keep the document title identifiable by article title and date.
+4. Confirm the Google Doc was actually created in the correct folder; do not report a save based on an attempted action alone.
+5. If Google Drive is unavailable or the save fails, continue with the authorised publishing workflow and explicitly report that the Drive copy was skipped or failed. Never claim a Google Doc exists unless verified.
+
+## 9. Repository source-of-truth and build workflow
+
+- Read root `AGENTS.md` before editing. It contains the current site architecture and operational rules; this playbook is the detailed editorial companion.
+- The redesigned site's generated root `blog.html`, `index.html` and root post pages must not be edited by hand. Edit `_src/blog.html`, `_src/<slug>.html` and the appropriate `_design/` source/template only when the change requires it.
+- Use an existing `_src/<slug>.html` article as the source-format template. Update its head metadata, article body, image figures and credits, FAQs and sources.
+- Add each post card at the top of the appropriate location in `_src/blog.html`, preserving category keys and the established card markup. Add the canonical post URL to `sitemap.xml`.
+- Run the documented build command: `python3 tools/build_site.py . .`. Review the build output and generated files. Do not publish a partial batch while claiming the full batch is complete.
+- Check generated pages for broken paths, missing assets, duplicate titles/slugs, wrong category/date, malformed HTML, bad image references and mismatched metadata. Keep unrelated design and legal pages untouched unless the owner asks for those changes.
+- The YouTube discovery/update procedure, WhatsApp number, book URLs, Amazon tag and other site-wide invariants are maintained in `AGENTS.md`; follow them exactly.
+
+## 10. Deployment and live-page verification
+
+- Follow the authorised publishing route in `AGENTS.md`. The owner's 4 Dec 2026 instruction is that daily publishing work is committed and pushed directly to `main`; the owner does not review pull requests for routine daily posts.
+- A successful commit, push, workflow run or generated build is **not** proof that the public page is live or visually correct.
+- After pushing, inspect the exact GitHub Actions build and Pages deployment runs for the pushed commit. Confirm successful completion, not merely that a run was queued or in progress.
+- Fetch the live canonical article URL and blog listing after deployment. Confirm the response is the new version, the page title/content/card are present and the canonical URL is correct.
+- Visually inspect the live article on desktop and mobile. Verify typography, heading hierarchy, paragraph-to-heading spacing, every major-section image immediately below its heading, sharpness, crop, credit, alt text, FAQ, sources and page ending. Test image loading, not just HTML references.
+- Check the live blog listing and sitemap. Ensure the new article appears in the correct category and recent-post position, and that no existing article or unrelated page has disappeared.
+- If the live page cannot be fetched or visually checked, state exactly which checks passed and which remain unverified. Never say “live”, “published successfully” or “complete” solely because code was committed or a workflow succeeded.
+- If a defect is found, fix the source, rebuild, deploy and repeat live verification. Report the exact remaining blocker honestly; do not substitute excuses or premature completion claims.
+
+## 11. Final pre-publication checklist
+
+- [ ] Correct article, title, category, date, slug and word count.
+- [ ] Warm, plain, human voice; human-editing step completed where available.
+- [ ] Claims and dates verified against opened, trustworthy sources; at least five relevant links for evergreen posts.
+- [ ] Safety qualifications and required disclaimers present.
+- [ ] SEO title, description, canonical, social metadata and matching JSON-LD checked.
+- [ ] Every major subtitle has its own unique, sharp, relevant, licensed photograph immediately below it.
+- [ ] Every photograph has verified availability, useful alt text and a correct visible photographer/source credit.
+- [ ] Typography and paragraph/heading spacing checked at the beginning, middle and end on desktop and mobile.
+- [ ] FAQ, sources, internal links and book/affiliate links checked.
+- [ ] Google Doc saved in Blog Drafts and verified, or the skip/failure recorded.
+- [ ] Source files, blog card and sitemap updated; build completed and generated output inspected.
+- [ ] Deployment run for the exact commit succeeded.
+- [ ] Live article, blog listing, images and mobile/desktop rendering verified; unverified items explicitly disclosed.
+
+## 12. Revision history
+
+- **2026-12-06 — Initial cumulative playbook and audit alignment.** Created this detailed editorial companion because the repository did not contain the referenced `docs/BLOG_PLAYBOOK.md`. Consolidated existing owner rules from `AGENTS.md` (including the 1,200–1,800 word standard, FAQ of 3–5 questions, five trusted source links added 4 Dec 2026, human-editing workflow, Google Docs draft-saving, safety rules, image-source restrictions, YouTube update procedure and direct-to-main daily publishing instruction). Added explicit, non-optional section-by-section image placement and uniqueness checks; documented the owner's 3 Dec 2026 correction about excessive paragraph-to-subtitle spacing; and strengthened the distinction between a successful build/deployment and verified live visual output. No existing requirement is removed or relaxed.
