@@ -11,6 +11,12 @@ The live site uses a NerdWallet-style design built by a script. The live `blog.h
 - Deleting a post (e.g. world-news-brief older than 7 days): delete `_src/<slug>.html`, its card in `_src/blog.html`, the root `<slug>.html` and its sitemap entry, then rebuild.
 - Other root pages (who-i-help, how-i-help, books, music, contact, free-session, privacy, jobs pages not in `_src`, etc.) are still hand-edited as before.
 
+## Blog editorial playbook (mandatory)
+
+Read `docs/BLOG_PLAYBOOK.md` together with this file before writing, editing, reviewing or publishing any blog post. The playbook is the detailed cumulative editorial, photography, SEO, research, safety, draft-saving, build and live-verification standard; this file remains the operational site guide. Neither document overrides or weakens the other.
+
+**Mandatory section photography rule:** every major article subtitle/section heading must have its own unique, sharp, relevant, credited photograph immediately below that heading. Do not reuse one image for multiple major sections or omit a section image. Verify the actual image, source page, licence, photographer credit and live loading. For Wikimedia Commons, open the actual Commons file page and verify the file and licence before using it. The article hero image does not replace these section images.
+
 ## How a blog post is made
 1. Work inside `_src/`. Copy an existing post there as the template, e.g. `_src/how-to-study-smart-not-long.html`, and change only the content (old format is fine — the build script converts it).
 2. File name: short lowercase slug, e.g. `exam-stress-tips-for-parents.html`.
