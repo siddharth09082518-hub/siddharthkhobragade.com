@@ -77,3 +77,7 @@ No Kindle links. Amazon paperback links are fine.
 - Do not change site design, nav, index.html, books.html or legal pages unless asked.
 - Do not delete existing posts. Do not add phone numbers (the WhatsApp button already handles contact).
 - Owner's decision (4 Dec 2026, in chat: "I will not do it... do it by yourself"): the owner does not review pull requests. Publishing tasks commit and push directly to main (news briefs and jobs refresh paused since 6 Dec 2026). Claude audits the live site afterwards.
+
+
+## Detailed blog playbook (mandatory)
+Before drafting, editing, illustrating, or publishing any blog post, read `docs/BLOG_PLAYBOOK.md` in full. It is the detailed, cumulative standard for article structure, typography, human voice, SEO, source verification, safety, Google Docs drafts, image sourcing and placement, build, deployment and live-page QA. **Every major article subtitle (`<h3 class="x-sec">`) must have its own unique, sharp, relevant, credited still photograph immediately below the heading.** Pexels is the preferred source for these section photographs. A hero image does not satisfy this requirement. Do not treat a successful build or deployment as proof of visual correctness. Update this playbook and this file whenever the owner gives a new blog instruction; add a dated revision-history entry.
