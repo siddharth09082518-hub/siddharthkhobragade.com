@@ -54,6 +54,9 @@ Tracking tag: `siddharthkhob-21` (account: Sangha Global Dynamics). The build sc
 ## WhatsApp number (owner's rule, 6 Dec 2026, confirmed)
 - The ONLY WhatsApp number for the site is 91 9152335588 (wa.me/919152335588). It works. Never change it to 9371335588 or any other number unless the owner asks in chat. Booking buttons go to book.html.
 
+## Logo (owner's rule, 19 Dec 2026)
+- Keep avatar.jpg as the original logo (restored 19-12-2026). Never replace the site logo unless the owner asks in chat.
+
 ## YouTube (owner's rule, every daily run)
 - Channel: https://www.youtube.com/channel/UCk6VOlOoOu8FLUIPvDp2cVA
 - Every day, check the channel (its Videos and Shorts tabs, or https://www.youtube.com/feeds/videos.xml?channel_id=UCk6VOlOoOu8FLUIPvDp2cVA) for videos not yet in `_src/videos.json`. Add each new one at the TOP of the "videos" list as ["VIDEO_ID", "exact title", "long" or "short"], then rebuild. The build puts them on videos.html, the homepage and a "Watch on my YouTube channel" box in every post automatically.
