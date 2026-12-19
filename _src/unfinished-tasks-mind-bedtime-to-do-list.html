@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="en">
+  <head>
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<meta name="application-name" content="Siddharth Khobragade" />
+<meta property="og:site_name" content="Siddharth Khobragade – Mind Coach" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Why Unfinished Tasks Keep You Awake: The Zeigarnik Effect and a 5-Minute Bedtime Fix | Siddharth Khobragade</title>
+    <meta name="description" content="Why do unfinished tasks replay at bedtime? What the Zeigarnik effect research really shows, what a sleep-lab study found about to-do lists, and a 5-minute habit to try." />
+    <link rel="canonical" href="https://www.siddharthkhobragade.com/unfinished-tasks-mind-bedtime-to-do-list.html" />
+    <link rel="apple-touch-icon" href="avatar.jpg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Why Unfinished Tasks Keep You Awake: The Zeigarnik Effect and a 5-Minute Bedtime Fix" />
+    <meta property="og:description" content="Why do unfinished tasks replay at bedtime? What the Zeigarnik effect research really shows, what a sleep-lab study found about to-do lists, and a 5-minute habit to try." />
+    <meta property="og:url" content="https://www.siddharthkhobragade.com/unfinished-tasks-mind-bedtime-to-do-list.html" />
+    <meta property="og:image" content="https://images.pexels.com/photos/4132327/pexels-photo-4132327.jpeg?auto=compress&cs=tinysrgb&w=1280" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:site" content="@MindIsEvrythng" />
+    <meta name="twitter:title" content="Why Unfinished Tasks Keep You Awake: The Zeigarnik Effect and a 5-Minute Bedtime Fix" />
+    <meta name="twitter:description" content="Why do unfinished tasks replay at bedtime? What the Zeigarnik effect research really shows, what a sleep-lab study found about to-do lists, and a 5-minute habit to try." />
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Why Unfinished Tasks Keep You Awake: The Zeigarnik Effect and a 5-Minute Bedtime Fix", "description": "Why do unfinished tasks replay at bedtime? What the Zeigarnik effect research really shows, what a sleep-lab study found about to-do lists, and a 5-minute habit to try.", "image": "https://images.pexels.com/photos/4132327/pexels-photo-4132327.jpeg?auto=compress&cs=tinysrgb&w=1280", "datePublished": "2026-12-19", "author": {"@type": "Person", "name": "Siddharth Khobragade", "url": "https://www.siddharthkhobragade.com/"}, "publisher": {"@type": "Person", "name": "Siddharth Khobragade"}, "mainEntityOfPage": "https://www.siddharthkhobragade.com/unfinished-tasks-mind-bedtime-to-do-list.html"}</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap"
+    />
+    <link rel="stylesheet" href="hark.css" />
+    <link rel="stylesheet" href="hark-hero.css" />
+    <link rel="stylesheet" href="site-nav.css?v=5" />
+    <style>
+      /* Brand palette and type, set through the kit's tokens */
+      :root, :root[data-theme="light"], :root[data-theme="dark"] {
+        color-scheme: dark;
+        --x-navy: #0c1230;
+        --x-navy-deep: #080c22;
+        --x-navy-card: #141b3f;
+        --x-gold: #d8b66c;
+        --x-gold-soft: #e9d3a0;
+        --x-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+        --text-primary: #f3eee4;
+        --text-secondary: #b9bdd2;
+        --fill-primary: var(--x-gold);
+        --text-primary-on: var(--x-navy);
+        --fill-primary-on: var(--x-navy);
+        --fill-tertiary: var(--x-navy-card);
+        --stroke-primary: rgb(216 182 108 / 0.35);
+        --stroke-secondary: rgb(243 238 228 / 0.1);
+        --hover-wash: rgb(216 182 108 / 0.1);
+        --page-max: 1120px;
+        --type-title: 500 clamp(34px, 5vw, 52px)/1.1 var(--x-serif);
+        --type-heading: 600 clamp(22px, 2.2vw, 26px)/1.2 var(--x-serif);
+        --type-figure: 500 clamp(40px, 5vw, 56px)/1 var(--x-serif);
+        --type-numeral: 500 64px/1 var(--x-serif);
+      }
+      body { background: var(--x-navy); }
+      :focus-visible { outline-color: var(--x-gold); }
+
+      /* Sticky nav */
+      .x-nav {
+        position: fixed; inset: 0 0 auto 0; z-index: 30;
+        transition: background var(--dur-quick) ease, border-color var(--dur-quick) ease;
+        border-bottom: 1px solid transparent;
+      }
+      .x-nav.is-solid {
+        background: rgb(8 12 34 / 0.82);
+        -webkit-backdrop-filter: var(--hark-blur); backdrop-filter: var(--hark-blur);
+        border-bottom-color: var(--stroke-secondary);
+      }
+      .x-nav__in {
+        max-width: var(--page-max); margin: 0 auto; padding: 12px var(--gutter);
+        display: flex; align-items: center; gap: 24px;
+      }
+      .x-brand { font: 600 22px/1 var(--x-serif); color: var(--text-primary); text-decoration: none; letter-spacing: 0.01em; white-space: nowrap; display: inline-flex; align-items: center; min-height: var(--tap); }
+      .x-brand span { color: var(--x-gold); }
+      .x-brand { gap: 10px; }
+      .x-logo { width: 38px; height: 38px; border-radius: var(--r-s); object-fit: cover; flex: none; }
+      .x-logo--sm { width: 36px; height: 36px; }
+      .x-foot__line { display: flex; align-items: center; gap: 10px; }
+      .x-links { display: flex; gap: 4px; margin-left: auto; list-style: none; padding: 0; margin-block: 0; }
+      .x-links a {
+        display: flex; align-items: center; min-height: var(--tap); padding: 0 12px;
+        font: var(--type-label); color: var(--text-secondary); text-decoration: none; white-space: nowrap;
+      }
+      .x-links a:hover { color: var(--text-primary); }
+      .x-btn-gold {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        min-height: var(--tap); padding: 0 22px; border-radius: var(--r-pill);
+        background: var(--x-gold); color: var(--x-navy); font: var(--type-body-strong);
+        text-decoration: none; white-space: nowrap;
+        transition: background var(--dur-quick) ease, transform var(--dur-quick) ease;
+      }
+      .x-btn-gold:hover { background: var(--x-gold-soft); }
+      .x-btn-gold:active { transform: scale(0.97); }
+      .x-btn-gold--lg { min-height: 52px; padding: 0 28px; font-size: var(--size-prose); }
+      .x-nav .x-btn-gold { padding: 0 18px; }
+      .x-links a[aria-current="page"] { color: var(--x-gold); }
+      .x-menu-btn {
+        display: none; flex: none; width: var(--tap); height: var(--tap); border-radius: var(--r-pill);
+        border: 1px solid var(--stroke-secondary); background: transparent; color: var(--text-primary);
+        align-items: center; justify-content: center; cursor: pointer;
+      }
+      .x-menu-btn:hover { border-color: var(--stroke-primary); }
+      .x-menu-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+      .x-menu-btn .x-close, .x-nav.is-open .x-menu-btn .x-burger { display: none; }
+      .x-nav.is-open .x-menu-btn .x-close { display: block; }
+      .x-menu { display: none; }
+      @media (max-width: 939px) {
+        .x-links { display: none; }
+        .x-nav .x-btn-gold { margin-left: auto; }
+        .x-menu-btn { display: inline-flex; }
+        .x-nav.is-open { background: rgb(8 12 34 / 0.96); -webkit-backdrop-filter: var(--hark-blur); backdrop-filter: var(--hark-blur); border-bottom-color: var(--stroke-secondary); }
+        .x-nav.is-open .x-menu { display: block; }
+        .x-menu ul { list-style: none; margin: 0 auto; padding: 4px var(--gutter) 20px; max-width: var(--page-max); }
+        .x-menu li + li { border-top: 1px solid var(--stroke-secondary); }
+        .x-menu a:not(.x-btn-gold) { display: flex; align-items: center; min-height: 52px; font: var(--type-body); font-size: var(--size-prose); color: var(--text-primary); text-decoration: none; }
+        .x-menu a[aria-current="page"] { color: var(--x-gold); }
+        .x-menu .x-menu__cta { display: none; border-top: 0; padding-top: 12px; }
+        .x-menu .x-btn-gold { width: 100%; }
+      }
+      @media (max-width: 520px) {
+        .x-nav .x-nav__in > .x-btn-gold { display: none; }
+        .x-menu-btn { margin-left: auto; }
+        .x-menu .x-menu__cta { display: block; }
+      }
+
+      /* Full-bleed hero */
+      .x-hero {
+        position: relative; isolation: isolate;
+        width: 100vw; margin-left: calc(50% - 50vw); margin-top: -12px;
+        min-height: 100svh; display: flex; align-items: flex-end;
+        background: var(--x-navy-deep); overflow: hidden;
+      }
+      .x-hero--page { min-height: min(82svh, 760px); }
+      .x-hero__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+      .x-hero::after {
+        content: ""; position: absolute; inset: 0; z-index: -1;
+        background:
+          linear-gradient(to top, rgb(12 18 48 / 1) 0%, rgb(12 18 48 / 0.55) 35%, rgb(12 18 48 / 0) 65%),
+          linear-gradient(to right, rgb(8 12 34 / 0.55) 0%, rgb(8 12 34 / 0) 60%);
+      }
+      .x-hero__copy {
+        width: 100%; max-width: var(--page-max); margin: 0 auto;
+        padding: 140px var(--gutter) clamp(56px, 9vh, 104px);
+        display: grid; gap: 18px; justify-items: start;
+      }
+      .x-eyebrow { font: var(--type-label); letter-spacing: 0.18em; text-transform: uppercase; color: var(--x-gold); }
+      .x-hero h1 { font: 500 clamp(52px, 9vw, 120px)/0.95 var(--x-serif); letter-spacing: -0.01em; color: var(--text-primary); max-width: 12ch; }
+      .x-hero__promise { font: italic 500 clamp(22px, 2.6vw, 30px)/1.25 var(--x-serif); color: var(--x-gold-soft); max-width: 30ch; }
+      .x-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 10px; }
+      .x-textlink {
+        display: inline-flex; align-items: center; min-height: var(--tap);
+        color: var(--text-primary); font: var(--type-body-strong); text-decoration: underline;
+        text-decoration-color: var(--stroke-primary); text-underline-offset: 5px;
+      }
+      .x-textlink:hover { text-decoration-color: var(--x-gold); }
+
+      /* Centred section heads for the brand */
+      .x-center { text-align: center; justify-items: center; grid-template-columns: 1fr; }
+      .x-center .head__eyebrow, .head__eyebrow { color: var(--x-gold); letter-spacing: 0.16em; text-transform: uppercase; font: var(--type-tag); }
+
+      /* Article cards */
+      .x-explore { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px; }
+      .x-card {
+        display: flex; flex-direction: column; overflow: hidden;
+        border-radius: var(--r-l); background: var(--fill-tertiary); border: 1px solid var(--stroke-secondary);
+        transition: border-color var(--dur-quick) ease;
+      }
+      .x-card:hover { border-color: var(--stroke-primary); }
+      .x-card__media { display: grid; place-items: center; width: 100%; aspect-ratio: 16 / 10; color: var(--x-gold); background: radial-gradient(circle at 50% 40%, #1c2656 0%, var(--x-navy-deep) 80%); border-bottom: 1px solid var(--stroke-secondary); }
+      .x-card__media svg { width: 64px; height: 64px; fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+      .x-card__body { flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 22px 24px 24px; }
+      .x-card h3 { font: var(--type-heading); }
+      .x-card p { color: var(--text-secondary); font-size: var(--size-prose); line-height: 1.5; }
+      .x-card .btn { margin-top: auto; }
+      .x-card__kicker { font: var(--type-tag); letter-spacing: 0.16em; text-transform: uppercase; color: var(--x-gold) !important; }
+      .x-read { display: inline-flex; align-items: center; gap: 8px; font: var(--type-small); color: var(--text-secondary); margin-bottom: 6px; }
+      .x-read svg { width: 14px; height: 14px; fill: none; stroke: var(--x-gold); stroke-width: 1.6; stroke-linecap: round; }
+
+      /* Featured card */
+      .x-card--feature { margin-bottom: 16px; }
+      .x-card--feature .x-card__media { aspect-ratio: 16 / 9; }
+      .x-card--feature .x-card__media svg { width: 96px; height: 96px; }
+      .x-card--feature .x-card__body { padding: clamp(24px, 4vw, 48px); gap: 14px; justify-content: center; }
+      .x-card--feature h3 { font: var(--type-title); }
+      .x-card--feature .btn { margin-top: 8px; }
+      @media (min-width: 760px) {
+        .x-card--feature { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+        .x-card--feature .x-card__media { aspect-ratio: auto; height: 100%; min-height: 340px; border-bottom: 0; border-right: 1px solid var(--stroke-secondary); }
+      }
+
+      /* Full articles */
+      .x-articles { display: grid; gap: clamp(56px, 8vw, 96px); }
+      .x-article { max-width: 720px; width: 100%; margin: 0 auto; scroll-margin-top: 88px; display: grid; gap: 22px; padding-top: clamp(40px, 6vw, 64px); border-top: 1px solid var(--stroke-secondary); }
+      .x-article:first-child { border-top: 0; padding-top: 0; }
+      .x-article__head { display: grid; gap: 14px; }
+      .x-article h2 { font: var(--type-title); }
+      .x-article__meta { font: var(--type-small); color: var(--text-secondary); }
+      .x-article__meta b { font-weight: var(--weight-medium); color: var(--text-primary); }
+      .x-article__lede { font: italic 500 clamp(22px, 2.4vw, 27px)/1.35 var(--x-serif); color: var(--x-gold-soft); }
+      .x-article__body { display: grid; gap: 16px; }
+      .x-article__body h3 { font: var(--type-heading); margin-top: 14px; }
+      .x-article__body p, .x-article__body li { font-size: var(--size-prose); line-height: 1.65; color: var(--text-secondary); }
+      .x-article__body strong { color: var(--text-primary); font-weight: var(--weight-medium); }
+      .x-article__body ul, .x-article__body ol { margin: 0; padding-left: 1.3em; display: grid; gap: 10px; }
+      .x-article__body li::marker { color: var(--x-gold); }
+      .x-article__body ol li::marker { font-weight: var(--weight-medium); }
+      .x-note { padding: 16px 20px; border-left: 2px solid var(--x-gold); background: var(--fill-tertiary); border-radius: 0 var(--r-s) var(--r-s) 0; }
+      .x-article__body .x-note p { color: var(--text-primary); }
+
+      /* Call to action box */
+      .x-cta { text-align: center; display: grid; justify-items: center; gap: 18px; padding: clamp(36px, 6vw, 64px) 24px; border-radius: var(--r-xl); background: radial-gradient(ellipse at 50% 0%, #1d2759 0%, var(--x-navy-card) 70%); border: 1px solid var(--stroke-secondary); }
+      .x-cta h2, .x-cta p.x-cta__title { font: var(--type-title); color: var(--text-primary); }
+      .x-cta p { color: var(--text-secondary); font-size: var(--size-prose); max-width: 52ch; }
+      .x-cta--sm { padding: clamp(28px, 4vw, 40px) 24px; gap: 14px; margin-top: 12px; }
+      .x-cta--sm p.x-cta__title { font: 500 clamp(28px, 3.4vw, 36px)/1.1 var(--x-serif); }
+      .x-back { justify-self: start; }
+
+      /* Footer */
+      .x-foot { display: grid; gap: 16px; padding-top: 24px; border-top: 1px solid var(--stroke-secondary); }
+      .x-foot p { font-size: var(--size-small); }
+      .x-foot .fineprint { font-size: var(--size-caption); color: var(--text-secondary); max-width: 80ch; }
+      .x-foot__nav { display: flex; flex-wrap: wrap; margin-left: -12px; }
+      .x-foot__nav a { display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 12px; font: var(--type-label); color: var(--text-secondary); text-decoration: none; }
+      .x-foot__nav a:hover, .x-foot__nav a[aria-current="page"] { color: var(--x-gold); }
+      .x-foot__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
+      .x-social { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0; }
+      .x-social a {
+        display: inline-flex; align-items: center; justify-content: center; width: var(--tap); height: var(--tap);
+        border-radius: 50%; border: 1px solid var(--stroke-secondary); color: var(--text-primary);
+        transition: border-color var(--dur-quick) ease, color var(--dur-quick) ease;
+      }
+      .x-social a:hover { border-color: var(--x-gold); color: var(--x-gold); }
+      .x-social svg { width: 18px; height: 18px; fill: currentColor; }
+      .x-mail { display: inline-flex; align-items: center; min-height: var(--tap); font: var(--type-body); color: var(--x-gold-soft); text-decoration: underline; text-decoration-color: var(--stroke-primary); text-underline-offset: 5px; overflow-wrap: anywhere; }
+      .x-mail:hover { text-decoration-color: var(--x-gold); }
+
+      /* Fade in on scroll */
+      .x-js .x-reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out); }
+      .x-js .x-reveal.is-in { opacity: 1; transform: none; }
+      @media (prefers-reduced-motion: reduce) { .x-js .x-reveal { opacity: 1; transform: none; transition: none; } }
+          .x-cats { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); gap: 12px; }
+      .x-cat { display: grid; gap: 6px; justify-items: start; text-align: left; padding: 20px; border-radius: var(--r-m); background: var(--fill-tertiary); border: 1px solid var(--stroke-secondary); color: var(--text-primary); cursor: pointer; font: inherit; transition: border-color var(--dur-quick) ease, transform var(--dur-quick) ease; }
+      .x-cat:hover { border-color: var(--x-gold); transform: translateY(-2px); }
+      .x-cat svg { width: 36px; height: 36px; fill: none; stroke: var(--x-gold); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; margin-bottom: 6px; }
+      .x-cat b { font: var(--type-body-strong); font-size: 17px; }
+      .x-cat span { font: var(--type-small); color: var(--text-secondary); line-height: 1.4; }
+      .x-cat em { font-style: normal; font: var(--type-tag); letter-spacing: 0.12em; text-transform: uppercase; color: var(--x-gold); margin-top: 4px; }
+      .x-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; position: sticky; top: 64px; z-index: 5; padding: 10px 0; background: var(--x-navy); }
+      .x-chip { min-height: 40px; padding: 0 16px; border-radius: var(--r-pill); border: 1px solid var(--stroke-primary); background: transparent; color: var(--text-primary); font: var(--type-label); cursor: pointer; white-space: nowrap; }
+      .x-chip:hover { border-color: var(--x-gold); }
+      .x-chip.is-on { background: var(--x-gold); border-color: var(--x-gold); color: var(--x-navy); }
+      .x-empty { padding: 28px; border-radius: var(--r-m); background: var(--fill-tertiary); color: var(--text-secondary); text-align: center; margin-bottom: 16px; }
+      .x-linkbtn { background: none; border: 0; padding: 0; color: var(--x-gold-soft); text-decoration: underline; font: inherit; cursor: pointer; }
+      @media (max-width: 599px) { .x-chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); } .x-chips::-webkit-scrollbar { display: none; } }
+      #x-posts > .x-card[hidden], .x-subchips[hidden], .x-empty[hidden] { display: none !important; }
+      .x-subchips { position: static; padding-top: 0; margin-top: -12px; }
+      .x-subchips__label { align-self: center; font: var(--type-tag); letter-spacing: 0.14em; text-transform: uppercase; color: var(--x-gold); margin-right: 4px; white-space: nowrap; }
+      .x-chip--sub { min-height: 34px; font-size: 13px; border-style: dashed; }
+      .x-chip small { opacity: .7; margin-left: 4px; }
+          .x-card__media--img { padding: 0; } .x-card__media--img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .x-article__fig { margin: 0; border-radius: var(--r-l); overflow: hidden; border: 1px solid var(--stroke-secondary); } .x-article__fig img { width: 100%; display: block; aspect-ratio: 16 / 9; object-fit: cover; }
+      .x-sources { font-size: var(--size-small); } .x-sources a, .x-news a { color: var(--x-gold-soft); overflow-wrap: anywhere; }
+      .x-news { margin: 8px 0; padding: 22px 24px; border-radius: var(--r-l); background: var(--fill-tertiary); border: 1px solid var(--stroke-primary); border-left: 3px solid var(--x-gold); display: grid; gap: 10px; }
+      .x-news__tag { font: var(--type-tag); letter-spacing: 0.16em; text-transform: uppercase; color: var(--x-gold); }
+      .x-news p { margin: 0; } .x-news ul { margin: 0; padding-left: 18px; font-size: var(--size-small); }
+      .x-faq { display: grid; gap: 10px; } .x-faq details { border-radius: var(--r-m); background: var(--fill-tertiary); border: 1px solid var(--stroke-secondary); padding: 14px 18px; }
+      .x-faq summary { cursor: pointer; font: var(--type-body-strong); } .x-faq details p { margin: 10px 0 0; color: var(--text-secondary); }
+      .x-subfig { margin: 4px 0 8px; border-radius: var(--r-m); overflow: hidden; border: 1px solid var(--stroke-secondary); } .x-subfig img { width: 100%; display: block; aspect-ratio: 16 / 9; object-fit: cover; }
+      .x-pn { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+          .x-credit { font-size: 12px; padding: 6px 10px; color: var(--text-secondary); } .x-credit a { color: inherit; }
+      .x-bookbox { margin: 8px 0; padding: 20px 22px; border-radius: var(--r-l); background: var(--fill-tertiary); border: 1px solid var(--stroke-primary); border-left: 3px solid var(--x-gold); display: grid; gap: 10px; justify-items: start; } .x-bookbox p { margin: 0; }
+      .x-note { font-size: var(--size-small); color: var(--text-secondary); }
+    </style>
+      <meta name="keywords" content="Zeigarnik effect, unfinished tasks, to-do list before bed, falling asleep, racing mind, plan making, sleep and psychology" />
+    <meta property="og:image" content="https://images.pexels.com/photos/4132327/pexels-photo-4132327.jpeg?auto=compress&cs=tinysrgb&w=1280" />
+    <meta property="og:type" content="article" />
+    <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Why Unfinished Tasks Keep You Awake: The Zeigarnik Effect and a 5-Minute Bedtime Fix", "description": "Why do unfinished tasks replay at bedtime? What the Zeigarnik effect research really shows, what a sleep-lab study found about to-do lists, and a 5-minute habit to try.", "image": "https://images.pexels.com/photos/4132327/pexels-photo-4132327.jpeg?auto=compress&cs=tinysrgb&w=1280", "datePublished": "2026-12-19", "author": {"@type": "Person", "name": "Siddharth Khobragade", "url": "https://www.siddharthkhobragade.com/"}, "publisher": {"@type": "Person", "name": "Siddharth Khobragade"}, "mainEntityOfPage": "https://www.siddharthkhobragade.com/unfinished-tasks-mind-bedtime-to-do-list.html"}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the Zeigarnik effect?", "acceptedAnswer": {"@type": "Answer", "text": "It's the idea, from Bluma Zeigarnik's 1927 work, that people remember unfinished or interrupted tasks better than finished ones. A 2025 meta-analysis found no overall memory advantage, but did find a general tendency to resume interrupted tasks."}}, {"@type": "Question", "name": "Does writing a to-do list before bed really help you sleep?", "acceptedAnswer": {"@type": "Answer", "text": "In one 2018 sleep-lab study of 57 young adults, those who wrote a to-do list for five minutes fell asleep faster than those who wrote about completed tasks. The study was small and had no no-writing control group, so it's a promising idea, not a proven treatment."}}, {"@type": "Question", "name": "Do I have to finish a task to stop thinking about it?", "acceptedAnswer": {"@type": "Answer", "text": "Not always. In experiments by Masicampo and Baumeister, making a specific plan for an unfinished goal reduced intrusive thoughts and helped people focus, even though the task wasn't done."}}, {"@type": "Question", "name": "Should I write my list in bed?", "acceptedAnswer": {"@type": "Answer", "text": "That's up to you, but many people prefer to do it earlier, away from the bed, so the bed stays linked with sleep. A short note on a pad nearby is fine if a new thought pops up."}}, {"@type": "Question", "name": "When should I see a doctor about poor sleep?", "acceptedAnswer": {"@type": "Answer", "text": "If changing your sleep habits hasn't helped, if you've had trouble sleeping for months, or if it's affecting your daily life, the NHS advises seeing a GP."}}]}]</script>
+      <meta name="google-adsense-account" content="ca-pub-9260881913350767" />
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9260881913350767" crossorigin="anonymous"></script>
+  </head>
+  <body>
+    <div class="page" id="top">
+      <header class="x-nav" id="x-nav">
+        <div class="x-nav__in">
+          <a class="x-brand" href="index.html"><img class="x-logo" src="avatar.jpg" alt="" width="38" height="38" /><b style="font-weight:inherit">Siddharth <span>Khobragade</span></b></a>
+          <ul class="x-links">
+            <li><a href="index.html">Home</a></li>
+            <li class="x-dd"><button class="x-dd__btn" type="button" aria-expanded="false" data-page="who-i-help.html">Who I Help <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+              <div class="x-dd__menu">
+                <a href="who-i-help.html#stress"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12c2-3 4-3 6 0s4 3 6 0 3-3 4-1"/><path d="M4 17c2-2 4-2 6 0s4 2 6 0 3-2 4-1"/><circle cx="12" cy="6" r="2"/></svg><b>Stress and overthinking</b><span>Calm a busy mind</span></a>
+                <a href="who-i-help.html#anxiety"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/><path d="M8 12h2l1-2 2 4 1-2h2"/></svg><b>Anxiety and worry</b><span>Feel safe and in control</span></a>
+                <a href="who-i-help.html#exam-fear"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 2 9l10 5 10-5-10-5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg><b>Students and exam fear</b><span>Focus, memory and calm</span></a>
+                <a href="who-i-help.html#sleep"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><b>Sleep problems</b><span>Deep, restful sleep</span></a>
+                <a href="who-i-help.html#habits"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16"/><rect x="3" y="10" width="14" height="4" rx="1"/><path d="M19 10v4"/></svg><b>Habits you want to break</b><span>Smoking, overeating, screen time</span></a>
+                <a href="who-i-help.html#fears"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3z"/><path d="M9 12l2 2 4-4"/></svg><b>Fears and phobias</b><span>Public speaking, heights, travel</span></a>
+                <a href="who-i-help.html#confidence"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18"/><path d="M6 20V14M10 20V10M14 20V12M18 20V6"/><path d="m15 4 3 2 3-2"/></svg><b>Low confidence and self-doubt</b><span>Believe in yourself</span></a>
+                <a href="who-i-help.html#emotions"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9.5h.01M15 9.5h.01"/></svg><b>Emotions and relationships</b><span>Anger, hurt and letting go</span></a>
+                <a class="x-dd__all" href="who-i-help.html">See all →</a>
+              </div>
+            </li>
+            <li class="x-dd"><button class="x-dd__btn" type="button" aria-expanded="false" data-page="how-i-help.html">How I Help <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+              <div class="x-dd__menu">
+                <a href="how-i-help.html#hypnotherapy"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg><b>hypnotherapy</b><span>Change at the subconscious level</span></a>
+                <a href="how-i-help.html#nlp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10a3 3 0 0 1 3 3v1"/><path d="M20 18H10a3 3 0 0 1-3-3v-1"/><path d="m14 3 3 3-3 3M10 21l-3-3 3-3"/></svg><b>NLP coaching</b><span>Change how you think and react</span></a>
+                <a href="how-i-help.html#self-hypnosis"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="3"/><path d="M5 21c0-4 3-7 7-7s7 3 7 7"/><path d="M3 12h2M19 12h2"/></svg><b>Self-hypnosis training</b><span>A skill you keep for life</span></a>
+                <a href="how-i-help.html#relaxation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h11a3 3 0 1 0-3-3"/><path d="M3 12h16a3 3 0 1 1-3 3"/><path d="M3 16h7"/></svg><b>Breathing and relaxation</b><span>Quick tools for calm</span></a>
+                <a href="how-i-help.html#study-skills"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2V5z"/><path d="M4 19a2 2 0 0 1 2-2h12"/><path d="M9 7h6M9 11h4"/></svg><b>Study and memory techniques</b><span>For students of all ages</span></a>
+                <a href="how-i-help.html#online-sessions"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><b>Online sessions and workshops</b><span>Join from anywhere</span></a>
+                <a class="x-dd__all" href="how-i-help.html">See all →</a>
+              </div>
+            </li>
+            <li><a href="free-session.html">Free Session</a></li>
+            <li><a href="books.html">Books</a></li>
+            <li><a href="music.html">Music</a></li>
+            <li><a href="blog.html" aria-current="page">Blog</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+          <a class="x-btn-gold" href="free-session.html">Book Free Session</a>
+          <button class="x-menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="x-menu">
+            <svg class="x-burger" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            <svg class="x-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+        <nav class="x-menu" id="x-menu" aria-label="Pages">
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li class="x-menu__group"><span>Who I Help</span><ul>
+              <li><a href="who-i-help.html#stress">Stress and overthinking</a></li>
+              <li><a href="who-i-help.html#anxiety">Anxiety and worry</a></li>
+              <li><a href="who-i-help.html#exam-fear">Students and exam fear</a></li>
+              <li><a href="who-i-help.html#sleep">Sleep problems</a></li>
+              <li><a href="who-i-help.html#habits">Habits you want to break</a></li>
+              <li><a href="who-i-help.html#fears">Fears and phobias</a></li>
+              <li><a href="who-i-help.html#confidence">Low confidence and self-doubt</a></li>
+              <li><a href="who-i-help.html#emotions">Emotions and relationships</a></li>
+            </ul></li>
+            <li class="x-menu__group"><span>How I Help</span><ul>
+              <li><a href="how-i-help.html#hypnotherapy">hypnotherapy</a></li>
+              <li><a href="how-i-help.html#nlp">NLP coaching</a></li>
+              <li><a href="how-i-help.html#self-hypnosis">Self-hypnosis training</a></li>
+              <li><a href="how-i-help.html#relaxation">Breathing and relaxation</a></li>
+              <li><a href="how-i-help.html#study-skills">Study and memory techniques</a></li>
+              <li><a href="how-i-help.html#online-sessions">Online sessions and workshops</a></li>
+            </ul></li>
+            <li><a href="free-session.html">Free Session</a></li>
+            <li><a href="books.html">Books</a></li>
+            <li><a href="music.html">Music</a></li>
+            <li><a href="blog.html" aria-current="page">Blog</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li class="x-menu__cta"><a class="x-btn-gold" href="free-session.html">Book Free Session</a></li>
+          </ul>
+        </nav>
+      </header>
+
+      <section class="x-hero x-hero--page x-hero--compact" aria-label="Introduction">
+        <img class="x-hero__img" src="https://images.pexels.com/photos/4132327/pexels-photo-4132327.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1280" alt="A woman sitting on her bed at night, writing in a notepad by a soft light" />
+        <div class="x-hero__copy">
+          <p class="x-eyebrow">Mind is Everything Blog</p>
+          <h1>Unfinished Tasks and Sleep</h1>
+          <p class="x-hero__promise">Mind &amp; Calm</p>
+          <div class="x-actions">
+            <a class="x-textlink" href="blog.html#categories">Browse all categories</a>
+          </div>
+        </div>
+      </section>
+
+      <main class="main">
+        <section class="section" id="read" aria-label="Article">
+          <div class="x-articles">
+            <article class="x-article" style="border-top:0;padding-top:0">
+              <header class="x-article__head">
+                <p class="x-eyebrow"><a class="x-textlink" href="blog.html#cat-health" style="color:inherit">Mind & Psychology</a></p>
+                <h2>Why Unfinished Tasks Keep You Awake: The Zeigarnik Effect and a 5-Minute Bedtime Fix</h2>
+                <p class="x-article__meta"><time datetime="2026-12-19">19 Dec 2026</time> · By <b>Siddharth Khobragade</b> · 8 min read</p>
+              </header>
+              <div class="x-article__body">
+
+<p class="x-article__lede">Meera closed her laptop at 10:40 p.m., brushed her teeth and lay down. Then it started. Reply to the landlord. Book the dentist. Send Anil the file. Buy a gift for Saturday. Nothing on that list was urgent, yet her mind played it on a loop until nearly midnight.</p>
+<p>If you've ever lain in the dark rehearsing tomorrow's chores, you're in very good company. Psychologists have studied this for almost a century, under a famous name, the Zeigarnik effect. The story has changed in the last few years, though, and the newer findings are more useful than the old pop-psychology version. Let's go through what's solid, what isn't, and one small five-minute habit that has real lab evidence behind it.</p>
+<figure class="x-subfig"><img src="https://images.pexels.com/photos/4132327/pexels-photo-4132327.jpeg?auto=compress&cs=tinysrgb&w=1280" alt="A woman sitting on her bed at night, writing in a notepad by a soft light" loading="lazy"><figcaption class="x-credit">Photo: Ketut Subiyanto / Pexels</figcaption></figure>
+<h3 class="x-sec">What the Zeigarnik effect is (and what it isn't)</h3>
+<p>The idea goes back to Bluma Zeigarnik, a psychologist working in Berlin in the 1920s. In her 1927 study, people were given small tasks and interrupted during some of them. Afterwards they seemed to remember the interrupted tasks better. The popular version became: "Unfinished tasks stick in your mind."</p>
+<p>Here's the catch. A 2025 meta-analysis in <em>Humanities and Social Sciences Communications</em> pulled together the studies since then and reported no memory advantage for unfinished tasks. The ratio of recall for interrupted versus completed tasks came out at 0.99, which is basically even. The authors suggested the original result may depend on situation and personality, such as how involved a person was in the task or how much they wanted to please the experimenter, and that those conditions are rarer today.</p>
+<p>The same analysis did find something else that held up: a general tendency to go back and resume interrupted tasks, sometimes called the Ovsiankina effect. So the honest summary is this. We may not <em>remember</em> unfinished things better, but we do feel pulled to return to them. That pull is exactly what Meera feels at 11 p.m.</p>
+<h3 class="x-sec">Why unfinished goals keep knocking</h3>
+<p>A more useful line of research asks not about memory, but about attention. In 2011, E. J. Masicampo and Roy Baumeister published a set of experiments in the <em>Journal of Personality and Social Psychology</em>. They found that unfulfilled goals stayed active in the mind. In their studies, unfinished goals caused intrusive thoughts during an unrelated reading task, made goal-related words easier to access, and got in the way of other mental tasks.</p>
+<p>These were controlled experiments, mostly with students and small tasks, so we shouldn't stretch them too far. But they fit what many of us notice: a goal that has no plan attached keeps tugging at the sleeve.</p>
+<figure class="x-subfig"><img src="https://images.pexels.com/photos/6940362/pexels-photo-6940362.jpeg?auto=compress&cs=tinysrgb&w=1280" alt="A person writing in a notebook while sitting on a bed in a dimly lit room" loading="lazy"><figcaption class="x-credit">Photo: cottonbro studio / Pexels</figcaption></figure>
+<h3 class="x-sec">The surprising part: you don't have to finish the task</h3>
+<p>This is the good news in that same paper. The researchers asked some participants to make a specific plan for the unfinished goal, covering what they'd do and when and how. According to the abstract, this plan making could satisfy the mental processes that normally keep pushing a goal forward. In the experiments, participants who made a plan had fewer intrusive thoughts and could focus better than those who just held the unfinished task in mind. They didn't need to complete anything.</p>
+<p>In plain words: your mind doesn't always need the task done. It seems to settle once it believes the task has a clear place in the future.</p>
+<p>A later study from the same lab is a useful reminder that nothing here is free. It suggested that once people had a specific plan, they sometimes paid less attention to other opportunities for the same goal. So a plan quiets the noise, but it can also make you a bit narrow. Keep it light.</p>
+<h3 class="x-sec">The bedtime experiment</h3>
+<p>Now to Meera's problem. In 2018, Michael Scullin at Baylor University and colleagues published a sleep-lab study in the <em>Journal of Experimental Psychology: General</em>. Fifty-seven healthy adults aged 18 to 30 spent five minutes writing before lights out. Half wrote a to-do list of what they needed to remember in the next few days. The other half wrote about tasks they had already completed. Sleep was measured with polysomnography, which records brain activity.</p>
+<p>The to-do group fell asleep significantly faster. As reported by the British Psychological Society's Research Digest, they took about 15 minutes on average, compared with about 25 minutes for the completed-tasks group. Even more interesting, the more specific the to-do list was, the faster people fell asleep. In the completed-tasks group, the trend went the opposite way.</p>
+<h3>What this doesn't tell us</h3>
+<p>It's a nice result, but let's keep our feet on the ground.</p>
+<ul>
+<li>The study was small, and the volunteers were young, healthy people without sleep problems.</li>
+<li>There was no group that simply did nothing, so we can't be sure the to-do list helped rather than the completed-list task making things slightly harder.</li>
+<li>It was one night in a lab, not weeks at home.</li>
+<li>It says nothing about long-term insomnia, and the authors themselves called for larger follow-up studies.</li>
+</ul>
+<p>So please treat it as a simple, low-risk thing to try, not as a treatment.</p>
+<h3 class="x-sec">What about the evenings you can't switch off from work?</h3>
+<p>A 2026 meta-analysis on unfinished work tasks, listed on PubMed, looked at this in a work context. It reported that unfinished work tasks were linked with more work-related thoughts during off-job time, and the link was strongest for rumination. That's an association, not proof of cause, but it matches the everyday experience of carrying work home in your head.</p>
+<h3 class="x-sec">A five-minute "brain dump" you can try tonight</h3>
+<p>This is my practical take, built on the studies above. It isn't a tested protocol, so adjust it to suit you.</p>
+<h3>1. Do it a little before bed</h3>
+<p>Give it five minutes, ideally at your desk or on the sofa, not in bed. You want your bed to stay a place for sleep.</p>
+<h3>2. Write every open loop, and be specific</h3>
+<p>Not "work stuff," but "email Anil the budget file." The Baylor result suggests that specific lists were linked with faster sleep onset.</p>
+<h3>3. Next to the big ones, add a "when"</h3>
+<p>This borrows from the plan-making research. "Dentist" becomes "Call dentist at 10 a.m. after the meeting." A tiny when-and-how is often enough.</p>
+<h3>4. Close the notebook</h3>
+<p>Say to yourself, "It's written down. It's got a time." Then turn the page and do something calm. My post on a <a href="evening-routine-for-overthinking-mind.html">gentle evening routine</a> has ideas.</p>
+<h3>5. If a thought returns in bed, don't start a new list</h3>
+<p>A pad by the bed is fine for a quick note. Beyond that, try a slow breath out and let the thought go. If you're awake for a long time, my notes on <a href="woke-up-at-3am-cant-fall-back-asleep.html">waking at 3 a.m.</a> may help.</p>
+<p>The NHS also lists simple habits for poor sleep, such as going to bed only when sleepy, keeping a regular wake-up time, relaxing for an hour before bed, and avoiding screens right before sleep. A list doesn't replace those. It sits alongside them. And if your mind loops over conversations rather than chores, this post on <a href="stop-replaying-conversations-overthinking.html">replaying conversations</a> is a better fit.</p>
+<h3 class="x-sec">When to get more help</h3>
+<p>Everyone has the odd restless night. But if you've had trouble sleeping for months, or tiredness, worry or low mood is making daily life hard to cope with, please see a doctor. The NHS notes that a GP can look for the cause and may offer cognitive behavioural therapy (CBT) for insomnia. That's a sign of taking your health seriously, not of failing.</p>
+<p>Meera tried the list the next evening, at the kitchen table. Eleven items, three of them with a time next to them. She still lay awake for a few minutes. But the loop was quieter, and she told me the landlord's email wasn't in her head at all. It was on the page, where it belonged.</p>
+<p class="x-note"><em>Health note:</em> This post is general education, not medical advice. It can't diagnose or treat anything, and writing a list is not a cure for insomnia. If you feel overwhelmed, please speak to a doctor or qualified mental health professional. In India, Tele-MANAS offers free mental health support: <a href="https://telemanas.mohfw.gov.in/" target="_blank" rel="noopener">telemanas.mohfw.gov.in</a>.</p>
+<div class="x-bookbox"><p><strong>Go deeper:</strong> If your mind tends to race at night, my 30-day workbook <em>The Nervous System Reset</em> offers gentle self-hypnosis practices for winding down.</p><a class="x-textlink" href="https://superprofile.bio/vp/the-nervous-system-reset---30-day-self-hypnosis-workbook" target="_blank" rel="noopener">Get the PDF workbook →</a></div>
+<h3>Questions people ask</h3><div class="x-faq"><details><summary>What is the Zeigarnik effect?</summary><p>It's the idea, from Bluma Zeigarnik's 1927 work, that people remember unfinished or interrupted tasks better than finished ones. A 2025 meta-analysis found no overall memory advantage, but did find a general tendency to resume interrupted tasks.</p></details><details><summary>Does writing a to-do list before bed really help you sleep?</summary><p>In one 2018 sleep-lab study of 57 young adults, those who wrote a to-do list for five minutes fell asleep faster than those who wrote about completed tasks. The study was small and had no no-writing control group, so it's a promising idea, not a proven treatment.</p></details><details><summary>Do I have to finish a task to stop thinking about it?</summary><p>Not always. In experiments by Masicampo and Baumeister, making a specific plan for an unfinished goal reduced intrusive thoughts and helped people focus, even though the task wasn't done.</p></details><details><summary>Should I write my list in bed?</summary><p>That's up to you, but many people prefer to do it earlier, away from the bed, so the bed stays linked with sleep. A short note on a pad nearby is fine if a new thought pops up.</p></details><details><summary>When should I see a doctor about poor sleep?</summary><p>If changing your sleep habits hasn't helped, if you've had trouble sleeping for months, or if it's affecting your daily life, the NHS advises seeing a GP.</p></details></div>
+<h3>Sources</h3><ul class="x-sources"><li><a href="https://doi.org/10.1037/xge0000374" target="_blank" rel="noopener">Scullin et al. (2018), Journal of Experimental Psychology: General: The effects of bedtime writing on difficulty falling asleep</a></li><li><a href="https://www.bps.org.uk/research-digest/researchers-say-5-minute-technique-could-help-you-fall-asleep-more-quickly" target="_blank" rel="noopener">British Psychological Society Research Digest: Researchers say this 5-minute technique could help you fall asleep more quickly</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/21688924" target="_blank" rel="noopener">Masicampo &amp; Baumeister (2011), Journal of Personality and Social Psychology: Consider it done! Plan making can eliminate the cognitive effects of unfulfilled goals (PubMed)</a></li><li><a href="https://www.nature.com/articles/s41599-025-05000-w" target="_blank" rel="noopener">Interruption, recall and resumption: a meta-analysis of the Zeigarnik and Ovsiankina effects (2025), Humanities and Social Sciences Communications</a></li><li><a href="https://users.wfu.edu/masicaej/MasicampoBaumeister2012SocialCognition.pdf" target="_blank" rel="noopener">Masicampo &amp; Baumeister (2012), Social Cognition: Committed but closed-minded, when making a specific plan for a goal hinders success</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/41554526/" target="_blank" rel="noopener">Unfinished work tasks and work-related thoughts during off-job time: meta-analysis of the Zeigarnik effect in a work-recovery context (PubMed, 2026)</a></li><li><a href="https://www.nhs.uk/conditions/insomnia/" target="_blank" rel="noopener">NHS: Insomnia</a></li></ul>
+<p class="x-note"><em>Note: the story in this post is a composite of common experiences. Names and details are changed.</em></p>
+
+              </div>
+              <p class="x-pn"><a class="x-textlink" href="blog.html">← All posts</a><a class="x-textlink" href="negativity-bias-why-bad-sticks-more-than-good.html">Negativity Bias →</a></p>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <footer class="x-foot">
+        <p class="x-foot__line"><img class="x-logo x-logo--sm" src="avatar.jpg" alt="Mind is Everything logo" width="36" height="36" loading="lazy" /><span>© 2026 Siddharth Khobragade · Mind is Everything</span></p>
+        <nav class="x-foot__nav" aria-label="Site pages">
+          <a href="index.html">Home</a>
+          <a href="free-session.html">Free Session</a>
+          <a href="books.html">Books</a>
+          <a href="music.html">Music</a>
+          <a href="blog.html" aria-current="page">Blog</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+        <div class="x-foot__row">
+          <ul class="x-social" aria-label="Social media">
+            <li><a href="https://www.instagram.com/mindiseverything.official/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2zm0 1.8a3.7 3.7 0 0 0-3.7 3.7v9a3.7 3.7 0 0 0 3.7 3.7h9a3.7 3.7 0 0 0 3.7-3.7v-9a3.7 3.7 0 0 0-3.7-3.7zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 1.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4zM17.3 5.5a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg></a></li>
+            <li><a href="https://www.youtube.com/channel/UCk6VOlOoOu8FLUIPvDp2cVA" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15V9l5.8 3z"/></svg></a></li>
+            <li><a href="https://www.facebook.com/mindiseverything.official" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1v2.4H7.6V14h2.8v8z"/></svg></a></li>
+            <li><a href="https://www.linkedin.com/in/mindiseverythingofficial" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h3.5v11H4zM5.75 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM10 9h3.3v1.6c.5-.9 1.7-1.8 3.4-1.8 3.6 0 4.3 2.3 4.3 5.4V20h-3.5v-5.1c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V20H10z"/></svg></a></li>
+            <li><a href="https://x.com/MindIsEvrythng" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></a></li>
+          </ul>
+          <a class="x-mail" href="mailto:siddharth.hypnotherapist@gmail.com">siddharth.hypnotherapist@gmail.com</a>
+        </div>
+        <p class="fineprint"><a href="privacy-policy.html" style="color:inherit">Privacy Policy</a> · <a href="disclaimer.html" style="color:inherit">Disclaimer</a> · <a href="terms.html" style="color:inherit">Terms</a></p>
+        <p class="fineprint">Hypnotherapy and coaching support your mental wellbeing. They are not a replacement for medical or psychiatric treatment. If you are in crisis, please contact a doctor or your local emergency services.</p>
+      </footer>
+    </div>
+    <script src="hark.js"></script>
+    <script src="site-nav.js?v=3"></script>
+    <script>
+      (function () {
+        var nav = document.getElementById("x-nav");
+        function onScroll() { nav.classList.toggle("is-solid", window.scrollY > 40); }
+        window.addEventListener("scroll", onScroll, { passive: true });
+        onScroll();
+        var menuBtn = nav.querySelector(".x-menu-btn");
+        function setMenu(open) {
+          nav.classList.toggle("is-open", open);
+          menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          menuBtn.setAttribute("aria-label", open ? "Close menu" : "Menu");
+        }
+        menuBtn.addEventListener("click", function () { setMenu(!nav.classList.contains("is-open")); });
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && nav.classList.contains("is-open")) { setMenu(false); menuBtn.focus(); }
+        });
+        window.matchMedia("(min-width: 940px)").addEventListener("change", function (m) { if (m.matches) setMenu(false); });
+        if (!("IntersectionObserver" in window)) return;
+        document.documentElement.classList.add("x-js");
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); }
+          });
+        }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+        document.querySelectorAll(".x-reveal").forEach(function (el) { io.observe(el); });
+      })();
+    </script>
+    <script>
+      (function () {
+        var cards = [].slice.call(document.querySelectorAll("#x-posts > .x-card"));
+        var chips = [].slice.call(document.querySelectorAll(".x-chip"));
+        var empty = document.querySelector(".x-empty");
+        function apply(f, scroll) {
+          var n = 0;
+          cards.forEach(function (c) { var on = f === "all" || (" " + (c.getAttribute("data-cat") || "") + " ").indexOf(" " + f + " ") > -1; c.hidden = !on; if (on) { n++; c.classList.add("is-in"); } });
+          var subs = document.querySelector(".x-subchips"); var isSub = !!document.querySelector('.x-chip--sub[data-f="' + f + '"]');
+          chips.forEach(function (b) { b.classList.toggle("is-on", b.getAttribute("data-f") === f || (isSub && b.getAttribute("data-f") === "health")); });
+          if (subs) subs.hidden = !(f === "health" || isSub);
+          empty.hidden = n > 0;
+          if (history.replaceState) history.replaceState(null, "", f === "all" ? location.pathname : "#cat-" + f);
+          if (scroll) document.getElementById("articles").scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+        document.addEventListener("click", function (e) {
+          var b = e.target.closest("[data-f]"); if (!b) return;
+          apply(b.getAttribute("data-f"), !b.classList.contains("x-chip"));
+        });
+        var h = location.hash.match(/^#cat-([a-z-]+)/); if (h) apply(h[1], true);
+      })();
+    </script>
+  </body>
+</html>
