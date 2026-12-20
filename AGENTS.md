@@ -3,6 +3,10 @@
 Site: https://www.siddharthkhobragade.com, static HTML on GitHub Pages (branch `main`, pushes go live in ~2 min).
 Owner: Siddharth Khobragade, Mind Coach, hypnotherapist and NLP trainer (24 years), author.
 
+## Mandatory editorial reference — read before blog work
+- Detailed cumulative standard: [`docs/BLOG_PLAYBOOK.md`](docs/BLOG_PLAYBOOK.md). Read it together with this file before drafting, editing, reviewing or publishing any article. `AGENTS.md` controls current owner/site operations; the playbook preserves the full editorial and QA detail. When an owner instruction changes, update both documents with a dated revision-history entry and never weaken older safety or quality safeguards.
+- **Mandatory section photography:** every major article subtitle/section heading must have its own unique, sharp, relevant, licensed and credited photograph immediately below the heading. A hero/featured image does not count as a section image. Verify the actual image, crop, load and adjacent photographer/source credit; do not publish a section without its required image.
+
 ## IMPORTANT — new design since 29 Nov 2026 (read first)
 The live site uses a NerdWallet-style design built by a script. The live `blog.html`, `index.html` and every post page in the root are GENERATED — never edit them by hand, and never look for `id="x-posts"` in the root `blog.html` (it no longer exists).
 - Source of truth: `_src/blog.html` (the list of post cards, old format) and `_src/<slug>.html` (each post, old format).
@@ -49,7 +53,7 @@ Tracking tag: `siddharthkhob-21` (account: Sangha Global Dynamics). The build sc
 - Finance posts: add "This is education, not financial advice."
 - Jobs posts: only openings confirmed on the OFFICIAL website, with the official link, and "Last updated: <date>" at the top.
 - Never mention the owner's day job or employer.
-- Images: only Pexels / Unsplash / Pixabay / Wikimedia (free licences) hotlinked, with photographer credit. Pexels URLs: add `?auto=compress&cs=tinysrgb&w=1280`. No movie posters, film stills, logos or news-agency photos.
+- Images: every major article subtitle has its own unique, sharp, relevant, licensed photograph immediately below it, with a visible photographer/source credit and useful alt text. The hero image does not replace section images. Count headings and section figures to verify one-to-one coverage, and visually inspect the actual image/crop/load. Preferred source: Pexels; only use Pexels / Unsplash / Pixabay / Wikimedia (free licences) hotlinked, with verified photographer credit and source page. Pexels URLs: add `?auto=compress&cs=tinysrgb&w=1280`. No movie posters, film stills, logos or news-agency photos.
 
 ## WhatsApp number (owner's rule, 6 Dec 2026, confirmed)
 - The ONLY WhatsApp number for the site is 91 9152335588 (wa.me/919152335588). It works. Never change it to 9371335588 or any other number unless the owner asks in chat. Booking buttons go to book.html.
@@ -75,3 +79,9 @@ No Kindle links. Amazon paperback links are fine.
 - Do not change site design, nav, index.html, books.html or legal pages unless asked.
 - Do not delete existing posts. Do not add phone numbers (the WhatsApp button already handles contact).
 - Owner's decision (4 Dec 2026, in chat: "I will not do it... do it by yourself"): the owner does not review pull requests. Publishing tasks commit and push directly to main (news briefs and jobs refresh paused since 6 Dec 2026). Claude audits the live site afterwards.
+
+
+## Editorial documentation maintenance (owner instruction, 20 Dec 2026)
+- Keep `docs/BLOG_PLAYBOOK.md` cumulative and synchronized with this file. Add dated revision-history entries for genuinely new owner instructions and validated workflow lessons; do not remove or weaken existing requirements. Historical schedules must be clearly marked superseded, never presented as current.
+- The 17 Dec 2026 Mind & Calm-only, at-most-one-new-post-per-day rule above is the current publishing cadence. The 9 Dec six-stream plan is superseded.
+- Before reporting an article complete, verify every major heading has exactly its own distinct, relevant section image immediately below it, with a verified source/photographer credit. A passing build, successful deployment or existing image URL alone is not visual verification.
