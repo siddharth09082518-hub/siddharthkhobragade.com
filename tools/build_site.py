@@ -223,6 +223,21 @@ def amz_box(hub):
 tpl = unify(clean_common(open(os.path.join(D, 'post-template.html'), encoding='utf-8').read()))
 tpl_legacy = unify(clean_common(open(os.path.join(D, 'post-template-legacy.html'), encoding='utf-8').read()))
 
+# Six topic-hub assignment for related-post recommendations.
+TOPIC_HUBS = {
+ 'stress-anxiety': ('Stress & Anxiety', 'stress anxiety worry panic calm fear tension'),
+ 'sleep': ('Sleep', 'sleep insomnia bedtime night rest fatigue'),
+ 'overthinking-habits': ('Overthinking & Habits', 'overthinking habit procrastination doomscrolling scrolling routine subconscious'),
+ 'study-focus': ('Study & Focus', 'study focus student exam memory learning concentration revision'),
+ 'confidence': ('Confidence', 'confidence self-doubt impostor perfectionism motivation mindset courage'),
+ 'relationships': ('Relationships', 'relationship loneliness parenting children family communication empathy')
+}
+def topic_for(p):
+    hay = (p['href'] + ' ' + p['title'] + ' ' + ' '.join(p['cats'])).lower()
+    for key, (_, words) in TOPIC_HUBS.items():
+        if any(w in hay for w in words.split()):
+            return key
+    return 'overthinking-habits'
 def convert_post(p):
     src = open(os.path.join(SRC, p['href']), encoding='utf-8').read()
     m = re.search(r'<div class="x-article__body">(.*?)\n\s*</div>\s*(?:<p class="x-pn">.*?</p>\s*)?</article>', src, re.S)
@@ -266,16 +281,18 @@ def convert_post(p):
     fig = re.search(r'\s*<figure class="x-subfig">\s*<img src="([^"]+)".*?</figure>', body, re.S)
     if fig and html.unescape(fig.group(1)).split('?')[0] == html.unescape(hero).split('?')[0]:
         body = body[:fig.start()] + body[fig.end():]
-    rel = [q for q in posts if q['hub'] == p['hub'] and q is not p][:3] or nonnews[:3]
+    rel = [q for q in posts if topic_for(q) == topic_for(p) and q is not p][:3] or [q for q in posts if q is not p][:3]
     out = post_tpl
     question_meta = re.search(r'<meta name="question-title" content="([^"]+)"', src, re.I)
     question_title = html.unescape(question_meta.group(1)) if question_meta else p['title']
     note_match = re.search(r'<div class="coach-note">([\s\S]*?)</div>', src, re.I)
     coach_note = note_match.group(1).strip() if note_match else '<p>In my sessions, I often suggest starting with one small, observable change rather than trying to solve everything at once. Notice what is happening, name the next useful action, and give yourself five quiet minutes to begin.</p>'
     if note_match: body = body.replace(note_match.group(0), '')
-    updated_date = p['date']
+    modified_meta = re.search(r'<meta property="article:modified_time" content="([0-9-]{10})"', src, re.I)
+    updated_iso = modified_meta.group(1) if modified_meta else p['date']
+    updated_date = updated_iso
     try:
-        yy, mm, dd = updated_date.split('-'); updated_date = f'{dd}-{mm}-{yy}'
+        yy, mm, dd = updated_iso.split('-'); updated_date = f'{dd}-{mm}-{yy}'
     except Exception: pass
     try_this = 'Set a timer for five minutes. Put distractions aside, sit comfortably and take a few unforced breaths. Write down what is occupying your mind, then circle one small action you can take next. Spend the remaining time doing only that action. When the timer ends, pause and notice what changed.'
     rep = {'{{TITLE}}': esc(p['title']), '{{QUESTION_TITLE}}': esc(question_title), '{{UPDATED_DATE}}': updated_date, '{{COACH_NOTE}}': coach_note, '{{TRY_THIS}}': try_this, '{{DESCRIPTION}}': esc(desc), '{{CATEGORY}}': HUBNAME[p['hub']],
@@ -304,7 +321,7 @@ def convert_post(p):
     article_schema = {
         "@context": "https://schema.org", "@type": "BlogPosting",
         "headline": html.unescape(question_title), "description": desc, "image": hero,
-        "datePublished": p['date'], "articleSection": html.unescape(HUBNAME[p['hub']]),
+        "datePublished": p['date'], "dateModified": updated_iso, "articleSection": html.unescape(HUBNAME[p['hub']]),
         "mainEntityOfPage": {"@type": "WebPage", "@id": canonical},
         "author": {"@type": "Person", "name": "Siddharth Khobragade",
             "url": "https://www.siddharthkhobragade.com/"},
