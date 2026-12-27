@@ -221,12 +221,14 @@ def amz_box(hub):
 
 # ---------- posts ----------
 tpl = unify(clean_common(open(os.path.join(D, 'post-template.html'), encoding='utf-8').read()))
+tpl_legacy = unify(clean_common(open(os.path.join(D, 'post-template-legacy.html'), encoding='utf-8').read()))
 
 def convert_post(p):
     src = open(os.path.join(SRC, p['href']), encoding='utf-8').read()
     m = re.search(r'<div class="x-article__body">(.*?)\n\s*</div>\s*(?:<p class="x-pn">.*?</p>\s*)?</article>', src, re.S)
     if not m: return None
     body = m.group(1)
+    post_tpl = tpl if '<!-- NEW-EDITORIAL-STRUCTURE -->' in src else tpl_legacy
     body = re.sub(r'<aside class="x-cta.*?</aside>', '', body, flags=re.S)
     faq = ''; srcs = ''
     fm = re.search(r'<h3>(?:Questions people ask|Frequently Asked Questions|FAQs?)</h3>\s*(<div class="x-faq">.*?</div>)', body, re.S)
@@ -238,6 +240,10 @@ def convert_post(p):
         t = strip_tags(mm.group(1)).strip(); sid = re.sub(r'[^a-z0-9]+', '-', t.lower()).strip('-')[:60]
         toc.append((sid, t)); return f'<h2 id="{sid}">{mm.group(1)}</h2>'
     body = re.sub(r'<h3 class="x-sec">(.*?)</h3>', h2, body, flags=re.S)
+    if '<!-- NEW-EDITORIAL-STRUCTURE -->' in src and len(toc) >= 3:
+        mid_id = toc[max(1, len(toc)//2)][0]
+        ad_mid = '<div class="x-ad x-ad--mid-article" aria-label="Advertisement"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9260881913350767" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>'
+        body = re.sub(r'(<h2 id="' + re.escape(mid_id) + r'">)', lambda mm: ad_mid + mm.group(1), body, count=1)
     toc_html = '<ol>' + ''.join(f'<li><a href="#{i}">{html.escape(t)}</a></li>' for i, t in toc) + '</ol>' if toc else ''
     # takeaways: first sentence of the paragraph after each of the first 3 sections
     tk = []
@@ -261,8 +267,18 @@ def convert_post(p):
     if fig and html.unescape(fig.group(1)).split('?')[0] == html.unescape(hero).split('?')[0]:
         body = body[:fig.start()] + body[fig.end():]
     rel = [q for q in posts if q['hub'] == p['hub'] and q is not p][:3] or nonnews[:3]
-    out = tpl
-    rep = {'{{TITLE}}': esc(p['title']), '{{DESCRIPTION}}': esc(desc), '{{CATEGORY}}': HUBNAME[p['hub']],
+    out = post_tpl
+    question_meta = re.search(r'<meta name="question-title" content="([^"]+)"', src, re.I)
+    question_title = html.unescape(question_meta.group(1)) if question_meta else p['title']
+    note_match = re.search(r'<div class="coach-note">([\s\S]*?)</div>', src, re.I)
+    coach_note = note_match.group(1).strip() if note_match else '<p>In my sessions, I often suggest starting with one small, observable change rather than trying to solve everything at once. Notice what is happening, name the next useful action, and give yourself five quiet minutes to begin.</p>'
+    if note_match: body = body.replace(note_match.group(0), '')
+    updated_date = p['date']
+    try:
+        yy, mm, dd = updated_date.split('-'); updated_date = f'{dd}-{mm}-{yy}'
+    except Exception: pass
+    try_this = 'Set a timer for five minutes. Put distractions aside, sit comfortably and take a few unforced breaths. Write down what is occupying your mind, then circle one small action you can take next. Spend the remaining time doing only that action. When the timer ends, pause and notice what changed.'
+    rep = {'{{TITLE}}': esc(p['title']), '{{QUESTION_TITLE}}': esc(question_title), '{{UPDATED_DATE}}': updated_date, '{{COACH_NOTE}}': coach_note, '{{TRY_THIS}}': try_this, '{{DESCRIPTION}}': esc(desc), '{{CATEGORY}}': HUBNAME[p['hub']],
            '{{DATE}}': p['date'], '{{READTIME}}': f"{p['mins']} min read", '{{HERO_IMG}}': esc(hero),
            '{{HERO_CREDIT}}': cred, '{{TAKEAWAYS}}': tk_html, '{{TOC}}': toc_html, '{{BODY}}': body.strip(),
            '{{FAQ}}': faq, '{{SOURCES}}': srcs, '{{RELATED}}': ''.join(card(q) for q in rel),
@@ -287,7 +303,7 @@ def convert_post(p):
     canonical = rep['{{CANONICAL}}']
     article_schema = {
         "@context": "https://schema.org", "@type": "BlogPosting",
-        "headline": html.unescape(p['title']), "description": desc, "image": hero,
+        "headline": html.unescape(question_title), "description": desc, "image": hero,
         "datePublished": p['date'], "articleSection": html.unescape(HUBNAME[p['hub']]),
         "mainEntityOfPage": {"@type": "WebPage", "@id": canonical},
         "author": {"@type": "Person", "name": "Siddharth Khobragade",
@@ -308,7 +324,7 @@ def convert_post(p):
     nodes = parsed if isinstance(parsed, list) else [parsed]
     article = next((node for node in nodes if node.get("@type") == "BlogPosting"), None)
     page_ref = article.get("mainEntityOfPage", {}) if article else {}
-    if not article or article.get("headline") != html.unescape(p['title']) or page_ref.get("@id") != canonical:
+    if not article or article.get("headline") != html.unescape(question_title) or page_ref.get("@id") != canonical:
         raise ValueError(f"Article structured data mismatch: {p['href']}")
     if any(node.get("@type") not in ("BlogPosting", "FAQPage") for node in nodes):
         raise ValueError(f"Unexpected JSON-LD type in {p['href']}")
@@ -515,3 +531,76 @@ _pg = re.sub(r'(<meta property="og:title" content=")[^"]*', r'\1About Siddharth 
 _pg = re.sub(r'(<meta property="og:description" content=")[^"]*', r'\1Mind coach, hypnotherapist, NLP trainer and author with 24+ years of experience.', _pg, count=1)
 _pg = re.sub(r'(<meta property="og:url" content=")[^"]*', r'\1https://www.siddharthkhobragade.com/about.html', _pg, count=1)
 open(os.path.join(OUT, 'about.html'), 'w', encoding='utf-8').write(_pg)
+
+
+# ---------- Topic hubs, author profile and editorial policy (28 Dec 2026) ----------
+TOPIC_HUBS = {
+ 'stress-anxiety': ('Stress & Anxiety', 'stress anxiety worry panic calm fear tension'),
+ 'sleep': ('Sleep', 'sleep insomnia bedtime night rest fatigue'),
+ 'overthinking-habits': ('Overthinking & Habits', 'overthinking habit procrastination doomscrolling scrolling routine subconscious'),
+ 'study-focus': ('Study & Focus', 'study focus student exam memory learning concentration revision'),
+ 'confidence': ('Confidence', 'confidence self-doubt impostor perfectionism motivation mindset courage'),
+ 'relationships': ('Relationships', 'relationship loneliness parenting children family communication empathy')
+}
+def topic_for(p):
+    hay = (p['href'] + ' ' + p['title'] + ' ' + ' '.join(p['cats'])).lower()
+    for key, (_, words) in TOPIC_HUBS.items():
+        if any(w in hay for w in words.split()):
+            return key
+    return 'overthinking-habits'
+TOPIC_INTROS = {
+ 'stress-anxiety': "Stress is part of being human, but it can become exhausting when the mind keeps treating every demand as urgent. This hub brings together practical, research-informed articles on everyday stress, anxiety, worry and ways to settle yourself. You will find simple explanations of the body's stress response, small calming practices, and ideas for handling difficult moments without expecting yourself to feel calm all the time. The aim is not to diagnose or replace professional support. It is to help you understand what may be happening, notice your own patterns and choose one manageable next step. Start with the article that feels closest to your day. Try one suggestion gently, and give it time rather than judging yourself after one attempt. If distress is severe or persistent, speak with a qualified health professional. Use this page as a starting point, not a checklist you must finish. Read the article that speaks to your current question, note one idea worth testing, and return when you are ready to explore another angle. The goal is steady understanding and practical progress, one small step at a time.",
+ 'sleep': "Sleep affects how we feel, learn, remember and respond to everyday pressure. Yet a busy mind, irregular routines and late-night habits can make rest difficult. This hub gathers clear articles about sleep routines, bedtime overthinking, memory and the habits that support better rest. You will find practical ideas that can fit ordinary family and work schedules, not complicated routines that are hard to maintain. The suggestions here are for general education and wellbeing; they are not a diagnosis or treatment plan. Notice what affects your own sleep, make one small change at a time and seek medical advice if sleep problems are persistent, severe or affecting your daily life. Choose an article below and begin with the step that feels realistic tonight. You can return to the hub as your routine changes and explore another idea when you are ready. Small, repeatable adjustments are usually easier to learn from than trying to change every part of your evening at once.",
+ 'overthinking-habits': "Overthinking can make a small decision feel enormous and can keep unfinished worries running long after the day is over. Habits can also become automatic, especially when we are tired or under pressure. This hub explores the everyday patterns behind repetitive thinking, procrastination, digital distractions and routines that are difficult to change. The articles offer plain-language explanations and practical exercises to help you pause, notice triggers and choose a more useful response. You do not need to fix everything at once. Start by observing one repeated pattern without blaming yourself, then try a small adjustment for a few days. These ideas support learning and self-reflection; they do not replace professional care when distress is serious or persistent. Use this collection to explore one question at a time. Read slowly, keep the ideas that are useful, and test a small step in your real routine rather than expecting an instant change.",
+ 'study-focus': "Good study habits are not about sitting with a book for endless hours. They are about attention, understanding, retrieval practice, rest and a plan you can follow. This hub brings together articles on concentration, memory, study routines, exam pressure and learning strategies for students and lifelong learners. You will find practical methods such as breaking work into manageable blocks, testing what you remember and reviewing mistakes without losing confidence. Parents can also find ways to support students without adding unnecessary pressure. Choose one technique, try it in your next study session and notice what changes. The content is educational and does not promise a particular score or result. Different students need different routines, so adapt the suggestions to your subject, timetable and energy. Return to this page whenever you want another practical way to make learning more active and manageable.",
+ 'confidence': "Confidence is not the absence of fear or doubt. It often grows when we take small, meaningful actions even while feeling uncertain. This hub explores self-talk, motivation, perfectionism, impostor feelings, personal growth and the habits that help people trust their ability to learn. The articles combine simple explanations with practical reflection prompts and exercises. You do not have to become a different person overnight. Begin with one situation where you hold back, identify the smallest useful action and give yourself credit for following through. These resources are for education and personal reflection, not a substitute for professional help when emotional distress is affecting daily life. Confidence develops differently for different people. Use the articles as prompts to understand your own patterns and practise a response that feels honest and manageable, rather than comparing your progress with someone else's.",
+ 'relationships': "Relationships shape much of everyday life, from family conversations and parenting to friendship, loneliness and the way we respond when emotions run high. This hub offers accessible articles about communication, empathy and the habits that can make relationships feel more balanced. The aim is not to label people or offer one rule for every family. Instead, the articles invite you to notice patterns, listen carefully and try small changes in how you speak and respond. Every relationship has its own context, and safety matters. If a relationship involves abuse, threats or serious distress, seek appropriate professional or local support. Healthy communication takes practice, and one conversation rarely changes everything. Start with one situation where you can listen more carefully, express a need clearly or pause before reacting. Return to these articles as you learn what works in your own relationships."
+}
+_blog_shell = open(os.path.join(OUT, 'blog.html'), encoding='utf-8').read()
+_main_a = _blog_shell.find('<main id="main">'); _main_b = _blog_shell.find('</main>', _main_a)
+for key, (label, _) in TOPIC_HUBS.items():
+    selected = [p for p in posts if topic_for(p) == key]
+    cards_html = ''.join(card(p) for p in selected)
+    main = '<main id="main"><section class="x-section"><div class="x-wrap"><div class="x-head x-hub-intro"><p class="x-eyebrow">Explore the topic</p><h1>' + label + '</h1><p class="x-lede">' + TOPIC_INTROS[key] + '</p></div><div class="x-grid x-grid--3">' + cards_html + '</div></div></section></main>'
+    page = _blog_shell[:_main_a] + main + _blog_shell[_main_b+len('</main>'):]
+    page = re.sub(r'<title>.*?</title>', label + ' | Mind &amp; Calm Articles', page, count=1, flags=re.S)
+    page = re.sub(r'<meta name="description" content="[^"]*"', '<meta name="description" content="Explore practical, research-informed articles about ' + label.lower() + ', with clear explanations and simple steps from Siddharth Khobragade."', page, count=1)
+    page = re.sub(r'<link rel="canonical" href="[^"]*"', '<link rel="canonical" href="https://www.siddharthkhobragade.com/' + key + '.html"', page, count=1)
+    open(os.path.join(OUT, key + '.html'), 'w', encoding='utf-8').write(page)
+
+_author_main = '''<main id="main"><section class="x-section"><div class="x-wrap x-prose" style="max-width:850px">
+<p class="x-eyebrow">Author profile</p><h1>Siddharth Khobragade</h1>
+<figure class="x-subfig"><img src="avatar.jpg" alt="Siddharth Khobragade author profile photograph" width="240" height="240" loading="lazy"></figure>
+<p class="x-lede">I'm Siddharth Khobragade, a Mind Coach, hypnotherapist and NLP trainer with more than 24 years of experience. I'm also an author, and I write to make ideas about the mind easier to understand and use in everyday life.</p>
+<h2>My story and approach</h2><p>Over the years, my work has brought me into conversations with people dealing with everyday stress, overthinking, self-doubt, unwanted habits and study pressure. Those conversations have shaped the way I teach: listen first, explain simply, and help a person identify one practical next step. I draw on hypnotherapy, NLP and simple self-reflection tools, while recognising that coaching is not a replacement for medical or mental-health care.</p>
+<h2>Workshops and learning</h2><p>I create learning sessions and practical workshops on mindset, self-awareness, confidence, study habits, concentration and memory. The focus is on useful exercises people can practise, not big promises. For workshop information, use the <a href="contact.html">contact page</a>.</p>
+<h2>Books and workbooks</h2><p>My books and workbooks explore calm, habits, the subconscious mind, manifestation and smart study. You can find the current catalogue on the <a href="books.html">books page</a>.</p>
+<h2>Mind is Everything on YouTube</h2><p>On <a href="https://www.youtube.com/channel/UCk6VOlOoOu8FLUIPvDp2cVA" target="_blank" rel="noopener">Mind is Everything</a>, I explain psychology and the mind in simple Hindi and Hinglish. Visit the <a href="videos.html">video library</a> to watch the latest uploads.</p>
+</div></section></main>'''
+_policy_main = '''<main id="main"><section class="x-section"><div class="x-wrap x-prose" style="max-width:850px">
+<p class="x-eyebrow">Editorial standards</p><h1>Editorial Policy</h1>
+<p class="x-lede">This policy explains how articles on siddharthkhobragade.com are researched, written, sourced, checked and updated.</p>
+<h2>Purpose and scope</h2><p>The site publishes accessible educational articles about the mind, habits, stress, sleep, confidence, relationships and learning. Articles are written to help readers understand a topic and consider practical next steps. They are not medical advice, diagnosis or treatment.</p>
+<h2>Research and sources</h2><p>Writers begin with the specific question an article aims to answer. Factual claims are checked against reliable primary sources where possible, including peer-reviewed research, government health and education resources, universities and recognised professional organisations. Sources are listed at the end of each article so readers can explore the original material. Quotes, dates, figures and named claims should be verified before publication. If a claim cannot be supported, it is removed or clearly qualified.</p>
+<h2>Writing and fact-checking</h2><p>Articles are written in plain language and edited for clarity, accuracy and usefulness. Research is compared across sources when a claim is important or disputed. Practical examples are illustrative and are not presented as identifiable client testimonials. The author's experience may inform explanations and exercises, but it does not replace research evidence.</p>
+<h2>Images and credits</h2><p>Images are selected to fit the subject and are credited to the photographer or source where required. We aim to use appropriately licensed photographs and avoid misleading imagery.</p>
+<h2>Updates and corrections</h2><p>Articles are reviewed when important evidence changes, a source is found to be inaccurate, or a reader reports a possible error. Updated dates are shown on revised posts. To report a correction, use the <a href="contact.html">contact page</a> and include the article URL and the detail that needs checking.</p>
+<h2>Author and accountability</h2><p>Articles are written and published under the responsibility of <a href="author.html">Siddharth Khobragade</a>, hypnotherapist, NLP trainer and author. Learn more about his background on the <a href="about.html">About page</a>.</p>
+<h2>Health and safety</h2><p>Content about stress, sleep or emotional wellbeing is general information. It does not replace advice from a qualified health professional. If you are in crisis, call Tele-MANAS at 14416 (free, 24x7) in India, or contact local emergency services.</p>
+</div></section></main>'''
+for slug, main, title, desc in [
+ ('author', _author_main, 'Author | Siddharth Khobragade, Hypnotherapist and NLP Trainer', 'Read Siddharth Khobragade’s story, explore his workshops and books, and watch Mind is Everything on YouTube.'),
+ ('editorial-policy', _policy_main, 'Editorial Policy | Siddharth Khobragade', 'Learn how Siddharth Khobragade’s articles are researched, sourced, fact-checked, credited and updated to support reader trust.')]:
+    page = _blog_shell[:_main_a] + main + _blog_shell[_main_b+len('</main>'):]
+    page = re.sub(r'<title>.*?</title>', title, page, count=1, flags=re.S)
+    page = re.sub(r'<meta name="description" content="[^"]*"', '<meta name="description" content="' + desc + '"', page, count=1)
+    page = re.sub(r'<link rel="canonical" href="[^"]*"', '<link rel="canonical" href="https://www.siddharthkhobragade.com/' + slug + '.html"', page, count=1)
+    open(os.path.join(OUT, slug + '.html'), 'w', encoding='utf-8').write(page)
+_sitemap = os.path.join(OUT, 'sitemap.xml')
+if os.path.exists(_sitemap) and not PREVIEW:
+    st = open(_sitemap, encoding='utf-8').read()
+    for slug in list(TOPIC_HUBS) + ['author', 'editorial-policy']:
+        url = 'https://www.siddharthkhobragade.com/' + slug + '.html'
+        if url not in st:
+            st = st.replace('</urlset>', '<url><loc>' + url + '</loc></url>\n</urlset>')
+    open(_sitemap, 'w', encoding='utf-8').write(st)

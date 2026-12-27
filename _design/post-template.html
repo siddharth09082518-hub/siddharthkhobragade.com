@@ -117,13 +117,13 @@
       </nav>
       <header class="x-post-head">
         <span class="x-tag">{{CATEGORY}}</span>
-        <h1>{{TITLE}}</h1>
+        <h1>{{QUESTION_TITLE}}</h1>
         <p class="x-lede">{{DESCRIPTION}}</p>
         <div class="x-post-meta">
           <img src="avatar.jpg?v=old2" alt="Siddharth Khobragade" width="40" height="40" />
           <div>
-            <p><strong>Siddharth Khobragade</strong> · <span class="x-author__role">Mind Coach, Hypnotherapist &amp; NLP Trainer</span></p>
-            <p class="x-muted">Last updated <time datetime="{{DATE}}">{{DATE}}</time> · {{READTIME}}</p>
+            <p><strong>By Siddharth Khobragade, Hypnotherapist and NLP Trainer, 24+ years</strong></p>
+            <p class="x-muted">Updated {{UPDATED_DATE}} · Fact-checked against research · {{READTIME}}</p>
           </div>
         </div>
       </header>
@@ -147,6 +147,7 @@
             <h2>Key takeaways</h2>
             {{TAKEAWAYS}}
           </div>
+          <div class="x-ad x-ad--after-intro" aria-label="Advertisement"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9260881913350767" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
 
           <nav class="x-toc x-toc--inline" aria-label="Table of contents">
             <h2>In this article</h2>
@@ -155,10 +156,11 @@
 
           {{BODY}}
 
-          <div class="x-ad">
-            <ins class="adsbygoogle" style="display:block; text-align:center;" data-ad-layout="in-article" data-ad-format="fluid" data-ad-client="ca-pub-9260881913350767"></ins>
-            <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-          </div>
+          <div class="coach-note"><h2>From my sessions</h2>{{COACH_NOTE}}</div>
+          <aside class="try-today"><h2>Try this today: a five-minute exercise</h2><p>{{TRY_THIS}}</p></aside>
+          <div class="x-ad x-ad--end-article" aria-label="Advertisement"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9260881913350767" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
+          
 
           <section id="faq" aria-labelledby="faq-title">
             <h2 id="faq-title">Frequently asked questions</h2>
@@ -178,7 +180,7 @@
               <h3>Siddharth Khobragade</h3>
               <p class="x-author__role">Mind Coach, Hypnotherapist &amp; NLP Trainer</p>
               <p>Siddharth has spent 24+ years helping thousands of people calm their minds, break old patterns and move forward with clarity. He is also an author, and works with clients online worldwide in Hindi and English.</p>
-              <p><a href="how-i-help.html">How I help</a> · <a href="books.html">Books</a></p>
+              <p><a href="about.html">About Siddharth</a> · <a href="books.html">Books</a></p>
             </div>
           </aside>
 
@@ -201,7 +203,7 @@
             </div>
           </div>
 
-          <p class="x-disclaim x-muted">This article is for general wellbeing information and is not a substitute for medical or psychological treatment. If you are in crisis, please contact local emergency services. See the <a href="disclaimer.html">disclaimer</a>.</p>
+          <aside class="x-safety"><strong>Safety note:</strong> This is not medical advice. In crisis, call Tele-MANAS 14416 (free, 24x7). <a href="disclaimer.html">Read the disclaimer</a>.</aside>
 
         </article>
 
@@ -215,10 +217,7 @@
             <p class="x-muted">Online worldwide · Hindi and English</p>
             <a class="x-btn x-btn--gold x-btn--block" href="book.html" rel="noopener">Book Free Session</a>
           </div>
-          <div class="x-ad">
-            <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9260881913350767" data-ad-format="auto" data-full-width-responsive="true"></ins>
-            <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-          </div>
+          
         </aside>
 
       </div>
@@ -229,7 +228,7 @@
   <section class="x-section x-band x-related" id="related">
     <div class="x-wrap">
       <div class="x-head x-head--row">
-        <h2>Related reads</h2>
+        <h2>Related reads from this hub</h2>
         <a class="x-more" href="blog.html">All articles →</a>
       </div>
       <div class="x-grid">
