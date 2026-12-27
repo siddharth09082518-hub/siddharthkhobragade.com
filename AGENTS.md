@@ -1,5 +1,10 @@
 # Instructions for AI agents (ChatGPT Codex etc.) working on this site
 
+## Mandatory editorial reference — read before blog work
+- Read the detailed cumulative standard in [docs/BLOG_PLAYBOOK.md](docs/BLOG_PLAYBOOK.md) together with this file before drafting, editing, reviewing or publishing any article. This file controls current site operations; the playbook retains detailed editorial and QA standards. Keep both synchronized with dated revision-history entries when owner instructions or validated workflow lessons change. Never remove or weaken an existing requirement.
+- **Mandatory section photography:** every major article subtitle/section heading must have its own unique, sharp, relevant, licensed and credited photograph immediately below that heading. A hero or featured image does not count. Verify the actual image, crop, loading and adjacent photographer/source credit. Do not publish a major section without its own required photograph.
+
+
 Site: https://www.siddharthkhobragade.com, static HTML on GitHub Pages (branch `main`, pushes go live in ~2 min).
 Owner: Siddharth Khobragade, Mind Coach, hypnotherapist and NLP trainer (24 years), author.
 
@@ -75,3 +80,9 @@ No Kindle links. Amazon paperback links are fine.
 - Do not change site design, nav, index.html, books.html or legal pages unless asked.
 - Do not delete existing posts. Do not add phone numbers (the WhatsApp button already handles contact).
 - Owner's decision (4 Dec 2026, in chat: "I will not do it... do it by yourself"): the owner does not review pull requests. Publishing tasks commit and push directly to main (news briefs and jobs refresh paused since 6 Dec 2026). Claude audits the live site afterwards.
+
+
+## Coaching notes on existing articles (workflow validated 27 Dec 2026)
+- A short first-person “From my sessions” note may be added to an existing Mind & Calm article as maintenance work. This is not a new article and does not change the rule of at most one new article per day.
+- Keep each note authentic to the owner's established coaching perspective, practical, modest and relevant to the section. Never invent a client, session, testimonial, outcome, clinical observation or personal event; never promise results or imply medical treatment. Do not reuse the same note across posts.
+- Preserve surrounding facts, source links, headings, image placement/credits and SEO. Inspect each article's diff, rebuild generated pages, and verify the final commit's deployment and live rendering before reporting completion.
