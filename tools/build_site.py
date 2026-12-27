@@ -491,7 +491,7 @@ _form = f'''<main id="main"><section class="x-section bk"><div class="x-wrap bk_
 <div class="bk__row"><label>Age *<input name="age" required inputmode="numeric" maxlength="3"></label>
 <label>City / Country *<input name="city" required></label></div>
 <div class="bk__row"><label>Your WhatsApp number *<input name="phone" required inputmode="tel" placeholder="+91 98xxxxxxxx" autocomplete="tel"></label>
-<label>Email (optional)<input name="email" type="email" autocomplete="email"></label></div>
+<label>Email *<input name="email" type="email" autocomplete="email" required></label></div>
 <fieldset><legend>What would you like help with? *</legend><div class="bk__chks">{_chk}</div></fieldset>
 <label>Tell me a little more (optional)<textarea name="more" rows="4"></textarea></label>
 <div class="bk__row"><label>Session type *<select name="type" required><option value="">Choose…</option><option>Online (video call)</option><option>In person</option></select></label>
