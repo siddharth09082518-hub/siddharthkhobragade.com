@@ -477,7 +477,7 @@ for f in glob.glob(os.path.join(OUT, '*.html')):
 
 # ---------- book.html: booking form -> WhatsApp (+ Google Form copy when entry IDs are set) ----------
 GFORM_ID = '1FAIpQLScB7uqhOojEg-TU_Vm-mVajqX-kdC55XapOWyYiUv65_KsBYg'
-GFORM_ENTRIES = {'name':'entry.1444231505','age':'entry.170492666','city':'entry.1663642908','phone':'entry.303652652','email':'entry.731478146','help':'entry.1027495914','more':'entry.1352951285','type':'entry.1560484377','lang':'entry.924294193','when':'entry.1599097246'}   # from the live form; {'name':'entry.123', ...} - fill from the form's "Get pre-filled link" to also save answers in Google Forms
+GFORM_ENTRIES = {'name':'entry.1444231505','age':'entry.170492666','city':'entry.1663642908','phone':'entry.303652652','email':'entry.731478146','help':'entry.1027495914','more':'entry.1352951285','type':'entry.1560484377','lang':'entry.924294193','when':'entry.1599097246','gender':'entry.219243212','occ':'entry.2043961456'}   # from the live form; {'name':'entry.123', ...} - fill from the form's "Get pre-filled link" to also save answers in Google Forms
 _bk = open(os.path.join(OUT, 'blog.html'), encoding='utf-8').read()
 _a = _bk.find('<main id="main">'); _b = _bk.find('</main>')
 _opts = ['Stress / overthinking','Anxiety / worry','Exam fear / study focus','Sleep problems','Breaking a habit','Fears / phobias','Confidence / self-doubt','Emotions / relationships','Other']
@@ -489,6 +489,8 @@ _form = f'''<main id="main"><section class="x-section bk"><div class="x-wrap bk_
 <form class="bk__form" id="bkForm" novalidate>
 <label>Full name *<input name="name" required autocomplete="name"></label>
 <div class="bk__row"><label>Age *<input name="age" required inputmode="numeric" maxlength="3"></label>
+<label>Gender *<select name="gender" required><option value="">Choose…</option><option>Female</option><option>Male</option><option>Other</option><option>Prefer not to say</option></select></label></div>
+<div class="bk__row"><label>Occupation *<input name="occ" required maxlength="80" placeholder="e.g. Student, Teacher, Business, Homemaker"></label>
 <label>City / Country *<input name="city" required></label></div>
 <div class="bk__row"><label>Your WhatsApp number *<input name="phone" required inputmode="tel" placeholder="+91 98xxxxxxxx" autocomplete="tel"></label>
 <label>Email *<input name="email" type="email" autocomplete="email" required></label></div>
@@ -518,8 +520,8 @@ function q2(t,i){{var all=(T[t]||[]).concat(C);q(t,i,all[i])}}
 document.querySelectorAll('input[name=help]').forEach(function(cb){{cb.addEventListener('change',function(){{var t=cb.value,k='fs'+t.replace(/\\W/g,''),el=document.getElementById(k);if(!cb.checked){{if(el)el.remove();return}}el=document.createElement('fieldset');el.className='bk-fu';el.id=k;el.innerHTML='<legend>'+t+'</legend>'+(t=='Other'?'<label>Please describe your problem *<textarea name="otherdesc" rows="3"></textarea></label>':'');box.appendChild(el);q2(t,0)}})}});
 function det(){{var out=[],ok=true;document.querySelectorAll('input[name=help]:checked').forEach(function(cb){{var t=cb.value,all=(T[t]||[]).concat(C),k=t.replace(/\\W/g,''),l=[t+':'];if(t=='Other'){{var od=(document.querySelector('[name=otherdesc]')||{{}}).value||'';if(!od.trim())ok=false;l.push('  Problem: '+od.trim())}}all.forEach(function(qs,i){{var c=document.querySelector('input[name=fu'+k+i+']:checked');if(!c)ok=false;else l.push('  '+qs[0]+' '+c.value)}});out.push(l.join('\\n'))}});return ok?out.join('\\n'):null}}
 f.addEventListener('submit',function(e){{e.preventDefault();var d=new FormData(f),g=function(k){{return (d.get(k)||'').trim()}},h=d.getAll('help');var D=det();
-if(!g('name')||!g('age')||!g('city')||!g('phone')||!g('email')||!h.length||D===null||!g('type')){{document.getElementById('bkErr').hidden=false;return}}
-var m='*New free session booking*\\n\\nName: '+g('name')+'\\nAge: '+g('age')+'\\nCity/Country: '+g('city')+'\\nWhatsApp: '+g('phone')+(g('email')?'\\nEmail: '+g('email'):'')+'\\nHelp with: '+h.join(', ')+'\\n\\n*Details*\\n'+D+'\\n'+(g('more')?'\\nMore: '+g('more'):'')+'\\nSession: '+g('type')+(g('lang')?'\\nLanguage: '+g('lang'):'')+(g('when')?'\\nPreferred time: '+g('when'):'')+'\\n\\n(Sent from siddharthkhobragade.com)';
+if(!g('name')||!g('age')||!g('gender')||!g('occ')||!g('city')||!g('phone')||!g('email')||!h.length||D===null||!g('type')){{document.getElementById('bkErr').hidden=false;return}}
+var m='*New free session booking*\\n\\nName: '+g('name')+'\\nAge: '+g('age')+'\\nGender: '+g('gender')+'\\nOccupation: '+g('occ')+'\\nCity/Country: '+g('city')+'\\nWhatsApp: '+g('phone')+(g('email')?'\\nEmail: '+g('email'):'')+'\\nHelp with: '+h.join(', ')+'\\n\\n*Details*\\n'+D+'\\n'+(g('more')?'\\nMore: '+g('more'):'')+'\\nSession: '+g('type')+(g('lang')?'\\nLanguage: '+g('lang'):'')+(g('when')?'\\nPreferred time: '+g('when'):'')+'\\n\\n(Sent from siddharthkhobragade.com)';
 try{{if(Object.keys(E).length){{var p=new URLSearchParams();Object.keys(E).forEach(function(k){{if(k==='help')h.forEach(function(v){{if(v==='Other'){{p.append(E[k],'__other_option__');p.append(E[k]+'.other_option_response','Other')}}else p.append(E[k],v)}});else if(k==='more')p.append(E[k],D+(g('more')?'\\n\\n'+g('more'):''));else if(g(k))p.append(E[k],g(k))}});
 fetch('https://docs.google.com/forms/d/e/'+F+'/formResponse',{{method:'POST',mode:'no-cors',body:p}})}}}}catch(x){{}}
 setTimeout(function(){{location.href='https://wa.me/919152335588?text='+encodeURIComponent(m);}},700);}});}})();</script>'''
