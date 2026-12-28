@@ -1439,24 +1439,24 @@ img,video,iframe{max-width:100%}
 .x-hub-intro{max-width:850px;margin:0 auto 36px}
 
 /* ---------- Real 3D gold buttons (owner's request, 29 Dec 2026) ---------- */
-.x-btn--gold {
+.x-btn--gold[href="book.html"] {
   position: relative; overflow: hidden; border: 1px solid #8a5a0c !important; color: #3a2300 !important; font-weight: 700 !important;
   background: linear-gradient(180deg, #fff6c9 0%, #fbdc74 16%, #eebb3a 46%, #d6961a 54%, #e9b43a 78%, #ffe58f 100%) !important;
   text-shadow: 0 1px 0 rgba(255, 246, 205, .75);
   box-shadow: inset 0 2px 1px rgba(255, 255, 255, .85), inset 0 -2px 3px rgba(122, 74, 0, .4), 0 4px 0 #93600d, 0 5px 0 #6d4506, 0 10px 16px rgba(60, 36, 0, .35) !important;
   transition: transform .12s ease, box-shadow .12s ease, filter .12s ease;
 }
-.x-btn--gold::after {
+.x-btn--gold[href="book.html"]::after {
   content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 35%; pointer-events: none;
   background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .65), transparent); transform: skewX(-20deg);
 }
-.x-btn--gold:hover { filter: brightness(1.06); color: #3a2300 !important; }
-.x-btn--gold:hover::after { left: 130%; transition: left .7s ease; }
-.x-btn--gold:active {
+.x-btn--gold[href="book.html"]:hover { filter: brightness(1.06); color: #3a2300 !important; }
+.x-btn--gold[href="book.html"]:hover::after { left: 130%; transition: left .7s ease; }
+.x-btn--gold[href="book.html"]:active {
   transform: translateY(4px) !important;
   box-shadow: inset 0 2px 1px rgba(255, 255, 255, .6), inset 0 -1px 2px rgba(122, 74, 0, .4), 0 1px 0 #6d4506, 0 3px 6px rgba(60, 36, 0, .35) !important;
 }
-@media (prefers-reduced-motion: reduce) { .x-btn--gold:hover::after { transition: none; left: -60%; } }
+@media (prefers-reduced-motion: reduce) { .x-btn--gold[href="book.html"]:hover::after { transition: none; left: -60%; } }
 .x-nav .x-nav__cta { flex: none; }
 .x-hero2 .x-h2__badge {
   color: #3a2300; border: 1px solid #8a5a0c; text-shadow: 0 1px 0 rgba(255, 246, 205, .75);
@@ -1467,3 +1467,6 @@ img,video,iframe{max-width:100%}
 .bk__form .bk-agree input { flex: none; width: 20px; height: 20px; min-height: 0; margin: 2px 0 0; }
 .bk__form #bkMinor[hidden] { display: none; }
 .bk-minor__t { margin: 4px 0 10px; font-size: .95em; }
+/* WhatsApp buttons are green; gold is only for booking (owner's request, 29 Dec 2026) */
+.x-btn--wa { background: #25d366; color: #fff; }
+.x-btn--wa:hover { background: #1ebe5b; color: #fff; }

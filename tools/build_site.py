@@ -384,10 +384,11 @@ for f in glob.glob(os.path.join(OUT, '*.html')):
     t = open(f, encoding='utf-8').read()
     t = re.sub(r'href="([^"]*site\.css)(\?v=[^"]*)?"', lambda m: f'href="{m.group(1)}?v={_ver}"', t)
     open(f, 'w', encoding='utf-8').write(t)
-WA = '<a class="x-wa" rel="noopener" href="book.html" aria-label="Book a free session on WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.4 6.4 0 0 0 1.3 3.4 14.6 14.6 0 0 0 5.6 5c2.1.9 2.9.9 4 .8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c-.1-.2-.3-.3-.6-.4z"/></svg><span>Book Free Session</span></a>'
+WA = '<a class="x-wa" target="_blank" rel="noopener" href="https://wa.me/919152335588?text=Hello%20Siddharth%2C%20I%20have%20a%20question." aria-label="Chat with Siddharth on WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.4 6.4 0 0 0 1.3 3.4 14.6 14.6 0 0 0 5.6 5c2.1.9 2.9.9 4 .8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c-.1-.2-.3-.3-.6-.4z"/></svg><span>Chat on WhatsApp</span></a>'
 for f in glob.glob(os.path.join(OUT, '*.html')):
     t = open(f, encoding='utf-8').read()
-    if ('site.css?v=' in t or 'site-nav.js' in t) and 'class="x-wa"' not in t:
+    if 'site.css?v=' in t or 'site-nav.js' in t:
+        t = re.sub(r'<a class="x-wa".*?</a>', '', t, flags=re.S)   # always refresh, so label and link stay current
         t = t.replace('</body>', WA + '</body>', 1)
         open(f, 'w', encoding='utf-8').write(t)
 FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">'
@@ -504,7 +505,7 @@ _form = f'''<main id="main"><section class="x-section bk"><div class="x-wrap bk_
 <label>Preferred day and time (optional)<input name="when" placeholder="e.g. Saturday evening"></label>
 <label class="bk-chk bk-agree"><input type="checkbox" name="consent" value="Yes, I agree to share these details with Siddharth for my session"> <span>I agree to share these details with Siddharth for my session. *</span></label>
 <p class="bk__err" id="bkErr" hidden>Please fill all fields marked * (age in numbers), tick the agreement box, and answer every question under the topics you chose.</p>
-<button class="x-btn x-btn--gold x-btn--lg bk__btn" type="submit">Send on WhatsApp</button>
+<button class="x-btn x-btn--wa x-btn--lg bk__btn" type="submit">Send on WhatsApp</button>
 <p class="bk__note">This opens WhatsApp with your answers. Please tap <b>Send</b> there.</p>
 </form></div></section></main>
 <script>(function(){{var E={json.dumps(GFORM_ENTRIES)},F="{GFORM_ID}",f=document.getElementById('bkForm');

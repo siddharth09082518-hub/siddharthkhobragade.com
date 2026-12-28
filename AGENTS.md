@@ -53,6 +53,7 @@ Tracking tag: `siddharthkhob-21` (account: Sangha Global Dynamics). The build sc
 
 ## WhatsApp number (owner's rule, 6 Dec 2026, confirmed)
 - The ONLY WhatsApp number for the site is 91 9152335588 (wa.me/919152335588). It works. Never change it to 9371335588 or any other number unless the owner asks in chat. Booking buttons go to book.html.
+- Button rule (owner, 29 Dec 2026): 3D GOLD = "Book Free Session", opens book.html. GREEN = WhatsApp: the floating "Chat on WhatsApp" button opens a direct chat, and "Send on WhatsApp" on the form is green. Never label a gold button "WhatsApp", and never point the green floating button at book.html.
 
 ## Logo (owner's rule, 19 Dec 2026)
 - Keep avatar.jpg as the original logo (restored 19-12-2026). Never replace the site logo unless the owner asks in chat.
