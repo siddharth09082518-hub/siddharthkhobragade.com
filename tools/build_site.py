@@ -538,6 +538,13 @@ _page = _bk[:_a] + _form + _bk[_b+len('</main>'):]
 _page = re.sub(r'<title>.*?</title>', '<title>Book a Free Session | Siddharth Khobragade</title>', _page, count=1, flags=re.S)
 _page = re.sub(r'(<link rel="canonical" href=")[^"]*', r'\1https://www.siddharthkhobragade.com/book.html', _page, count=1)
 _page = re.sub(r'(<meta name="description" content=")[^"]*', r'\1Book your free first session with Siddharth Khobragade, mind coach. Fill a short form and send it on WhatsApp.', _page, count=1)
+# Browsers may keep a copy for 10 minutes (GitHub Pages). If that copy is old, load the new page once, unless the visitor has started the form.
+_bv = hashlib.md5(_page.encode('utf-8')).hexdigest()[:10]
+_fresh = """<script>(function(){var v="%s",k="bkv",f=document.getElementById("bkForm"),used=false;
+["input","change"].forEach(function(e){f.addEventListener(e,function(){used=true})});
+fetch(location.pathname,{cache:"reload"}).then(function(r){return r.ok?r.text():""}).then(function(t){var m=t.match(/var v="([0-9a-f]{10})",k="bkv"/);
+if(!m||m[1]===v||used)return;try{if(sessionStorage.getItem(k)===m[1])return;sessionStorage.setItem(k,m[1])}catch(e){return}location.reload()}).catch(function(){})})();</script>""" % _bv
+_page = _page.replace('</body>', _fresh + '</body>', 1)
 open(os.path.join(OUT, 'book.html'), 'w', encoding='utf-8').write(_page)
 
 
