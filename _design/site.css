@@ -1424,7 +1424,7 @@ img,video,iframe{max-width:100%}
 .bk__chks{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .bk-chk{display:flex!important;align-items:center;gap:8px;font-weight:500!important;background:#f7f4ec;border-radius:10px;padding:10px 12px;cursor:pointer}
 .bk-chk input{width:18px!important;height:18px;accent-color:#25d366}
-.bk__btn{background:#25d366!important;color:#fff!important;border:0;width:100%;justify-content:center;font-size:18px}
+.bk__btn{width:100%;justify-content:center;font-size:18px}
 .bk__err{color:#b42318;font-weight:600;margin:0}.bk__note{margin:0;font-size:14px;color:#5b6475;text-align:center}
 @media(max-width:860px){.bk__wrap{grid-template-columns:1fr}.bk__row,.bk__chks{grid-template-columns:1fr}}
 
@@ -1437,3 +1437,29 @@ img,video,iframe{max-width:100%}
 .x-safety{font-size:15px;background:var(--band)}
 .x-ad--after-intro,.x-ad--mid-article,.x-ad--end-article{min-height:90px;margin:28px auto;max-width:100%;text-align:center}
 .x-hub-intro{max-width:850px;margin:0 auto 36px}
+
+/* ---------- Real 3D gold buttons (owner's request, 29 Dec 2026) ---------- */
+.x-btn--gold {
+  position: relative; overflow: hidden; border: 1px solid #8a5a0c !important; color: #3a2300 !important; font-weight: 700 !important;
+  background: linear-gradient(180deg, #fff6c9 0%, #fbdc74 16%, #eebb3a 46%, #d6961a 54%, #e9b43a 78%, #ffe58f 100%) !important;
+  text-shadow: 0 1px 0 rgba(255, 246, 205, .75);
+  box-shadow: inset 0 2px 1px rgba(255, 255, 255, .85), inset 0 -2px 3px rgba(122, 74, 0, .4), 0 4px 0 #93600d, 0 5px 0 #6d4506, 0 10px 16px rgba(60, 36, 0, .35) !important;
+  transition: transform .12s ease, box-shadow .12s ease, filter .12s ease;
+}
+.x-btn--gold::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 35%; pointer-events: none;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .65), transparent); transform: skewX(-20deg);
+}
+.x-btn--gold:hover { filter: brightness(1.06); color: #3a2300 !important; }
+.x-btn--gold:hover::after { left: 130%; transition: left .7s ease; }
+.x-btn--gold:active {
+  transform: translateY(4px) !important;
+  box-shadow: inset 0 2px 1px rgba(255, 255, 255, .6), inset 0 -1px 2px rgba(122, 74, 0, .4), 0 1px 0 #6d4506, 0 3px 6px rgba(60, 36, 0, .35) !important;
+}
+@media (prefers-reduced-motion: reduce) { .x-btn--gold:hover::after { transition: none; left: -60%; } }
+.x-nav .x-nav__cta { flex: none; }
+.x-hero2 .x-h2__badge {
+  color: #3a2300; border: 1px solid #8a5a0c; text-shadow: 0 1px 0 rgba(255, 246, 205, .75);
+  background: radial-gradient(circle at 34% 24%, #fffbe2 0%, #fde48a 20%, #efbe40 52%, #cf8f17 82%, #a86c0b 100%);
+  box-shadow: inset 0 3px 3px rgba(255, 255, 255, .8), inset 0 -6px 10px rgba(122, 74, 0, .45), 0 5px 0 #93600d, 0 7px 0 #6d4506, 0 16px 26px rgba(0, 0, 0, .4);
+}
