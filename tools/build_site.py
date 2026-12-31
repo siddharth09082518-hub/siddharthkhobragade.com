@@ -203,21 +203,7 @@ if VIDEOS:
     open(os.path.join(OUT, 'videos.html'), 'w', encoding='utf-8').write(vp)
 
 
-# ---------- Amazon Associates (tag siddharthkhob-21) ----------
-AMZ_TAG = 'siddharthkhob-21'
-AMZ = {
- 'mind':  [('Books on calming an anxious mind','anxiety self help books'),('Guided meditation & sleep aids','sleep mask eye mask'),('Gratitude & mindfulness journals','gratitude journal')],
- 'study': [('Best study planners for students','study planner for students'),('Mind map & smart study books','mind mapping book'),('Desk lamps that are kind to your eyes','study table lamp led')],
- 'money': [('Top personal finance books (India)','personal finance books india'),('Budget planners & expense diaries','budget planner diary'),('Career & interview prep books','interview preparation books')],
- 'ai':    [('Beginner books on AI & ChatGPT','artificial intelligence books for beginners'),('Prompt engineering guides','prompt engineering book'),('Laptops for students & creators','laptop for students')],
- 'life':  [('Bestselling self-improvement books','self improvement books bestseller'),('Fitness & yoga essentials','yoga mat'),('Healthy cooking basics','healthy cookbook indian')],
- 'news':  [('World affairs & current events books','current affairs books'),('Kindle & e-readers','kindle e reader'),('Atlas & world map for home','world map for wall')],
-}
-def amz_box(hub):
-    items = AMZ.get(hub) or AMZ['life']
-    lis = ''.join(f'<li><a href="https://www.amazon.in/s?k={q.replace(" ", "+")}&amp;tag={AMZ_TAG}" target="_blank" rel="nofollow sponsored noopener">{t} →</a></li>' for t, q in items)
-    return ('<aside class="x-amz" aria-label="Recommended on Amazon"><p class="x-amz__title">🛒 Helpful picks on Amazon</p>'
-            f'<ul>{lis}</ul><p class="x-amz__note">Some links are affiliate links. I may earn a small commission at no extra cost to you.</p></aside>')
+# (Amazon affiliate boxes removed 31 Dec 2026 at the owner's request - do not add them back)
 
 # ---------- posts ----------
 tpl = unify(clean_common(open(os.path.join(D, 'post-template.html'), encoding='utf-8').read()))
@@ -301,8 +287,6 @@ def convert_post(p):
            '{{FAQ}}': faq, '{{SOURCES}}': srcs, '{{RELATED}}': ''.join(card(q) for q in rel),
            '{{CANONICAL}}': 'https://www.siddharthkhobragade.com/' + p['href']}
     for k, v in rep.items(): out = out.replace(k, v)
-    if p['hub'] in ('mind', 'study') and not is_hidden(p['href']):  # Amazon box only where it fits
-        out = out.replace('<!-- AUTHOR BOX -->', amz_box(p['hub']) + '\n          <!-- AUTHOR BOX -->', 1)
     if not tk_html: out = re.sub(r'\s*<div class="x-takeaways">.*?</div>', '', out, count=1, flags=re.S)
     if not faq: out = re.sub(r'\s*<section id="faq".*?</section>', '', out, count=1, flags=re.S)
     if not srcs: out = re.sub(r'\s*<section id="sources".*?</section>', '', out, count=1, flags=re.S)
@@ -417,10 +401,6 @@ for f in glob.glob(os.path.join(OUT, '*.html')):
     t = open(f, encoding='utf-8').read(); o = t
     if 'adsbygoogle.js' not in t:
         t = t.replace('</head>', ADS + '\n</head>', 1)
-    if False and 'BlogPosting' in t and 'x-amz' not in t and '</article>' in t:  # disabled 6 Dec 2026
-        title = (re.search(r'<title>(.*?)</title>', t, re.S) or [None, ''])[1].lower()
-        hub = next((h for h, w in HUBWORDS if any(x.strip() and x in ' ' + title for x in w.split(' '))), 'life')
-        t = t.replace('</article>', amz_box(hub) + '</article>', 1)
     if t != o:
         open(f, 'w', encoding='utf-8').write(t)
 
@@ -460,9 +440,9 @@ def yt_box(slug):
             f'<a class="x-yt__sub" href="{_V["channel"]}" target="_blank" rel="noopener">Subscribe on YouTube</a></aside>')
 for f in glob.glob(os.path.join(OUT, '*.html')):
     t = open(f, encoding='utf-8').read()
-    if 'BlogPosting' in t and 'x-yt"' not in t and ('<aside class="x-amz"' in t or '<!-- AUTHOR BOX -->' in t):
+    if 'BlogPosting' in t and 'x-yt"' not in t and '<!-- AUTHOR BOX -->' in t:
         slug = os.path.basename(f)[:-5]
-        anchor = '<aside class="x-amz"' if '<aside class="x-amz"' in t else '<!-- AUTHOR BOX -->'
+        anchor = '<!-- AUTHOR BOX -->'
         t = t.replace(anchor, yt_box(slug) + anchor, 1)
         open(f, 'w', encoding='utf-8').write(t)
 
