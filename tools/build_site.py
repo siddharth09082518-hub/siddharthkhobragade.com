@@ -484,9 +484,9 @@ _a = _bk.find('<main id="main">'); _b = _bk.find('</main>')
 _opts = ['Stress / overthinking','Anxiety / worry','Exam fear / study focus','Sleep problems','Breaking a habit','Fears / phobias','Confidence / self-doubt','Emotions / relationships','Other']
 _chk = ''.join(f'<label class="bk-chk"><input type="checkbox" name="help" value="{o}"> {o}</label>' for o in _opts)
 _form = f'''<main id="main"><section class="x-section bk"><div class="x-wrap bk__wrap">
-<div class="bk__intro"><p class="x-eyebrow">Free first session</p><h1>Book your free session</h1>
+<div class="bk__intro"><p class="x-eyebrow">Free sessions</p><h1>Book your free session</h1>
 <p class="x-lede">Fill this short form. When you tap <b>Send on WhatsApp</b>, WhatsApp opens with your answers already typed, ready to send to Siddharth. You will get a reply on WhatsApp.</p>
-<ul class="bk__points"><li>✓ First session free, no pressure to continue</li><li>✓ Online sessions, from anywhere</li><li>✓ Your details stay private</li></ul></div>
+<ul class="bk__points"><li>✓ Free sessions, no pressure to continue</li><li>✓ Online sessions, from anywhere</li><li>✓ Your details stay private</li></ul></div>
 <form class="bk__form" id="bkForm" novalidate>
 <label>Full name *<input name="name" required autocomplete="name"></label>
 <div class="bk__row"><label>Age *<input name="age" required inputmode="numeric" maxlength="3"></label>
@@ -537,7 +537,7 @@ setTimeout(function(){{location.href='https://wa.me/919152335588?text='+encodeUR
 _page = _bk[:_a] + _form + _bk[_b+len('</main>'):]
 _page = re.sub(r'<title>.*?</title>', '<title>Book a Free Session | Siddharth Khobragade</title>', _page, count=1, flags=re.S)
 _page = re.sub(r'(<link rel="canonical" href=")[^"]*', r'\1https://www.siddharthkhobragade.com/book.html', _page, count=1)
-_page = re.sub(r'(<meta name="description" content=")[^"]*', r'\1Book your free first session with Siddharth Khobragade, mind coach. Fill a short form and send it on WhatsApp.', _page, count=1)
+_page = re.sub(r'(<meta name="description" content=")[^"]*', r'\1Book your free session with Siddharth Khobragade, mind coach. Fill a short form and send it on WhatsApp.', _page, count=1)
 # Browsers may keep a copy for 10 minutes (GitHub Pages). If that copy is old, load the new page once, unless the visitor has started the form.
 _bv = hashlib.md5(_page.encode('utf-8')).hexdigest()[:10]
 _fresh = """<script>(function(){var v="%s",k="bkv",f=document.getElementById("bkForm"),used=false;
@@ -570,7 +570,7 @@ _about = """<main id="main"><section class="x-section"><div class="x-wrap x-pros
 <p>Articles on this site are for learning and general wellbeing. They are not medical advice. Hypnotherapy and NLP coaching support wellbeing and are not a substitute for medical or psychiatric care. If you are struggling with something serious, please see a doctor. Where I use stories in posts, they are composites of common experiences with names and details changed, and I say so in the post.</p>
 <p>Sources are linked at the end of each article. If you spot a mistake, please <a href="contact.html">tell me</a> and I'll fix it.</p>
 <h2>Let's talk</h2>
-<p>Your first session is free, online, and there's no pressure to continue. <a href="book.html">Book your free session</a> or reach me through the <a href="contact.html">contact page</a>. You can also find me on <a href="https://www.instagram.com/mindiseverything.official/" target="_blank" rel="noopener">Instagram</a>, <a href="https://www.facebook.com/mindiseverything.official" target="_blank" rel="noopener">Facebook</a> and <a href="https://www.linkedin.com/in/mindiseverythingofficial" target="_blank" rel="noopener">LinkedIn</a>.</p>
+<p>Sessions are free, online, and there's no pressure to continue. <a href="book.html">Book your free session</a> or reach me through the <a href="contact.html">contact page</a>. You can also find me on <a href="https://www.instagram.com/mindiseverything.official/" target="_blank" rel="noopener">Instagram</a>, <a href="https://www.facebook.com/mindiseverything.official" target="_blank" rel="noopener">Facebook</a> and <a href="https://www.linkedin.com/in/mindiseverythingofficial" target="_blank" rel="noopener">LinkedIn</a>.</p>
 <p><a class="x-btn x-btn--gold x-btn--lg" href="book.html">Book a free session</a></p>
 </div></section></main>"""
 _pg = _ab[:_a] + _about + _ab[_b+len('</main>'):]
